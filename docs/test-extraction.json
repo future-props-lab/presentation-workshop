@@ -1,0 +1,29 @@
+{
+  "ported": {},
+  "website_tests_requiring_independent_equivalents": {
+    "test_presentation_image_version.py": "website integration fixture",
+    "test_presentation_editor_v3.py": "website integration fixture",
+    "test_presentation_lists.py": "website integration fixture",
+    "test_presentation_performance.py": "website integration fixture",
+    "test_presentation_media.py": "website integration fixture",
+    "test_presentation_pptx_compatibility.py": "website integration fixture",
+    "test_presentation_connection_layers.py": "website integration fixture",
+    "test_presentation_scene.py": "website integration fixture",
+    "test_presentation_free_connections.py": "website integration fixture",
+    "test_presentation_permissions.py": "website integration fixture",
+    "test_presentation_code_highlight.py": "website integration fixture",
+    "test_presentation_connection_routes.py": "website integration fixture",
+    "test_presentation_template_migration.py": "website integration fixture",
+    "test_presentation_exchange.py": "website integration fixture",
+    "test_presentation_connection_labels.py": "website integration fixture",
+    "test_presentation_native_templates.py": "website integration fixture",
+    "test_presentation_pptx_text.py": "website integration fixture",
+    "test_presentation_templates.py": "website integration fixture",
+    "test_independent_presentation.py": "website integration fixture",
+    "test_presentation_workshop.py": "website integration fixture",
+    "test_presentation_crop.py": "website integration fixture",
+    "test_presentation_styles.py": "website integration fixture",
+    "test_presentation_migration.py": "website integration fixture"
+  },
+  "validation": "独立 Python 环境运行保留的原业务断言；跨应用端到端用例在总仓库使用公开 CLI/HTTP/WS 验收。不得将未选入的旧网站组合测试计为通过。"
+}

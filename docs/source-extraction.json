@@ -1,0 +1,2420 @@
+{
+  "source_commit": "ffce0d2061e3a314074027e322f9633a3ef2e33f",
+  "mapping": {
+    "studio.apps.presentation_workshop": "fpl_presentation.business",
+    "studio.apps.asset_library": "fpl_presentation.media",
+    "studio.apps.media_rendering": "fpl_presentation.rendering",
+    "studio.apps.identity.clients": "fpl_presentation.identity_clients",
+    "studio.apps.integrations.clients": "fpl_presentation.integration_clients",
+    "studio.assembly.http_dependencies": "fpl_presentation.http_dependencies",
+    "studio.runtime.http.dependencies": "fpl_presentation.http_dependencies",
+    "studio.assembly.independent.presentation_workshop": "fpl_presentation.assembly.application",
+    "studio.assembly.independent.asset_library": "fpl_presentation.assembly.media",
+    "studio.assembly.independent.media_rendering": "fpl_presentation.assembly.rendering",
+    "studio.assembly.independent.asset_references": "fpl_presentation.assembly.asset_references",
+    "studio.assembly.independent.certified_project": "fpl_presentation.assembly.certified_project",
+    "studio.assembly.independent.project_owner": "fpl_presentation.assembly.project_owner",
+    "studio.assembly.annotation": "fpl_presentation.assembly.annotation",
+    "studio.assembly.identity_http": "fpl_presentation.adapters.identity_http",
+    "studio.assembly.model_credentials": "fpl_presentation.adapters.model_credentials",
+    "studio.website.account_directory": "fpl_presentation.bindings.account_directory",
+    "studio.website.asset_metadata": "fpl_presentation.bindings.asset_metadata",
+    "studio.config.settings": "fpl_presentation.settings",
+    "studio.contracts": "fpl_presentation.contracts",
+    "studio.runtime": "fpl_presentation.runtime",
+    "studio.apps.identity.retention": "fpl_presentation.retention_policy"
+  },
+  "files": {
+    "backend/studio/apps/asset_library/__init__.py": {
+      "destination": "python/fpl_presentation/media/__init__.py",
+      "sha256": "1f22cf72c47bec6bf5a97cb48ffb0d148edbfed96fb90d05961601dd4d74e40a",
+      "destination_sha256": "1f22cf72c47bec6bf5a97cb48ffb0d148edbfed96fb90d05961601dd4d74e40a"
+    },
+    "backend/studio/apps/asset_library/archive_staging.py": {
+      "destination": "python/fpl_presentation/media/archive_staging.py",
+      "sha256": "d13ff8b48a59f0a1d7620c58e4a60c6927abd891cc8feab57b313ea20b3313e6",
+      "destination_sha256": "ca1a79f93ba5e0261fbb9236d1996a9e2bf2538803cb155931e2d01bb1decb82"
+    },
+    "backend/studio/apps/asset_library/archives/__init__.py": {
+      "destination": "python/fpl_presentation/media/archives/__init__.py",
+      "sha256": "77cc3788455327ce8ceaeb7d31b85d087362d52a0e0eab8432d9e2a1e0985597",
+      "destination_sha256": "509a0fcbe8ed76506cd2e0ef0e346131440bde51368fa10c238c8d21c36b0ba4"
+    },
+    "backend/studio/apps/asset_library/archives/folder_archive.py": {
+      "destination": "python/fpl_presentation/media/archives/folder_archive.py",
+      "sha256": "ea146d815c0c3195521161b5cb901ed9aa4fe1e325e420909f07355bc3b22d6b",
+      "destination_sha256": "993f0327e81da3645e9d4a7ae342d9728df5469cde68609b2f66a189c753ffcc"
+    },
+    "backend/studio/apps/asset_library/clients/__init__.py": {
+      "destination": "python/fpl_presentation/media/clients/__init__.py",
+      "sha256": "50347f6b2f839ff7984d4c29aa48c431802cb139f285e6771885c3765729c212",
+      "destination_sha256": "3d76633b35c0ef48ddb8c03238ed88576b083a887309d55e010688981dfc318c"
+    },
+    "backend/studio/apps/asset_library/clients/archive_delivery.py": {
+      "destination": "python/fpl_presentation/media/clients/archive_delivery.py",
+      "sha256": "42ffcf174219f7ae08809cee4ca460e8a5ea3e366530185e1c1787f8430b0961",
+      "destination_sha256": "777cf39a28965653da1f339e780359fd40c69bd2888cf6919d7e41fc1731fdcb"
+    },
+    "backend/studio/apps/asset_library/clients/archive_transfer.py": {
+      "destination": "python/fpl_presentation/media/clients/archive_transfer.py",
+      "sha256": "dab7da06a37d5f37c0f644ea9ed6b5d90728f92c42858631073fb2ad9c231855",
+      "destination_sha256": "3606e40cf5ae49c9d2608aa74d4eb2b65f97a7042d32b0d0eb664442cc744e9f"
+    },
+    "backend/studio/apps/asset_library/clients/reference_mutations.py": {
+      "destination": "python/fpl_presentation/media/clients/reference_mutations.py",
+      "sha256": "9a88ca94453ea8923ceca0ddebcc24f6c41e7e47b0c62f0ce64584ecf07fc211",
+      "destination_sha256": "cd1f9780d18d2a5391e3e996e20e6d5a7a9b44218b86e9870bbffa8caec5d0f0"
+    },
+    "backend/studio/apps/asset_library/clients/reference_records.py": {
+      "destination": "python/fpl_presentation/media/clients/reference_records.py",
+      "sha256": "31d80eb32d65d249a0bf09627291034b1f43d42b38e7854eab9328a0c1f9453d",
+      "destination_sha256": "e09ef485157e6c341fac20fb0cd0d56dce9a120dc31648b50e46d75f211f4f77"
+    },
+    "backend/studio/apps/asset_library/clients/retention.py": {
+      "destination": "python/fpl_presentation/media/clients/retention.py",
+      "sha256": "06139cbd106e70ec81b2d113e67d0889723b0deff9193c346b5c8d0530b1d589",
+      "destination_sha256": "d9778dab1ad0c1efc0eb2a2d04382f9cb832e93f5659e7eddb0c512bdc57edfc"
+    },
+    "backend/studio/apps/asset_library/content_audits.py": {
+      "destination": "python/fpl_presentation/media/content_audits.py",
+      "sha256": "11ad120c0b763b678568b5144b5dd55577a95dc2a9ad4eecea2da36cfdb9c3c6",
+      "destination_sha256": "6b546e1bf7577176622b2a4ebe0d8afd4121fcd5756c03bd5f67e2f8c02ed5a4"
+    },
+    "backend/studio/apps/asset_library/content_cleanup.py": {
+      "destination": "python/fpl_presentation/media/content_cleanup.py",
+      "sha256": "a24f9c16412e32100b3038da6eb735c701650ab456d3f5524e76111f5baf0678",
+      "destination_sha256": "5a69ac02da45c25d17ca748b23999964c3317dc33d7de4541b87db7ef83466f7"
+    },
+    "backend/studio/apps/asset_library/content_fingerprints.py": {
+      "destination": "python/fpl_presentation/media/content_fingerprints.py",
+      "sha256": "be09ab9b638ee518ee0ac826b4c019f86e11bd8d4a06bb96180c164db431fb30",
+      "destination_sha256": "b07c16d1b0f1ce7fc817adf4d491bca7456832ea623cad9af6de9a92363315ce"
+    },
+    "backend/studio/apps/asset_library/deletions.py": {
+      "destination": "python/fpl_presentation/media/deletions.py",
+      "sha256": "5ac1a577db64f5af2568d0c00c76f2ade472a24c699eeb647d32f67cd31d4b51",
+      "destination_sha256": "0437df61170078f0fc87bc673ae62ff20b788cc9e7805d5d2b74cd78f2e450ac"
+    },
+    "backend/studio/apps/asset_library/files.py": {
+      "destination": "python/fpl_presentation/media/files.py",
+      "sha256": "f25f9919619d0f16522050000423ae9bcd194c4dbdf6e2e66dd0ba42d34784ae",
+      "destination_sha256": "d497bd600d1dd9a82afbe66c1f95fba4c401dfdab14a5898faa83548bcd86466"
+    },
+    "backend/studio/apps/asset_library/galgame/__init__.py": {
+      "destination": "python/fpl_presentation/media/galgame/__init__.py",
+      "sha256": "2b202c6e4cbe47f2ab4931884fafbd507cfd935aa545e9675ba1100af0cfa1f1",
+      "destination_sha256": "353d238aa264b2d15b8584f502990a12309fd65d50a8e9cea0a0882e8202ba92"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_archives.py": {
+      "destination": "python/fpl_presentation/media/galgame/galgame_archives.py",
+      "sha256": "052478759a19c8607e0859a3b7e1f9fc1a6024175b9a6f3500102de8e42c9a78",
+      "destination_sha256": "754ce6482f012b262728c624d3171fd25a2ba96720c8101167638c8567174d16"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_audio_digest.py": {
+      "destination": "python/fpl_presentation/media/galgame/galgame_audio_digest.py",
+      "sha256": "dfb6ea35264071d35995b956d986cd120cee63a4bf9690b28c997ab1cc02c5e4",
+      "destination_sha256": "b6690925cf7f2983d90818267b5be8a820287a8a84728f54dd3361315a06b889"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_file_changes.py": {
+      "destination": "python/fpl_presentation/media/galgame/galgame_file_changes.py",
+      "sha256": "ac6a1d5eb3be5281f88a1fe8101bb5d11e5ce0e20326cbc17239075f046ff24e",
+      "destination_sha256": "a0768e93185e99fe6ec2ce5841655c730a53913ce68f45349fc59483bcc92c83"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_files.py": {
+      "destination": "python/fpl_presentation/media/galgame/galgame_files.py",
+      "sha256": "a6538185674cec42c78218a9adff20600ddec1cbfbaa970155db25eaa3f1c92b",
+      "destination_sha256": "59762ed99d50ed8b3d1cad7b6cb005bde7eec78c41ec1925080d628bff4c15fe"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_project_removal.py": {
+      "destination": "python/fpl_presentation/media/galgame/galgame_project_removal.py",
+      "sha256": "9a905fd161d3186b7cf0f692d4fd84852ec18c3819c01989cdcfd9db8eb7a2f6",
+      "destination_sha256": "719b3911fc2de5bd22d560bcb505ee0c7f84f396333595b7539750bde352218b"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_upload.py": {
+      "destination": "python/fpl_presentation/media/galgame/galgame_upload.py",
+      "sha256": "06aa3c8022d3070f9130ea9be531b5ac1619110b694cd579313f1a8879e6c171",
+      "destination_sha256": "6b93d89ccb0a6d3d0d9e3360e8c9ce654708f750c7e6e375e63bf1e9733e4707"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_upload_recovery.py": {
+      "destination": "python/fpl_presentation/media/galgame/galgame_upload_recovery.py",
+      "sha256": "1f0db3e320435a186bd15ae78706fdfd1529fee0e62a81a0c6e44abc07d3e5ff",
+      "destination_sha256": "a877010682bfb64ac59e8c5f4e5767d4f40304d749a6c752411db717044b6707"
+    },
+    "backend/studio/apps/asset_library/layout.py": {
+      "destination": "python/fpl_presentation/media/layout.py",
+      "sha256": "9e1e939f3b0c966643ee33da2fbaec75ed7b377daaf90c1abec82723e8c9f80a",
+      "destination_sha256": "02f73e8156ced51cbc8fda7adc5f10c78cc1b6e02eecea67a4ee0f178f1512f2"
+    },
+    "backend/studio/apps/asset_library/library_inputs.py": {
+      "destination": "python/fpl_presentation/media/library_inputs.py",
+      "sha256": "dc608401f6c718b87677322d95b21e7a05167b18bcdc00ab4af51a43779fe54f",
+      "destination_sha256": "1f669713e9fb6bcff5c695a16d027782c04992157c033816765fbfd6434df9aa"
+    },
+    "backend/studio/apps/asset_library/library_outputs.py": {
+      "destination": "python/fpl_presentation/media/library_outputs.py",
+      "sha256": "8df3c0802718117ae3bd81dd4863331b78b929077e942dbe593f04162c01b174",
+      "destination_sha256": "a74591e718e2705a9b478c5684069fc1a8fe2d4091b9a68465a7579e806f643e"
+    },
+    "backend/studio/apps/asset_library/library_reads.py": {
+      "destination": "python/fpl_presentation/media/library_reads.py",
+      "sha256": "93399b0ea2912f748e91bd922bfe0a31af5e76ccc5d1f1edd2bef2e7fa017845",
+      "destination_sha256": "81e862a21054e060e3199867f84d2b6275ef53c983be6c7c36da6fcc7f165114"
+    },
+    "backend/studio/apps/asset_library/motion/__init__.py": {
+      "destination": "python/fpl_presentation/media/motion/__init__.py",
+      "sha256": "5867c51a72eccb5472649d94da2f56be0139cadcd92b44263a5cc29ababf1c32",
+      "destination_sha256": "c48a30a63903b99f73eeaf99b53b1600b78edc48ac9190f21a98dbea5eda548e"
+    },
+    "backend/studio/apps/asset_library/motion/motion_archives.py": {
+      "destination": "python/fpl_presentation/media/motion/motion_archives.py",
+      "sha256": "711282fa0bc5f52555d97e9ff8a63b243a81149e812439f7ce0bd7974fabd4c2",
+      "destination_sha256": "c9ea7cbfdeb2425168f8d2c9807dfc58229275e076a1f41f9a2619f64e964bb0"
+    },
+    "backend/studio/apps/asset_library/motion/motion_files.py": {
+      "destination": "python/fpl_presentation/media/motion/motion_files.py",
+      "sha256": "61d3e9dac6196a85544a78d3ecf4dd24153d3e0dcd35e7fcc4132596f501198f",
+      "destination_sha256": "92ce8e7c0876cf447dfc198a6ffb8e3016e62aa96509182f5450dd9cc626205c"
+    },
+    "backend/studio/apps/asset_library/presentation_archives.py": {
+      "destination": "python/fpl_presentation/media/presentation_archives.py",
+      "sha256": "d4dfa81d3003bd9e7e694caf99d0bf0d1d4abd3b4f8857e1ae5b435c81b5f86f",
+      "destination_sha256": "b9f683d13bf1822c9824997c82cabed9e8f03a36507a4479e2cc7190b25a9763"
+    },
+    "backend/studio/apps/asset_library/previews/__init__.py": {
+      "destination": "python/fpl_presentation/media/previews/__init__.py",
+      "sha256": "cff73a4e88d95fc2f47c348dd960e1017691461f8e6ec542ff4049d4df5f1cfc",
+      "destination_sha256": "b76fbd8658b069cd4c77e2b0d89bca293c5a9264e9cc7a59416ef850ce54fd7d"
+    },
+    "backend/studio/apps/asset_library/previews/thumbnails.py": {
+      "destination": "python/fpl_presentation/media/previews/thumbnails.py",
+      "sha256": "aec4289c33599db2cb09e5a2d3c8721c72cd88e2a4c86adbdf06b561caf717a7",
+      "destination_sha256": "61979ec25de7d24ebc6a893600c7df5f88d14a8c61609ee47c4ab9c7eb93a7b8"
+    },
+    "backend/studio/apps/asset_library/project_links.py": {
+      "destination": "python/fpl_presentation/media/project_links.py",
+      "sha256": "04b7720353e3a69853765038c7e7d7ca98d3e9d23cc44947513756dac6938fa7",
+      "destination_sha256": "94092854a4ada79b5c4fa94081a58302785028340c1c80f9aa8615b19efac0d7"
+    },
+    "backend/studio/apps/asset_library/project_reveal.py": {
+      "destination": "python/fpl_presentation/media/project_reveal.py",
+      "sha256": "96fe60172a412b2d32b9fba989ea53e715deeaf96740f80bde2a5e007bad21c6",
+      "destination_sha256": "c6d38bded1f99ffa8ef3a3fa18870926549317b9e4ce88e53a71f673331442b1"
+    },
+    "backend/studio/apps/asset_library/references/__init__.py": {
+      "destination": "python/fpl_presentation/media/references/__init__.py",
+      "sha256": "adca70eec0057d3c9dc532bce1e6201405815da1f2082632d8c9304501128117",
+      "destination_sha256": "8fd9aa32b6208a4cad524f4690c6162d1c0638ca15ca1682798e53f7fcc52d63"
+    },
+    "backend/studio/apps/asset_library/references/canvas_retention.py": {
+      "destination": "python/fpl_presentation/media/references/canvas_retention.py",
+      "sha256": "b3938174373e840dd3f9253ab8168eff48fcd9cf735e8315cbde59d28d6fb127",
+      "destination_sha256": "9daf8c22c08679019ec6cca6b353be7a17d97fe294385a9c678c2217b5561c09"
+    },
+    "backend/studio/apps/asset_library/references/reference_changes.py": {
+      "destination": "python/fpl_presentation/media/references/reference_changes.py",
+      "sha256": "305ae6eef010aff379ecb4c61808e94e047c3696c901f769298339af2067e842",
+      "destination_sha256": "76dcb4a7de107a6d7ea9f9c050a44a3d8b3f2b9e50ddf17be12de43cbfb46af3"
+    },
+    "backend/studio/apps/asset_library/references/references.py": {
+      "destination": "python/fpl_presentation/media/references/references.py",
+      "sha256": "be8fa005a53ecab6af07fcd9bf12aa441ac619a8c38214193b32318cf89e8609",
+      "destination_sha256": "8e3c14a7ca6918ac78b480a39a563fccb7e70cb66ed28e872b586cee9fcfc466"
+    },
+    "backend/studio/apps/asset_library/references/retention_api.py": {
+      "destination": "python/fpl_presentation/media/references/retention_api.py",
+      "sha256": "44f19f6f607eb9aa30d30ae72843c3081d7315e12f32dbc9913ef0468e67ec4e",
+      "destination_sha256": "903cddedb21f524a09324458cb89938eff7c4dca5137a89abb42c1f3284e075b"
+    },
+    "backend/studio/apps/asset_library/scoped_project_files.py": {
+      "destination": "python/fpl_presentation/media/scoped_project_files.py",
+      "sha256": "15a2a813eb78ab3b4e97c0c591654b46a81b7dd1b511f6f10a7b5cfd7405d94e",
+      "destination_sha256": "afe09a03313bcab9a27d88688a6508aaf230420326766f2b57c0f840f7aef95f"
+    },
+    "backend/studio/apps/asset_library/scoped_writes.py": {
+      "destination": "python/fpl_presentation/media/scoped_writes.py",
+      "sha256": "f8b97427665ac8c0828f9bb5b7c8cf548f0c2a7285fa1c9b056ccd32ac5aa82d",
+      "destination_sha256": "72516604774067f693d33a7f219e4d0806a56528befe1ae42e0fe62bb27c1a44"
+    },
+    "backend/studio/apps/asset_library/storage/__init__.py": {
+      "destination": "python/fpl_presentation/media/storage/__init__.py",
+      "sha256": "ddf84e6a3b2304cf9b934765982e78c84759807a3bd2b3e302ac4f7341ae98c1",
+      "destination_sha256": "847696db3727ca1d55e534d1490e84ae8a5fa04607caf4d0c292ad4f010ca3e4"
+    },
+    "backend/studio/apps/asset_library/storage/asset_edits.py": {
+      "destination": "python/fpl_presentation/media/storage/asset_edits.py",
+      "sha256": "a0955ab4af0bb43241dd84eb0d5b038dcee8fac260c77d5d322fdcf068c84d21",
+      "destination_sha256": "19575bde3c79467e2cd5e61b6e604d216ef25ed567cb48780d40a1d9a1ff17ab"
+    },
+    "backend/studio/apps/asset_library/storage/content_models.py": {
+      "destination": "python/fpl_presentation/media/storage/content_models.py",
+      "sha256": "5ad6388611fbd93058caeb73b5c00ebe818628f4100285488f536c86f2684202",
+      "destination_sha256": "d8912369c2237c0a48874bf2924ab715871c21a3731f7ee08e659ff020413f3b"
+    },
+    "backend/studio/apps/asset_library/storage/context.py": {
+      "destination": "python/fpl_presentation/media/storage/context.py",
+      "sha256": "c6772399b6afc02d576df16bc560f80c1f4e59d007ba0af3189d82fd198c2804",
+      "destination_sha256": "3af1f3575dd600ec0cc4b6f9bd53723c62955ff00ed5e75f6cdfb995a5698c5d"
+    },
+    "backend/studio/apps/asset_library/storage/file_paths.py": {
+      "destination": "python/fpl_presentation/media/storage/file_paths.py",
+      "sha256": "b9abaf34c329ccd1390767967d68fc2bb9bdc4a7a0061374b0e7d2a53e981c79",
+      "destination_sha256": "1f44459748ef092912c36d73a5c07deb96bc20e202e77605d436c7f3dcbee70d"
+    },
+    "backend/studio/apps/asset_library/storage/folders.py": {
+      "destination": "python/fpl_presentation/media/storage/folders.py",
+      "sha256": "310a0ac2002160a7a9dd2b3b5b5935245fb436bdabf9e06caafed0e071257591",
+      "destination_sha256": "66e5885778654e2e2d4f0a1fd8103c3c34d2e03e05fb01f7bf78ea4db411fec1"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/__init__.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/__init__.py",
+      "sha256": "b74d39d6e3e8ff09f39c48cce938f748980ec004edb65fce82575cce65a4997d",
+      "destination_sha256": "b74d39d6e3e8ff09f39c48cce938f748980ec004edb65fce82575cce65a4997d"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/registry.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/registry.py",
+      "sha256": "596e5ecbc50b52f02238a4a86379a4d8d7e5bb7880f16de844d94825193e0f23",
+      "destination_sha256": "ac327f8e76e236e7acae0bd14a77dce3fc8efb390a73b69edb296ccb5568260d"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/__init__.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/__init__.py",
+      "sha256": "c94559ad864ad3f3dcd2931a45e76dbfc4882ae802941020df3eb5f6c6dd2061",
+      "destination_sha256": "c94559ad864ad3f3dcd2931a45e76dbfc4882ae802941020df3eb5f6c6dd2061"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0001.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0001.py",
+      "sha256": "248ccf4920cd10409463eac84c8cb456a672d18f22d7b1aae4c4c8c7875d5279",
+      "destination_sha256": "248ccf4920cd10409463eac84c8cb456a672d18f22d7b1aae4c4c8c7875d5279"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0002.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0002.py",
+      "sha256": "18cc89a485594112dffde163e39f8c28e8f7fb20f94b8e1a56333fad4ab80c4b",
+      "destination_sha256": "18cc89a485594112dffde163e39f8c28e8f7fb20f94b8e1a56333fad4ab80c4b"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0003.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0003.py",
+      "sha256": "e3df6dc654a75f792354930e4113e8514508e23624bcdabbf03c649becde1a47",
+      "destination_sha256": "e3df6dc654a75f792354930e4113e8514508e23624bcdabbf03c649becde1a47"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0004.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0004.py",
+      "sha256": "de9b962014f203b14d6c1f45e8f3969079837d4b0d37aa53adb737ebbf781569",
+      "destination_sha256": "de9b962014f203b14d6c1f45e8f3969079837d4b0d37aa53adb737ebbf781569"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0005.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0005.py",
+      "sha256": "a5d2ddb1b398305b9977caf37a39d279490d88352a3851af568ec91669899696",
+      "destination_sha256": "a5d2ddb1b398305b9977caf37a39d279490d88352a3851af568ec91669899696"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0006.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0006.py",
+      "sha256": "53688fb76141dc11ba1adee1c4d39c5939d3b35b558eb345a7f1b07cdc23b355",
+      "destination_sha256": "53688fb76141dc11ba1adee1c4d39c5939d3b35b558eb345a7f1b07cdc23b355"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0007.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0007.py",
+      "sha256": "99c1a30a46da9efbd90d07ba69ad8aac4dbf9f362565eb3cd175532018d58571",
+      "destination_sha256": "99c1a30a46da9efbd90d07ba69ad8aac4dbf9f362565eb3cd175532018d58571"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0008.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0008.py",
+      "sha256": "f501f9a714a20d52726fe86e2b0084b0240dcf585c6bf853a9fd662b6300819a",
+      "destination_sha256": "f501f9a714a20d52726fe86e2b0084b0240dcf585c6bf853a9fd662b6300819a"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0009.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0009.py",
+      "sha256": "f57ef99fec2deb9e5194a0d57c44b0277a3ddbfba7990c7deed0b3e0ecaeae54",
+      "destination_sha256": "f57ef99fec2deb9e5194a0d57c44b0277a3ddbfba7990c7deed0b3e0ecaeae54"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0010.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0010.py",
+      "sha256": "378f5a468b5a7d79aa69ee7ea74edf774cd15ab4e4f310983fa4afde790484a3",
+      "destination_sha256": "378f5a468b5a7d79aa69ee7ea74edf774cd15ab4e4f310983fa4afde790484a3"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0011.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0011.py",
+      "sha256": "7691363a84342043b701cc9fadcb2ea119105eca905658e16c98fba1768663bd",
+      "destination_sha256": "7691363a84342043b701cc9fadcb2ea119105eca905658e16c98fba1768663bd"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0012.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0012.py",
+      "sha256": "7649757e5c84362d97e74063f6e27f8c92376df672630662a697a5ec78726bec",
+      "destination_sha256": "7649757e5c84362d97e74063f6e27f8c92376df672630662a697a5ec78726bec"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0013.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0013.py",
+      "sha256": "70dc7dea8e9619f876c6ef97d42176389cf0aacf0c6d7600518fbc557d2c75cd",
+      "destination_sha256": "70dc7dea8e9619f876c6ef97d42176389cf0aacf0c6d7600518fbc557d2c75cd"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0014.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0014.py",
+      "sha256": "39f564f47f49784a2e86b85c2c2ee937c2de71be6959cfa6d2af916a5def55cd",
+      "destination_sha256": "39f564f47f49784a2e86b85c2c2ee937c2de71be6959cfa6d2af916a5def55cd"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0015.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0015.py",
+      "sha256": "10ae148499d1688fcc9a0acdc5716ebe0c4d596c9e95c4c616e046a0828f6559",
+      "destination_sha256": "10ae148499d1688fcc9a0acdc5716ebe0c4d596c9e95c4c616e046a0828f6559"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0016.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0016.py",
+      "sha256": "a17e5a52dcad07537cac136976580e74b3cf3b48c8d1e7a07aa2926534385271",
+      "destination_sha256": "a17e5a52dcad07537cac136976580e74b3cf3b48c8d1e7a07aa2926534385271"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0017.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0017.py",
+      "sha256": "3d2f5b181f7fa46804cf9642e4dfe306be24106ca80e2d3ecc5aa4ce1a8f251e",
+      "destination_sha256": "3d2f5b181f7fa46804cf9642e4dfe306be24106ca80e2d3ecc5aa4ce1a8f251e"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0018.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0018.py",
+      "sha256": "eb764b50c661b9e8359e2d3dc67415ba84cdaaf2d303ae5bfcd2ce046b303a72",
+      "destination_sha256": "eb764b50c661b9e8359e2d3dc67415ba84cdaaf2d303ae5bfcd2ce046b303a72"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0019.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0019.py",
+      "sha256": "b4f44f72240e3f450cb2d826f7c4fe92ecda457d225b3ff0651be25f94c2372f",
+      "destination_sha256": "b4f44f72240e3f450cb2d826f7c4fe92ecda457d225b3ff0651be25f94c2372f"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0020.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0020.py",
+      "sha256": "8ba1a86871c214e23111ce32f9fdc134dac599f2de0eb93277bb19e533242db7",
+      "destination_sha256": "8ba1a86871c214e23111ce32f9fdc134dac599f2de0eb93277bb19e533242db7"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0021.py": {
+      "destination": "python/fpl_presentation/media/storage/migrations/versions/v0021.py",
+      "sha256": "27a96cc014620ca50fe5625bcf777fe30dcea97d26dafc6d2c225338aa1966fa",
+      "destination_sha256": "27a96cc014620ca50fe5625bcf777fe30dcea97d26dafc6d2c225338aa1966fa"
+    },
+    "backend/studio/apps/asset_library/storage/models.py": {
+      "destination": "python/fpl_presentation/media/storage/models.py",
+      "sha256": "7bced6aa3037a8d02358b818e7bd8bbb0044e497ed6391ddc3f403ba8c3f3e3a",
+      "destination_sha256": "4a4ec1d09a3b725a18de95f53c35c0380d2f99a7d94fcd777bbe4698b6dc81f5"
+    },
+    "backend/studio/apps/asset_library/storage/projections.py": {
+      "destination": "python/fpl_presentation/media/storage/projections.py",
+      "sha256": "c9a0f952927f505df6f20162d3a417da0c02ebcab2facfd5040b0fc56d5e461e",
+      "destination_sha256": "c387689b631c047e491fb3c930fe543c9e9e1270e352ed456e93ce38d18ece8d"
+    },
+    "backend/studio/apps/asset_library/storage/scope.py": {
+      "destination": "python/fpl_presentation/media/storage/scope.py",
+      "sha256": "b7b0853be97d27d029f1b06ae63e22d99c5481166fb110cf6d73a7b10b0c9a06",
+      "destination_sha256": "c53c9f827b5c59c7bd3c27095ce2d4cabe1fcf6a7de7d377e7e7b06ef23c8011"
+    },
+    "backend/studio/apps/asset_library/storage/service_models.py": {
+      "destination": "python/fpl_presentation/media/storage/service_models.py",
+      "sha256": "21bf8004ae1deb0752a748c7c7354e5e96c4b2896f7a07602b681054c09610b7",
+      "destination_sha256": "bc74105cf78bf4a89a7b450c667edb285cb53859d6beaa25dd612d478e9b85a9"
+    },
+    "backend/studio/apps/asset_library/storage/uploads.py": {
+      "destination": "python/fpl_presentation/media/storage/uploads.py",
+      "sha256": "71ec21e0b36e70227cce08d5a4dee1cde20055435eda560f3922a61fd3041c35",
+      "destination_sha256": "0b97af96a42aec63123e7bab5dbe0196a2584ea742de1b1aec052f0ea83ee1e6"
+    },
+    "backend/studio/apps/asset_library/thought/__init__.py": {
+      "destination": "python/fpl_presentation/media/thought/__init__.py",
+      "sha256": "df1b62ab26a15ce8f77b463a8da881dae605e313abbdf4aeb362d2510dc61eea",
+      "destination_sha256": "ee5ce3d6acd9a415c0ba7c8a64ce9ea337c4850e43b4097fc0d394c3785279cd"
+    },
+    "backend/studio/apps/asset_library/thought/thought_archives.py": {
+      "destination": "python/fpl_presentation/media/thought/thought_archives.py",
+      "sha256": "691a5485e33d101836b1bc97c5701a7850203bb0169b44448c0e98e76e176963",
+      "destination_sha256": "ee437913200e1813dac5214374d52f64061dd94145e718fba5533e80767a345f"
+    },
+    "backend/studio/apps/asset_library/thought/thought_uploads.py": {
+      "destination": "python/fpl_presentation/media/thought/thought_uploads.py",
+      "sha256": "d6f5ec1b70deaeab5dbc4b1524f22bf9a481d0a24e7a659ac820f66ac11eb4f5",
+      "destination_sha256": "6bbcd99aaf8b423136a151820d74c350285958ab8246b92bd5aa21ec12b463fa"
+    },
+    "backend/studio/apps/asset_library/transport/__init__.py": {
+      "destination": "python/fpl_presentation/media/transport/__init__.py",
+      "sha256": "661adb2c6dc0acb341ed4716eecddb2b0b04fcd3a928ee3085d758f9df43b053",
+      "destination_sha256": "359eb7a9024ca41b97863406449339e5ee49a975321688301b27ee669e3251bc"
+    },
+    "backend/studio/apps/asset_library/transport/content_http.py": {
+      "destination": "python/fpl_presentation/media/transport/content_http.py",
+      "sha256": "9b35c4da158993a583003624c30da160295b424ac3b47843f51e63ae4a1546f2",
+      "destination_sha256": "3a807c74515211b530b6cda0de99de2597be1b9b8c133433e92d28706a089de2"
+    },
+    "backend/studio/apps/asset_library/transport/service/__init__.py": {
+      "destination": "python/fpl_presentation/media/transport/service/__init__.py",
+      "sha256": "82cad7398c0e658fd7b94cf80d4aeba5f295ff0af78c882066ac63465609e119",
+      "destination_sha256": "82cad7398c0e658fd7b94cf80d4aeba5f295ff0af78c882066ac63465609e119"
+    },
+    "backend/studio/apps/asset_library/transport/service/annotation_assets.py": {
+      "destination": "python/fpl_presentation/media/transport/service/annotation_assets.py",
+      "sha256": "f98f87642a4a5c3359c696d671bb58648366c5813ec25dda9420265e956db526",
+      "destination_sha256": "bf91c95ab95fdc5a698d5b51eee21c6151ddd2c0b96203a53fdeccbdcbfb9a1e"
+    },
+    "backend/studio/apps/asset_library/transport/service/archive_http.py": {
+      "destination": "python/fpl_presentation/media/transport/service/archive_http.py",
+      "sha256": "0a21572a783bc30b1443c932ffb01ac76319fdacd7a23c8e755badfc62be7748",
+      "destination_sha256": "264de2a131b2778cc2c650e6f09a590935b30270b4a4547b2f2037e3afe3ecb6"
+    },
+    "backend/studio/apps/asset_library/transport/service/community_assets.py": {
+      "destination": "python/fpl_presentation/media/transport/service/community_assets.py",
+      "sha256": "163f9ed54cdf6e0e8114487f6f3eec23ed9ea25a7ce00acb6464dd8212fc7b58",
+      "destination_sha256": "900e6f87569def368d6b487d27b2b771ce99f611b5adfa5f0c514ef8690ef9f2"
+    },
+    "backend/studio/apps/asset_library/transport/service/community_uploads.py": {
+      "destination": "python/fpl_presentation/media/transport/service/community_uploads.py",
+      "sha256": "ed86246094cbbd03003a607ef067952f1191d79511567a9a60c806730e394f1c",
+      "destination_sha256": "a67ae2df80eea1e772e13f4365b8b7914e9d42d5d2fca92906411ab891d9b5bf"
+    },
+    "backend/studio/apps/asset_library/transport/service/context.py": {
+      "destination": "python/fpl_presentation/media/transport/service/context.py",
+      "sha256": "eba34d02bf5afe2fd880b24a6bd4302de1733c79f5cc52b8edbdcf8a69bb4d08",
+      "destination_sha256": "dc9718c7091a0313ea7bebb7450e29bde760e1029cf757633c04eec02fe7ee1e"
+    },
+    "backend/studio/apps/asset_library/transport/service/files.py": {
+      "destination": "python/fpl_presentation/media/transport/service/files.py",
+      "sha256": "18233b7f16453e15d0c3f2f5543f2de112720fb34b06d513fd0a0c758f757cb8",
+      "destination_sha256": "20958db04f773cc0c925c3c0bd4777b7bedc84b12ae12356a36e13ce04c419b4"
+    },
+    "backend/studio/apps/asset_library/transport/service/galgame_archives.py": {
+      "destination": "python/fpl_presentation/media/transport/service/galgame_archives.py",
+      "sha256": "02a71cde4bf87a2f1b98998b007f01d8b9bb7053efbcd9e2b273198246df92b4",
+      "destination_sha256": "7d8b817fc50a2c6797877654c1e43f5a069e1e8a6196034281b5eb138978eff0"
+    },
+    "backend/studio/apps/asset_library/transport/service/galgame_assets.py": {
+      "destination": "python/fpl_presentation/media/transport/service/galgame_assets.py",
+      "sha256": "5ab8fffc85dc6f722d2f6e77068ee68fd8e7cb97c3559f774d02ce01a1a0349e",
+      "destination_sha256": "ce1e26f3d69dca35048d27648ab532b149d733eb90bddbb507e80886b6ec7ec7"
+    },
+    "backend/studio/apps/asset_library/transport/service/galgame_upload.py": {
+      "destination": "python/fpl_presentation/media/transport/service/galgame_upload.py",
+      "sha256": "ac2bab41c93fcb6e7c3c3549dbe91c48be99a65e5c4d9de4b78439a769154926",
+      "destination_sha256": "33f31f6bc806f02a8267a6dd89c8220ff36832883ea82147ce0a8612c0d39d75"
+    },
+    "backend/studio/apps/asset_library/transport/service/layout.py": {
+      "destination": "python/fpl_presentation/media/transport/service/layout.py",
+      "sha256": "055353e9c0e7c125720d636413a01fa6a8d00228dbed0ff56e38928d85aad71d",
+      "destination_sha256": "fa4234a40aac004bfa45568c688bd36aa447c1fa1abf6b15ad6e10eb7665e1c7"
+    },
+    "backend/studio/apps/asset_library/transport/service/library_inputs.py": {
+      "destination": "python/fpl_presentation/media/transport/service/library_inputs.py",
+      "sha256": "c9a2cfff23a5d1e7091cd4972c988f2f57ffff47e5789ed9436d911ee37af45f",
+      "destination_sha256": "47a20f0eaeed585cc42133740faabe8a1b2d1174ef10ed6317b11388d0237592"
+    },
+    "backend/studio/apps/asset_library/transport/service/library_outputs.py": {
+      "destination": "python/fpl_presentation/media/transport/service/library_outputs.py",
+      "sha256": "bece9f606a63aaf073b3a55d5abcc9aa8c87149e58d0163f4c32998764c7b459",
+      "destination_sha256": "e51ee72b3001011a0f0e1386298882d8515d519ee69eec22e1fe86f03ec47d84"
+    },
+    "backend/studio/apps/asset_library/transport/service/motion_archives.py": {
+      "destination": "python/fpl_presentation/media/transport/service/motion_archives.py",
+      "sha256": "de98c64f7527e34bfdacc0b67131a1cf96f9b048759a25f93f50167748dbff12",
+      "destination_sha256": "44b0440202887422c2d24e01c0d933686eca6b7650f599776da62f5e2608c067"
+    },
+    "backend/studio/apps/asset_library/transport/service/motion_assets.py": {
+      "destination": "python/fpl_presentation/media/transport/service/motion_assets.py",
+      "sha256": "86ab8e30525d0a6c42ecc18bbae49e3b8ea74aee12d5935db13aa50a5042b088",
+      "destination_sha256": "d58496e6ad329a657c094bb7ec47a7e5f0b27e1ee71d8afd955057e927f8c24f"
+    },
+    "backend/studio/apps/asset_library/transport/service/motion_preview.py": {
+      "destination": "python/fpl_presentation/media/transport/service/motion_preview.py",
+      "sha256": "ef8d4cc898a32bfd1f2906d2696e42d49955ffbf163e4d4a5a0b150edacd9f61",
+      "destination_sha256": "44cdb1fad315ff309c80de56f0eb8a68813363ddc96abc0c288aab2935084be4"
+    },
+    "backend/studio/apps/asset_library/transport/service/motion_snapshot.py": {
+      "destination": "python/fpl_presentation/media/transport/service/motion_snapshot.py",
+      "sha256": "b8a9f0bee6cd138ec476632b13da8bf13c2f12ce15df6ae27e559fe53ea51db9",
+      "destination_sha256": "679cc0e723096ba90d67726ca397ac378c8b7f54ae10df579a49680a40513d9f"
+    },
+    "backend/studio/apps/asset_library/transport/service/presentation_archives.py": {
+      "destination": "python/fpl_presentation/media/transport/service/presentation_archives.py",
+      "sha256": "672969900fb3204ae2b367dbc8a27ae65efa12f5eaafe56f1ac0eb79207cdb84",
+      "destination_sha256": "bd50052bc59de1a4441b24ce5a157ec42c322ea2467b7f1646b0067bee800c16"
+    },
+    "backend/studio/apps/asset_library/transport/service/presentation_assets.py": {
+      "destination": "python/fpl_presentation/media/transport/service/presentation_assets.py",
+      "sha256": "a4372b66ece3ddf41279cbfb8c8047d3dbbbaf1e2e48a8de29577f229515cfdc",
+      "destination_sha256": "b4df47a0011d41d1ba6ffd44503666d21322cb5582b331b5a850f42fe7a518b3"
+    },
+    "backend/studio/apps/asset_library/transport/service/project_links.py": {
+      "destination": "python/fpl_presentation/media/transport/service/project_links.py",
+      "sha256": "c6c119c865c968b9310eec9f778c7bbac1e0850704505f26a8c856cd01bb090d",
+      "destination_sha256": "1fe1874c01bb688a1188df7acf9b0cfa61eb430f3f575278934c9f398985f728"
+    },
+    "backend/studio/apps/asset_library/transport/service/project_reveal.py": {
+      "destination": "python/fpl_presentation/media/transport/service/project_reveal.py",
+      "sha256": "a677f949cc503da3d4117e49f2a715317717367d4a6f926bde001bbc3da97091",
+      "destination_sha256": "e611a501b2761ca34b2b232a8febfac33e3fda84efe4967887519bf6f816db2a"
+    },
+    "backend/studio/apps/asset_library/transport/service/thought_archives.py": {
+      "destination": "python/fpl_presentation/media/transport/service/thought_archives.py",
+      "sha256": "80877edac769f7dd236e0ec30e4a58f415ff6028c9f1072c08794ea093c0370e",
+      "destination_sha256": "609d8450fa36178204a650c5245bd8965d862ba7a4a6b626dd26dc500ad9a7e9"
+    },
+    "backend/studio/apps/asset_library/transport/service/thought_library.py": {
+      "destination": "python/fpl_presentation/media/transport/service/thought_library.py",
+      "sha256": "277feec41781605cc8002ca4a720af04c966be7c9d77770d9446158223f97fc9",
+      "destination_sha256": "ae1e517c8254c8757a89059fda1496e7b0c8c52197da49ba83cfd0b15cd18fc6"
+    },
+    "backend/studio/apps/asset_library/transport/service/thought_uploads.py": {
+      "destination": "python/fpl_presentation/media/transport/service/thought_uploads.py",
+      "sha256": "f02a369efe1df3a86434b3864f73764591d049312f52f00695a1f89b938dac85",
+      "destination_sha256": "a4cd4a1bd4597266374121bd930ac3664e90ae14687d92043d90d2091f6638fe"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_archives.py": {
+      "destination": "python/fpl_presentation/media/transport/service/video_archives.py",
+      "sha256": "276d6ecd2f3b4ffc9b7af5a489eb60629ececbe6a695885342a04aae1b959ada",
+      "destination_sha256": "4479838240fbc5d65560c49a3fc27fda3736c0df882c98ecb2c6b78f469c267d"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_assets.py": {
+      "destination": "python/fpl_presentation/media/transport/service/video_assets.py",
+      "sha256": "52a968a6306ac11082efb98e255154c456fe84b578aef54ae086bf00593f2bbc",
+      "destination_sha256": "a9fb28355de827fdd38db9c86da2154205b652769270ee0236172deae5358ff0"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_originals.py": {
+      "destination": "python/fpl_presentation/media/transport/service/video_originals.py",
+      "sha256": "4526490bf706274ee5e8816f4025838a8a5e6afb55bb87ad3f34319158e12912",
+      "destination_sha256": "f6fa0bf1321dfb8074962a865ecec869880ad87d590ed6e1df2606d5ad409439"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_render_outputs.py": {
+      "destination": "python/fpl_presentation/media/transport/service/video_render_outputs.py",
+      "sha256": "37e8a90048aa3c3cd004c2d900687b997222918d722e0393805503fba876e850",
+      "destination_sha256": "f216cac8b217799bba8a07ccbd4aeeca88a70ade341943be9eafa5de9d2749c7"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_segment_bundles.py": {
+      "destination": "python/fpl_presentation/media/transport/service/video_segment_bundles.py",
+      "sha256": "f7eb69d6ad61b29d71108345cacc49c6f090312fbb20007db3237123299f4f63",
+      "destination_sha256": "5503de4df19bb56a374eeb9ca46822058fc8ccdcb4daf2b1c9323b286049e150"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_segment_handoffs.py": {
+      "destination": "python/fpl_presentation/media/transport/service/video_segment_handoffs.py",
+      "sha256": "9060307e747790e35be0256d4756d82ea1e871ea1c86b0b9fa310f8a1ebd63c4",
+      "destination_sha256": "72e46c61f1623f38e3628bebfeb02d6a81b045b9b5607d02dbc1cf7c4db5e52a"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_segment_outputs.py": {
+      "destination": "python/fpl_presentation/media/transport/service/video_segment_outputs.py",
+      "sha256": "db53b457c683c96757fdbfce5e69a5f2620b440a0d08e3e9f78c96b1409131d1",
+      "destination_sha256": "e131c81a2f94123b3693cb8aea23db481884e92d9a2a1cd97eed84b3ed096420"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_acceptance.py": {
+      "destination": "python/fpl_presentation/media/transport/service/visual_acceptance.py",
+      "sha256": "52becf557448b810097dbe0bb7107c35232b59024e5274976c7fa176b04e456d",
+      "destination_sha256": "85119a0dcb31a72424d8c2dcf5df49a4d646c8d8a5bce31b8c436cd7dcb13031"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_agent_media.py": {
+      "destination": "python/fpl_presentation/media/transport/service/visual_agent_media.py",
+      "sha256": "e5bef12105a8d9d6a12933768acae13fde80caa302f18386c3936d862c989fee",
+      "destination_sha256": "e68a7fd889482c003cae54abae55851050142661b0f04ab181dd2bf0ccdc1373"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_archives.py": {
+      "destination": "python/fpl_presentation/media/transport/service/visual_archives.py",
+      "sha256": "73452c595da95ff37578c66c9cff64c5c46b98a32f80a7b097b98b1758c9b6a5",
+      "destination_sha256": "9e961b8cf730c2c525e9474b35aa86489f0f2726f3c2335e3dc3a99541de0828"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_generation.py": {
+      "destination": "python/fpl_presentation/media/transport/service/visual_generation.py",
+      "sha256": "d5b02e01c83f9d126553f583e1aab0f28fac2c77b57a38bb5991eff31061a3a0",
+      "destination_sha256": "1e5b1e1d74fcf1c0a1d110debf761cb0f270002b4ac91332ce5930535d968fe0"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_grids.py": {
+      "destination": "python/fpl_presentation/media/transport/service/visual_grids.py",
+      "sha256": "f3d0a6a267b9cebaec23997805980d7bb38243e9e22ead9db20986eb19d4f682",
+      "destination_sha256": "a24d18397f43afa1171a7030aa88b0f8ab6f3107a5be8a406e223156faf00480"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_sample_assets.py": {
+      "destination": "python/fpl_presentation/media/transport/service/visual_sample_assets.py",
+      "sha256": "a00cea89df6b95a5ee18b49b411ecc25910e0fbaef74b0f3aa32070dbdbb860e",
+      "destination_sha256": "f690312ff2ca11ba7390228522c9203928f708918c9d1c349afadf0703e27297"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_snapshot.py": {
+      "destination": "python/fpl_presentation/media/transport/service/visual_snapshot.py",
+      "sha256": "b20e6bc0ca40c7d61704f036af0b49e61e9a53cfc2426606319f797f0498c013",
+      "destination_sha256": "7f6546e36b3003b0ccd4a729cef2c29965c2ed22a8907fe38f86f0189d17ad7d"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_upload.py": {
+      "destination": "python/fpl_presentation/media/transport/service/visual_upload.py",
+      "sha256": "adc3bff873d5f6bc57c1a55b5f511060f21097f6c6dad0e2a76692698daff0f7",
+      "destination_sha256": "fddddee944e158ae88cbd3083c997bd10d1742b2279a6e20ca05834ec47d73b2"
+    },
+    "backend/studio/apps/asset_library/video/__init__.py": {
+      "destination": "python/fpl_presentation/media/video/__init__.py",
+      "sha256": "eb4117f53a23cfefda15d3444c0af48fa487e4bce8a2b9e07180af7444770bd1",
+      "destination_sha256": "c804473d0cf3bab79b6f3648882de79f401ed68a761928846c2570d5c7d02b34"
+    },
+    "backend/studio/apps/asset_library/video/video_archives.py": {
+      "destination": "python/fpl_presentation/media/video/video_archives.py",
+      "sha256": "1c17874f37a228b07d80e9c98f07b7fca8f359405670389a052be8436c35bc6a",
+      "destination_sha256": "c1ed938f21c2b8ba4b0893bb4472b2c8515663a2ec2ab7392e7b845749a6d979"
+    },
+    "backend/studio/apps/asset_library/video/video_file_changes.py": {
+      "destination": "python/fpl_presentation/media/video/video_file_changes.py",
+      "sha256": "e56a86e0eed6258726c5141e41260bd6fa84774c797d2f15db4d76bd04ea9d8c",
+      "destination_sha256": "11618a5daf2f605d00ffa3b1dd337abd911015cb2783728c9e99eedfb11b6553"
+    },
+    "backend/studio/apps/asset_library/video/video_files.py": {
+      "destination": "python/fpl_presentation/media/video/video_files.py",
+      "sha256": "6450ad4f413b81bd653bfc30e19f802fcb21c3d5ca972a51a1dd579fbc2213b0",
+      "destination_sha256": "2f3801ae9fc7484efa9c76d2fb77b9cdbcee85a00df2aeb177d112d87e8e84e5"
+    },
+    "backend/studio/apps/asset_library/video/video_segment_bundles.py": {
+      "destination": "python/fpl_presentation/media/video/video_segment_bundles.py",
+      "sha256": "fe317dc64ba843f7f82e68e94b45e60cb4b46444dbda6376bcd7e6a321dbed0e",
+      "destination_sha256": "ff76dcf486e99b8b0283f3aed85ceee2a16dd19a79a6d8c7f4ce0fc9c813d3ff"
+    },
+    "backend/studio/apps/asset_library/video/video_segment_files.py": {
+      "destination": "python/fpl_presentation/media/video/video_segment_files.py",
+      "sha256": "c70671d49c1928e9690579fdbceda838a717a2deab6f77264f0b164c0a354766",
+      "destination_sha256": "69c04e03d7f18484a0c60001fcf3392342d7f4dbf3db2d37ca7b432cadba9788"
+    },
+    "backend/studio/apps/asset_library/video/video_segment_handoffs.py": {
+      "destination": "python/fpl_presentation/media/video/video_segment_handoffs.py",
+      "sha256": "3cd7252e906aa7f22c4dac352c942f3f6088e505b685e4a0920a36ea203220e6",
+      "destination_sha256": "d6c221037ea572e80844c302be54c69db5e47f15bc11d950b48b3d79265e079f"
+    },
+    "backend/studio/apps/asset_library/visual/__init__.py": {
+      "destination": "python/fpl_presentation/media/visual/__init__.py",
+      "sha256": "f231ca996cd56a9dd405899dd8065d9cd24a1e36acb5b54dce585768c9bf6a6c",
+      "destination_sha256": "bc7b456c456b980e81be5a01261ebc6b4be39d45b53d90209970c0e82a77b790"
+    },
+    "backend/studio/apps/asset_library/visual/visual_acceptance_files.py": {
+      "destination": "python/fpl_presentation/media/visual/visual_acceptance_files.py",
+      "sha256": "204e0786b8650e2d2aa0c12ca84b69265bd05f3823abef7e749b0991080d127f",
+      "destination_sha256": "267f9d310ce7d145f07d4f64de0a264e075c8c6f9d011f3a655302affee25654"
+    },
+    "backend/studio/apps/asset_library/visual/visual_agent_media.py": {
+      "destination": "python/fpl_presentation/media/visual/visual_agent_media.py",
+      "sha256": "1db80e533ff396bdd34001b043e7c8373b11448d0fc9044d1ff6921e2b255296",
+      "destination_sha256": "63c2dd06184ccc3465207c1a4d298e597893537d3b4b222eaf40e89aad30c659"
+    },
+    "backend/studio/apps/asset_library/visual/visual_archives.py": {
+      "destination": "python/fpl_presentation/media/visual/visual_archives.py",
+      "sha256": "6aa7caff950e9fb9ea23f886ff2127cccb1a0bac14e81932da99282c2ec89518",
+      "destination_sha256": "8bbc78d38c0ac78957ab4eff425a820f22e312823338a0c2c07e5f1c9b858544"
+    },
+    "backend/studio/apps/asset_library/visual/visual_evidence_upload.py": {
+      "destination": "python/fpl_presentation/media/visual/visual_evidence_upload.py",
+      "sha256": "dbf82131c31b76a8bb241b22abe6cc15b32d9a07e89f5ae8b152d105e8859c28",
+      "destination_sha256": "8a6eb315f38853d04e507e902850c7defab7bed2a90b60645c2d9ffdf33b4976"
+    },
+    "backend/studio/apps/asset_library/visual/visual_generation_files.py": {
+      "destination": "python/fpl_presentation/media/visual/visual_generation_files.py",
+      "sha256": "77103a8d1325d1cf833ecfb6b9ff57f5fbac1aee4c87da230002326e2fe76b11",
+      "destination_sha256": "9de21f4f775ce3c004d589da7c4d34b6cc5b709c5c552e04f5d338669e61d0ad"
+    },
+    "backend/studio/apps/asset_library/visual/visual_grid_files.py": {
+      "destination": "python/fpl_presentation/media/visual/visual_grid_files.py",
+      "sha256": "3805229818ea504ae8a9858251367ad950a9d62655724c64eea318ab759bed75",
+      "destination_sha256": "aa5a04cf88405c42aee256a0ab09849c0771947fc45e2c016dd36a91ebd89f67"
+    },
+    "backend/studio/apps/asset_library/visual/visual_project_removal.py": {
+      "destination": "python/fpl_presentation/media/visual/visual_project_removal.py",
+      "sha256": "15ceba10763068eb2bf1eeec91faa98e1c0e0ab30c7754b5ff788562a26320f0",
+      "destination_sha256": "6d9d0a64758261c68d71ec99ab36f22b7189a3994e88a07ea4cdbe05f45e4b96"
+    },
+    "backend/studio/apps/asset_library/visual/visual_snapshot_files.py": {
+      "destination": "python/fpl_presentation/media/visual/visual_snapshot_files.py",
+      "sha256": "afc822459cf6fa27a7c70eb3092087c4160f2860456d21d7613ba31d603d5e8d",
+      "destination_sha256": "45319079833ac2eba4e5f8a1ff50fbb093f4537b717dbe249dbfeabd9f691598"
+    },
+    "backend/studio/apps/asset_library/visual/visual_upload_stages.py": {
+      "destination": "python/fpl_presentation/media/visual/visual_upload_stages.py",
+      "sha256": "eacdb8530430f78d40f547b76623bfdd4665d0e1a09ad984e8d6b35ee8f335a0",
+      "destination_sha256": "0c1e1e0dcbb27f787eb2abe5f50504db0f3d35e883b1268ffbf8867c81548490"
+    },
+    "backend/studio/apps/media_rendering/__init__.py": {
+      "destination": "python/fpl_presentation/rendering/__init__.py",
+      "sha256": "057503cc9e3f27e21c6f2cb297667b03f9725a926153d1d038f7114794e29c50",
+      "destination_sha256": "057503cc9e3f27e21c6f2cb297667b03f9725a926153d1d038f7114794e29c50"
+    },
+    "backend/studio/apps/media_rendering/clients/__init__.py": {
+      "destination": "python/fpl_presentation/rendering/clients/__init__.py",
+      "sha256": "ed7974c4beecfb5d714a3c6541b4ba171fd59ee91f02d11e421a0ff144411772",
+      "destination_sha256": "ed7974c4beecfb5d714a3c6541b4ba171fd59ee91f02d11e421a0ff144411772"
+    },
+    "backend/studio/apps/media_rendering/clients/media_sources.py": {
+      "destination": "python/fpl_presentation/rendering/clients/media_sources.py",
+      "sha256": "c8004a9a04d69cb4fb214850548d7e3039b59ee84316e39d916eadc60c06c7c6",
+      "destination_sha256": "3967c79dfa7b5df973fac77f650ebfbb83d8fb521934f1a74351952ecd6fbfc1"
+    },
+    "backend/studio/apps/media_rendering/galgame_export_jobs.py": {
+      "destination": "python/fpl_presentation/rendering/galgame_export_jobs.py",
+      "sha256": "46f29456b91e5c5ba5062fce00976c08370e9ab3cb070bf15299841506b4f6cc",
+      "destination_sha256": "a6e3925db0d87df88dd9a181d473ca529d5f7db5e2b6c69f1b3facae7d55b8ed"
+    },
+    "backend/studio/apps/media_rendering/galgame_frames.py": {
+      "destination": "python/fpl_presentation/rendering/galgame_frames.py",
+      "sha256": "f1deafc859d0883e000ff0673a5c3f20cf8b1a8dac5d7b3a5195f613d01cb74d",
+      "destination_sha256": "2325c67f4c351b6dc051ff235d7dbf66094447bfbe91141efbd835dcd4ec4878"
+    },
+    "backend/studio/apps/media_rendering/galgame_handoff_package.py": {
+      "destination": "python/fpl_presentation/rendering/galgame_handoff_package.py",
+      "sha256": "ed04ac4b81a38096fb470d3ea96e4da5fe5ad1e240c63b810bbb54bc019c8d11",
+      "destination_sha256": "9b0c9685be8fc7e7f2880c29780009f713d76a56033aecb7626bb9e2f28b6ffb"
+    },
+    "backend/studio/apps/media_rendering/inputs.py": {
+      "destination": "python/fpl_presentation/rendering/inputs.py",
+      "sha256": "af3f7c89817411fb674ae5be64ec1e080c47caf4256f134335804eeebb6a0423",
+      "destination_sha256": "37a4e394346192b82c9b53c2b78facfdc8f3fe0eaebf710394a6b31e9bed0c3f"
+    },
+    "backend/studio/apps/media_rendering/local/__init__.py": {
+      "destination": "python/fpl_presentation/rendering/local/__init__.py",
+      "sha256": "4b07c9bcf09b3b223dc3fc1c8b26ff3dd9c523da8140306dba6e52c7c3f82de2",
+      "destination_sha256": "4b07c9bcf09b3b223dc3fc1c8b26ff3dd9c523da8140306dba6e52c7c3f82de2"
+    },
+    "backend/studio/apps/media_rendering/local/animated_image.py": {
+      "destination": "python/fpl_presentation/rendering/local/animated_image.py",
+      "sha256": "7e36f534656572d9c5f8c0c7ff3d0f3f4772ecf0286a4dbcb9082ce45733aba9",
+      "destination_sha256": "7e36f534656572d9c5f8c0c7ff3d0f3f4772ecf0286a4dbcb9082ce45733aba9"
+    },
+    "backend/studio/apps/media_rendering/local/assets/NotoSansSC-Medium.ttf": {
+      "destination": "python/fpl_presentation/rendering/local/assets/NotoSansSC-Medium.ttf",
+      "sha256": "ca094f6b0001fb048ca39ddd797a0cdb0179e1e55c6561e111c49c3e6a61d7b7",
+      "destination_sha256": "ca094f6b0001fb048ca39ddd797a0cdb0179e1e55c6561e111c49c3e6a61d7b7"
+    },
+    "backend/studio/apps/media_rendering/local/assets/NotoSansSC-Regular.ttf": {
+      "destination": "python/fpl_presentation/rendering/local/assets/NotoSansSC-Regular.ttf",
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "destination_sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+    },
+    "backend/studio/apps/media_rendering/local/assets/OFL.txt": {
+      "destination": "python/fpl_presentation/rendering/local/assets/OFL.txt",
+      "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb",
+      "destination_sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb"
+    },
+    "backend/studio/apps/media_rendering/local/audio_matching.py": {
+      "destination": "python/fpl_presentation/rendering/local/audio_matching.py",
+      "sha256": "10f2ec9a6f476847c73a9b2ed4f299ac34700e69aa3ae5ecd7e9de62315a079c",
+      "destination_sha256": "ff9eb47dda887f47e4b390b594a19bcb81c094f150649d83354f433e849c3ed3"
+    },
+    "backend/studio/apps/media_rendering/local/audio_transitions.py": {
+      "destination": "python/fpl_presentation/rendering/local/audio_transitions.py",
+      "sha256": "d17ba08bf0e120fbb695cf408614d325f0321be50e789d3282a528f4d372c3b5",
+      "destination_sha256": "d17ba08bf0e120fbb695cf408614d325f0321be50e789d3282a528f4d372c3b5"
+    },
+    "backend/studio/apps/media_rendering/local/chroma_key.py": {
+      "destination": "python/fpl_presentation/rendering/local/chroma_key.py",
+      "sha256": "fe55188da97ae674119a79839907fb9ca7db205179fd831488dfa55069d98a2f",
+      "destination_sha256": "139aec31c803dae61d17dafe9663c02576c699798c60980d8fc84a6fa517283f"
+    },
+    "backend/studio/apps/media_rendering/local/directional_transitions.py": {
+      "destination": "python/fpl_presentation/rendering/local/directional_transitions.py",
+      "sha256": "4a6c2b05f4009ae9e554dee1f2770c0e3b426000a1323e3e88ab5af5eb6c1188",
+      "destination_sha256": "4a6c2b05f4009ae9e554dee1f2770c0e3b426000a1323e3e88ab5af5eb6c1188"
+    },
+    "backend/studio/apps/media_rendering/local/evaluator.py": {
+      "destination": "python/fpl_presentation/rendering/local/evaluator.py",
+      "sha256": "94f1843db013a3c9fbc40d65386501227b034a490357209a4607007d601ea96f",
+      "destination_sha256": "e324a0410e88e02cbdfeafd945a4e7f227dcaf3f5779c4736915fa2587d5900b"
+    },
+    "backend/studio/apps/media_rendering/local/file_previews.py": {
+      "destination": "python/fpl_presentation/rendering/local/file_previews.py",
+      "sha256": "396debf3fabcd04c305db1a7a454049a75fc6e4663cbe3bddc44b8de0547f701",
+      "destination_sha256": "396debf3fabcd04c305db1a7a454049a75fc6e4663cbe3bddc44b8de0547f701"
+    },
+    "backend/studio/apps/media_rendering/local/frame_renderer.py": {
+      "destination": "python/fpl_presentation/rendering/local/frame_renderer.py",
+      "sha256": "d784cba7a10a56676a27c8927014266456261f5f03a532435450989fe7d80f68",
+      "destination_sha256": "4ffe406b0f44c65c471c49d006434bd2bfd603a583caf443e75a91a55ef002c7"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/__init__.py": {
+      "destination": "python/fpl_presentation/rendering/local/galgame/__init__.py",
+      "sha256": "fccbf43999b05193f04dc824946fb720186c6f05404405e48aa8d291845fa00b",
+      "destination_sha256": "fccbf43999b05193f04dc824946fb720186c6f05404405e48aa8d291845fa00b"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/actors.py": {
+      "destination": "python/fpl_presentation/rendering/local/galgame/actors.py",
+      "sha256": "99c1891b458c03fef5f893678ac2df10cce78d332eedbffe4307ce761c58a5dd",
+      "destination_sha256": "19766958280d9822b7e95bd4e754e97fd2a20e18021a8eaa5f037b3d9db88230"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/compiler.py": {
+      "destination": "python/fpl_presentation/rendering/local/galgame/compiler.py",
+      "sha256": "562857c4a62ddf8272fe7566f13fe1299e712198c8d452266f2d0cbc261fd3d1",
+      "destination_sha256": "ce60912da5f7fde08074f4673cce994055495d8a5732ab117213272b5503f96d"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/dialogue.py": {
+      "destination": "python/fpl_presentation/rendering/local/galgame/dialogue.py",
+      "sha256": "0ad539c780a4ab0f53f2f00f237945892d31aafa91e9ce193ad321e7c6e8e849",
+      "destination_sha256": "d8e25072cd3e769c7bfe0fcd30cae1f6cbfb9a0f1c9dd09b67b4b1d365d7efae"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/events.py": {
+      "destination": "python/fpl_presentation/rendering/local/galgame/events.py",
+      "sha256": "840fa0c8e5a8128b05c995fb9c616de812ec24fc8907a94bb9f6ef0054c3d675",
+      "destination_sha256": "ac072380df4db6f6712f9fa7cfe71c16fe65b6221c512dcaf6c396e61518feaf"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/export_output.py": {
+      "destination": "python/fpl_presentation/rendering/local/galgame/export_output.py",
+      "sha256": "098dba1889dad0bf44d23110ab0d78ef907c1a052af58e3d898ea3e342bb4a80",
+      "destination_sha256": "50259a71a8e9087aa3959d7c3acdccfe86ef772a0f8433370bea55c9a938a10c"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/lip_sync.py": {
+      "destination": "python/fpl_presentation/rendering/local/galgame/lip_sync.py",
+      "sha256": "7b2951cd092492f3d36d9e953e6ef85e562e11ae92dee29488e174613cc1ffc9",
+      "destination_sha256": "7b2951cd092492f3d36d9e953e6ef85e562e11ae92dee29488e174613cc1ffc9"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/timing.py": {
+      "destination": "python/fpl_presentation/rendering/local/galgame/timing.py",
+      "sha256": "eca8f57685769399f1de6183ecdcb124f8c4d7c0d229a24852566692e8b685a3",
+      "destination_sha256": "eca8f57685769399f1de6183ecdcb124f8c4d7c0d229a24852566692e8b685a3"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/values.py": {
+      "destination": "python/fpl_presentation/rendering/local/galgame/values.py",
+      "sha256": "bbda8e7406c565e241fd786f4dfd5565060d433a5aad52e06fbe4fc2ef1a2989",
+      "destination_sha256": "72d3914ca0ed2342682d05cec5e9c793412749c4eade6a7418ba7e882eabc38b"
+    },
+    "backend/studio/apps/media_rendering/local/gif_upload.py": {
+      "destination": "python/fpl_presentation/rendering/local/gif_upload.py",
+      "sha256": "015287164f3de40fa5da65189836775ad323ffcff518a5482914db41982b4869",
+      "destination_sha256": "8aaa2ad0e64d48e19c358827db6e4a8fc346b5f1cbdd8fe594216ebb67d5d915"
+    },
+    "backend/studio/apps/media_rendering/local/image_grid.py": {
+      "destination": "python/fpl_presentation/rendering/local/image_grid.py",
+      "sha256": "57cb0822a7787e36cda9abc6f628bdd443fc2cdbeff89dad59d2b3b612808879",
+      "destination_sha256": "57cb0822a7787e36cda9abc6f628bdd443fc2cdbeff89dad59d2b3b612808879"
+    },
+    "backend/studio/apps/media_rendering/local/inputs.py": {
+      "destination": "python/fpl_presentation/rendering/local/inputs.py",
+      "sha256": "77db83dbccf9aad53f529953554526f97817a8d36fad99fbb92080a833bdc18a",
+      "destination_sha256": "922057f0e2b49e8d851ff9a5ea510577b886873beb23c43ce8cf10a4b29522e4"
+    },
+    "backend/studio/apps/media_rendering/local/inspection.py": {
+      "destination": "python/fpl_presentation/rendering/local/inspection.py",
+      "sha256": "65bb73295dd2269cb7f108b49a4a2b2f7f979e0257a5f716f15af44968bfb5b5",
+      "destination_sha256": "65bb73295dd2269cb7f108b49a4a2b2f7f979e0257a5f716f15af44968bfb5b5"
+    },
+    "backend/studio/apps/media_rendering/local/media_info.py": {
+      "destination": "python/fpl_presentation/rendering/local/media_info.py",
+      "sha256": "2c4c9653dd42a6f6b78f179e8eb853c6c34c467ac2fc3dd8b2ee86692c47a4ed",
+      "destination_sha256": "2c4c9653dd42a6f6b78f179e8eb853c6c34c467ac2fc3dd8b2ee86692c47a4ed"
+    },
+    "backend/studio/apps/media_rendering/local/motion_frames.py": {
+      "destination": "python/fpl_presentation/rendering/local/motion_frames.py",
+      "sha256": "72741d7cefaf95b8aa974599315eba574be72fabd7019aef2c8d736ed439da53",
+      "destination_sha256": "a87047f41b058c30c5f1b629003ce03542d11810c6b6a65ab2e02e3817527927"
+    },
+    "backend/studio/apps/media_rendering/local/motion_outputs.py": {
+      "destination": "python/fpl_presentation/rendering/local/motion_outputs.py",
+      "sha256": "a94190b141d3e557ee6571ca54956a399152d46dffa50ef797637e1c82cb9c51",
+      "destination_sha256": "3dbdb687e8dd3f549bbb0fdc74e647aa3703603bf6f7509247041b8342deeb80"
+    },
+    "backend/studio/apps/media_rendering/local/page_curl.py": {
+      "destination": "python/fpl_presentation/rendering/local/page_curl.py",
+      "sha256": "70161ff49ff7e0fb5b562e375079b98f11caac4b4a2642c85b94e1263a02d101",
+      "destination_sha256": "70161ff49ff7e0fb5b562e375079b98f11caac4b4a2642c85b94e1263a02d101"
+    },
+    "backend/studio/apps/media_rendering/local/presets.py": {
+      "destination": "python/fpl_presentation/rendering/local/presets.py",
+      "sha256": "72a860bd33c674f04ffe74b1dc6d28fdb3dd6be72e3a07f6c427594d4580f2ee",
+      "destination_sha256": "72a860bd33c674f04ffe74b1dc6d28fdb3dd6be72e3a07f6c427594d4580f2ee"
+    },
+    "backend/studio/apps/media_rendering/local/preview_metadata.py": {
+      "destination": "python/fpl_presentation/rendering/local/preview_metadata.py",
+      "sha256": "520272a497949712577f5473ee6e516a6e4b77bac0086f252eac3b53b598178d",
+      "destination_sha256": "f77979effb3dda37eeeffd120dd6aa50c50811a0e574219a9ffd7df81fc56e32"
+    },
+    "backend/studio/apps/media_rendering/local/render_capacity.py": {
+      "destination": "python/fpl_presentation/rendering/local/render_capacity.py",
+      "sha256": "d82d04d608da0556cd3c276a8031405d29b4342bd12c4190957c6651ee7cac33",
+      "destination_sha256": "87a82ab73ffe0d46bd678c7a6e3a5d41a7e372c4cc98ee49696afc495762925a"
+    },
+    "backend/studio/apps/media_rendering/local/render_engine.py": {
+      "destination": "python/fpl_presentation/rendering/local/render_engine.py",
+      "sha256": "b1bf62f1760672f232a2f4b71298e5610c6d34149661c1abc7d08e3e0395537f",
+      "destination_sha256": "4aeb4c2fb02ebdb30d4ca4a62281ed04f21ec6cb5eff129fbb54e8d67fac7a8f"
+    },
+    "backend/studio/apps/media_rendering/local/render_errors.py": {
+      "destination": "python/fpl_presentation/rendering/local/render_errors.py",
+      "sha256": "e6d49e656f1495e83ee9a572a1d5374981b0abe5739d6b4e37af0755d96199d3",
+      "destination_sha256": "e6d49e656f1495e83ee9a572a1d5374981b0abe5739d6b4e37af0755d96199d3"
+    },
+    "backend/studio/apps/media_rendering/local/review_images.py": {
+      "destination": "python/fpl_presentation/rendering/local/review_images.py",
+      "sha256": "eb141f53e9cea1926c12946a0fc24afe21e1b997e835c323d4d29abbf2c497f0",
+      "destination_sha256": "eb141f53e9cea1926c12946a0fc24afe21e1b997e835c323d4d29abbf2c497f0"
+    },
+    "backend/studio/apps/media_rendering/local/sample_positions.py": {
+      "destination": "python/fpl_presentation/rendering/local/sample_positions.py",
+      "sha256": "ab3abfeb446fbe2757ac0eb28974883644cef9fb61bbebcbfc0a90844687436e",
+      "destination_sha256": "ab3abfeb446fbe2757ac0eb28974883644cef9fb61bbebcbfc0a90844687436e"
+    },
+    "backend/studio/apps/media_rendering/local/speed.py": {
+      "destination": "python/fpl_presentation/rendering/local/speed.py",
+      "sha256": "2532eece1c300432bb228f74cab071943af476fa1b902248deae245d5ca1bd30",
+      "destination_sha256": "645bbd133d9b986ec15da9c21ccc1c2f03d7ba5fafe494f94f24e9994a133123"
+    },
+    "backend/studio/apps/media_rendering/local/spin_blur.py": {
+      "destination": "python/fpl_presentation/rendering/local/spin_blur.py",
+      "sha256": "b018018ffadbda495005630e97694d8ca988eeb89124dd26ada0fa3c7138299b",
+      "destination_sha256": "b018018ffadbda495005630e97694d8ca988eeb89124dd26ada0fa3c7138299b"
+    },
+    "backend/studio/apps/media_rendering/local/text_layer.py": {
+      "destination": "python/fpl_presentation/rendering/local/text_layer.py",
+      "sha256": "7600b5a45e67cd911e95a498f4b4599f76cf41f7169e9e243d88e1da20c8d66e",
+      "destination_sha256": "e2112b5f52b9034b74e952d9edb44a9ed8723264c3ef2ac9bf5f86b467ed33e3"
+    },
+    "backend/studio/apps/media_rendering/local/timed_effects.py": {
+      "destination": "python/fpl_presentation/rendering/local/timed_effects.py",
+      "sha256": "77c03387e150d0eb3a3c2e926ec1ff9b343dbc4f0da4a41a21ea7b7fdb708556",
+      "destination_sha256": "b58bf0bd64ccae251c5f37fc05b7adaaf6f6d9b640e50867ea83032bcfb3c1ef"
+    },
+    "backend/studio/apps/media_rendering/local/timeline_ranges.py": {
+      "destination": "python/fpl_presentation/rendering/local/timeline_ranges.py",
+      "sha256": "6bb2ad8427caa578550d2378d3d749158a76124c7be27f0511a151cf3f350a7d",
+      "destination_sha256": "d2b4c8e4902de16b7b0fc73422ce1519876b08e91b0e8335b11f89a18096f98c"
+    },
+    "backend/studio/apps/media_rendering/local/video_derivatives.py": {
+      "destination": "python/fpl_presentation/rendering/local/video_derivatives.py",
+      "sha256": "d9faa2dad57498dd1c7ac0d44804133f29067d1a803aa9ac967a811a6e317567",
+      "destination_sha256": "fd677349f0cd4b601a5904893dd12a6937cee63e1f6b5346fbb6f2d4e73d688f"
+    },
+    "backend/studio/apps/media_rendering/local/video_frames.py": {
+      "destination": "python/fpl_presentation/rendering/local/video_frames.py",
+      "sha256": "3f46444df6fa804d051a61b83e52d53ae6804cb0ad1b82948fe715f9359a38fc",
+      "destination_sha256": "3f46444df6fa804d051a61b83e52d53ae6804cb0ad1b82948fe715f9359a38fc"
+    },
+    "backend/studio/apps/media_rendering/local/video_output.py": {
+      "destination": "python/fpl_presentation/rendering/local/video_output.py",
+      "sha256": "baa97a83991a496518331d4ce38900ae7c276d182b64c4a9c841b87783994b5b",
+      "destination_sha256": "0e2909778dda67635a06df142e4dda558c4384627906f6a92f8c976e7bbf7beb"
+    },
+    "backend/studio/apps/media_rendering/local/video_sampling.py": {
+      "destination": "python/fpl_presentation/rendering/local/video_sampling.py",
+      "sha256": "04f12333054a9098f35e261cadfed5c108b9ac7dff14dbc5ee67c6ee3072083d",
+      "destination_sha256": "04f12333054a9098f35e261cadfed5c108b9ac7dff14dbc5ee67c6ee3072083d"
+    },
+    "backend/studio/apps/media_rendering/local/video_segment_encode.py": {
+      "destination": "python/fpl_presentation/rendering/local/video_segment_encode.py",
+      "sha256": "2e23533a7073cc5322169ed82867a6a8a5a79e73d7b24b3467b7c80e57fea523",
+      "destination_sha256": "9d274df5c7f66bbc42b80052b98b797958ed2805b3a645b6f39dc7b5e1151aed"
+    },
+    "backend/studio/apps/media_rendering/motion_jobs.py": {
+      "destination": "python/fpl_presentation/rendering/motion_jobs.py",
+      "sha256": "de9195ab92e7e164cbe5678aeb6f6a9d898f6fa05bace6c90d24025da7a81da6",
+      "destination_sha256": "89b4f4ed6788f5f3bb4e72a658a8a92580f0f9d5a1d3925a872c67bef1c3e8fe"
+    },
+    "backend/studio/apps/media_rendering/motion_preview.py": {
+      "destination": "python/fpl_presentation/rendering/motion_preview.py",
+      "sha256": "19a2c34ecdbd9a880046b8eb7ad52c6a9af9e0bbd6338877c76df62d2da50cb8",
+      "destination_sha256": "14d830c20d9339d943f09f998a45ce35f7c903cd624086f16489dfb42ee2a8e7"
+    },
+    "backend/studio/apps/media_rendering/motion_transfer.py": {
+      "destination": "python/fpl_presentation/rendering/motion_transfer.py",
+      "sha256": "c4bff3fc6288c131bd6bda896e2d5747d377f93a7f108d9b8035278a5054c11c",
+      "destination_sha256": "66010d2b8b54cc7ba0fa8b2df9852d1b8916b059ace922609b80c0028b82f55e"
+    },
+    "backend/studio/apps/media_rendering/ports.py": {
+      "destination": "python/fpl_presentation/rendering/ports.py",
+      "sha256": "c3651c87f41957f870e9b8b101bcaf1bb6c9b14ce19fb85347c88ab937f4a315",
+      "destination_sha256": "87fbc2c62dad33f6d1f8494b3db60862040e6271cc8ace7fc741cabe11595d0d"
+    },
+    "backend/studio/apps/media_rendering/previews.py": {
+      "destination": "python/fpl_presentation/rendering/previews.py",
+      "sha256": "ba0d7ee046c388436a04e272517966562eb81483e669f0e237056aa47759cf3f",
+      "destination_sha256": "3801073d7355851f91f3dde0bcf1814c73455f131ea4acce4d3e95e52b840daa"
+    },
+    "backend/studio/apps/media_rendering/processing.py": {
+      "destination": "python/fpl_presentation/rendering/processing.py",
+      "sha256": "1aea9a5618ffa541f8ed1e805ce033c19b249c7abe088f3e70dba03cda42a082",
+      "destination_sha256": "6c1dd58b02ef91f1d5dc19f57a91c9a3a6302e94fe8f856e06cd1bd2cd2ef914"
+    },
+    "backend/studio/apps/media_rendering/scoped_originals.py": {
+      "destination": "python/fpl_presentation/rendering/scoped_originals.py",
+      "sha256": "8aee65b390ef04a023ee0fb41808214a4853364aadbe238854dfb80872acf39c",
+      "destination_sha256": "a84f980d5d7b1b33f763d7bf35166b2454e6ff58dad6bb70ebac80d52ac4280d"
+    },
+    "backend/studio/apps/media_rendering/storage/__init__.py": {
+      "destination": "python/fpl_presentation/rendering/storage/__init__.py",
+      "sha256": "d33e1a2be11ae62c45c2b831ce3b48371b59fc06dbd46efba02b3c8aa38d0cfc",
+      "destination_sha256": "80e7b7142b3016235536a0c93b9ed4473b5131eb87806d6b951f1909404d3161"
+    },
+    "backend/studio/apps/media_rendering/storage/file_paths.py": {
+      "destination": "python/fpl_presentation/rendering/storage/file_paths.py",
+      "sha256": "4df14b2877163e769166bf1b4efa3bc599aaa070ebd56a9d5dd4f7e1fff7a377",
+      "destination_sha256": "4df14b2877163e769166bf1b4efa3bc599aaa070ebd56a9d5dd4f7e1fff7a377"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/__init__.py": {
+      "destination": "python/fpl_presentation/rendering/storage/migrations/__init__.py",
+      "sha256": "92a89722c042f905e858ac83ac1eddb642a5a752bcf644b9d25bc33062ae04b0",
+      "destination_sha256": "92a89722c042f905e858ac83ac1eddb642a5a752bcf644b9d25bc33062ae04b0"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/registry.py": {
+      "destination": "python/fpl_presentation/rendering/storage/migrations/registry.py",
+      "sha256": "503b429ea84b44be5dc5cd06d2dff93af9334147079152f09319e30151bea19e",
+      "destination_sha256": "e9d2bd7e97404021866456b9744e815a3b3184e2a51e6fa2a7587bc12af6b1f2"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/__init__.py": {
+      "destination": "python/fpl_presentation/rendering/storage/migrations/versions/__init__.py",
+      "sha256": "5e38b41b1d678d6e5a4a21f81f471422cd4dc36bd77622afe856f4d45d31d0f4",
+      "destination_sha256": "5e38b41b1d678d6e5a4a21f81f471422cd4dc36bd77622afe856f4d45d31d0f4"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0001.py": {
+      "destination": "python/fpl_presentation/rendering/storage/migrations/versions/v0001.py",
+      "sha256": "74d762e73da228c9d6c8e603cb3d17182c5e36b0f4e9fe0fcdefaa5df5b33e23",
+      "destination_sha256": "74d762e73da228c9d6c8e603cb3d17182c5e36b0f4e9fe0fcdefaa5df5b33e23"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0002.py": {
+      "destination": "python/fpl_presentation/rendering/storage/migrations/versions/v0002.py",
+      "sha256": "8d62c9c7b57aa14edb20abfa49f5b9903f671c819043b9cf2f08797c568d65d5",
+      "destination_sha256": "8d62c9c7b57aa14edb20abfa49f5b9903f671c819043b9cf2f08797c568d65d5"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0003.py": {
+      "destination": "python/fpl_presentation/rendering/storage/migrations/versions/v0003.py",
+      "sha256": "104c6c7add234a756be31795d499e6c3bcfc5397e3dac66fca18c6cd5b7dace6",
+      "destination_sha256": "104c6c7add234a756be31795d499e6c3bcfc5397e3dac66fca18c6cd5b7dace6"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0004.py": {
+      "destination": "python/fpl_presentation/rendering/storage/migrations/versions/v0004.py",
+      "sha256": "2e8e59ebdd95f60ef1a382cbc8df56e44dd5ad102bf49a2f9107df76312fcf20",
+      "destination_sha256": "2e8e59ebdd95f60ef1a382cbc8df56e44dd5ad102bf49a2f9107df76312fcf20"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0005.py": {
+      "destination": "python/fpl_presentation/rendering/storage/migrations/versions/v0005.py",
+      "sha256": "7b54e0f07c1998125d2dc0a3242c9e6172dc24c94b400174316f7514d9c612da",
+      "destination_sha256": "7b54e0f07c1998125d2dc0a3242c9e6172dc24c94b400174316f7514d9c612da"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0006.py": {
+      "destination": "python/fpl_presentation/rendering/storage/migrations/versions/v0006.py",
+      "sha256": "ebadbeabc0394198d374b858154b961059aaf718ea5c674b0d1ddd767b51e4b1",
+      "destination_sha256": "ebadbeabc0394198d374b858154b961059aaf718ea5c674b0d1ddd767b51e4b1"
+    },
+    "backend/studio/apps/media_rendering/storage/service_models.py": {
+      "destination": "python/fpl_presentation/rendering/storage/service_models.py",
+      "sha256": "81dd2442262da1069f27fcb0af108db460656843b4008b956832babc7c529d91",
+      "destination_sha256": "891871225514558588bac7fae94fd640516a1434355b73e7792dfcbba6026efc"
+    },
+    "backend/studio/apps/media_rendering/transport/__init__.py": {
+      "destination": "python/fpl_presentation/rendering/transport/__init__.py",
+      "sha256": "c3c515c15f08b0194614e92f81f4faf0458deea00322f938d07399247e00694b",
+      "destination_sha256": "639c4719aeddb57208174a29aa1f80123332c7a2c082363450ff8480fe8bd94e"
+    },
+    "backend/studio/apps/media_rendering/transport/galgame_capacity_http.py": {
+      "destination": "python/fpl_presentation/rendering/transport/galgame_capacity_http.py",
+      "sha256": "40236bdf7589b0c1d771bc10e121a383b979ebc6aec75783b212ebe2a365475d",
+      "destination_sha256": "420dd3e4add381e27b1bcdf7a90e9317d8fef44b4e81e7b2d4d1cf93f51ecd11"
+    },
+    "backend/studio/apps/media_rendering/transport/galgame_export_routes.py": {
+      "destination": "python/fpl_presentation/rendering/transport/galgame_export_routes.py",
+      "sha256": "0fd1eeff08d34b441753381be31a0bb9130f900f88adcbac3488951c53cfb4f8",
+      "destination_sha256": "3e65e19fd21e97f6fe8757690e4b528e3f54e606941b98500635af1d33497960"
+    },
+    "backend/studio/apps/media_rendering/transport/motion_export_routes.py": {
+      "destination": "python/fpl_presentation/rendering/transport/motion_export_routes.py",
+      "sha256": "4fb244eb0bbd03d19baf3af73ffff52bcb4d7d146abe401136dec4a118c4fdd9",
+      "destination_sha256": "600b03d83f2896f58c513973283fbe7c9cb2f9120e3e55e29b41155b592aaf75"
+    },
+    "backend/studio/apps/media_rendering/transport/service.py": {
+      "destination": "python/fpl_presentation/rendering/transport/service.py",
+      "sha256": "36878a56b0c911e2637981dfd89a8a96d3145ad284c2ee3dbdafa7fe17ce187e",
+      "destination_sha256": "00b38db957a34117ee37a4a47ab987ebd6d3e81f0da4056ac5e140a2918db038"
+    },
+    "backend/studio/apps/media_rendering/transport/video_export_routes.py": {
+      "destination": "python/fpl_presentation/rendering/transport/video_export_routes.py",
+      "sha256": "452ae2f3d636101ea0753ff47c7fa7fe33b7a3153032e00f49899a437700ad97",
+      "destination_sha256": "5ad529e343b8aacb18c6a916f2c7654dc8aa890abc736f2c5572ca68368b02ac"
+    },
+    "backend/studio/apps/media_rendering/transport/video_media_routes.py": {
+      "destination": "python/fpl_presentation/rendering/transport/video_media_routes.py",
+      "sha256": "00a1c7eaf6704a8fb4527de618e61e05dbc82eb45e7f0a49b31feadbb3bef9a1",
+      "destination_sha256": "a538a661290b2670cf488f4ff3b6e97967e3176aa66abe548e76bb69445b08ac"
+    },
+    "backend/studio/apps/media_rendering/use_cases/__init__.py": {
+      "destination": "python/fpl_presentation/rendering/use_cases/__init__.py",
+      "sha256": "50e34a29bf4656df686502a83092b6820d94b55f7c24001cacd864335a73a9e9",
+      "destination_sha256": "50e34a29bf4656df686502a83092b6820d94b55f7c24001cacd864335a73a9e9"
+    },
+    "backend/studio/apps/media_rendering/use_cases/read_media.py": {
+      "destination": "python/fpl_presentation/rendering/use_cases/read_media.py",
+      "sha256": "327f704c3c5bdb75bb3819befa431638e7cf32292500e519f6c6ddccb036b585",
+      "destination_sha256": "78f35e9930da2b2729c0d58b5cf616577dc9e0c41f63e226350bf341b145e179"
+    },
+    "backend/studio/apps/media_rendering/video_audio.py": {
+      "destination": "python/fpl_presentation/rendering/video_audio.py",
+      "sha256": "67bbb6ec92d393f97b076b76db3d117a663724f6660fc30e6ec8d802975fbd75",
+      "destination_sha256": "a59c0fadd072eeaab30ae5ed6b4db120e6016d707f4a2a51540fed8fe87c1588"
+    },
+    "backend/studio/apps/media_rendering/video_export_jobs.py": {
+      "destination": "python/fpl_presentation/rendering/video_export_jobs.py",
+      "sha256": "205428f88058f8d63bafc3a85644bec0fd67de7a82025c84c8826fd1ee32e17c",
+      "destination_sha256": "13a89aea40041409c5b2ea2b9809a56f97a48754a4e31c6d511f0c3422a6e2fb"
+    },
+    "backend/studio/apps/media_rendering/video_export_variants.py": {
+      "destination": "python/fpl_presentation/rendering/video_export_variants.py",
+      "sha256": "4a0d27c2719b3894f7c07650d74d29f88427ec3753942c4844fec7ddfe9caa58",
+      "destination_sha256": "b62921d65ce5d819568a9bbaecaf3e41c2d4bb66974d4574309b5fd03eb1c936"
+    },
+    "backend/studio/apps/media_rendering/video_frames.py": {
+      "destination": "python/fpl_presentation/rendering/video_frames.py",
+      "sha256": "56e69279c69da17d80851ce2732643876cd223f02996956753b94bbc411819b1",
+      "destination_sha256": "a5edb3452e37218da8320c9c5f3fdcb8da1f9fa7e2bdd5cb92ac3d9e9ff38d51"
+    },
+    "backend/studio/apps/media_rendering/video_media_jobs.py": {
+      "destination": "python/fpl_presentation/rendering/video_media_jobs.py",
+      "sha256": "1eff12dd04387c5a24afa71e0c0424c126ffe675b97f7afe7b5eb59ecb98d30d",
+      "destination_sha256": "6a77ebdd466b24d78ab447cf8365519ca55185b600b82ae2619552ae831eaf54"
+    },
+    "backend/studio/apps/media_rendering/video_originals.py": {
+      "destination": "python/fpl_presentation/rendering/video_originals.py",
+      "sha256": "624198949c6d41cf2620a1c6fc00aa98bf1af63f25cff6b98dfeaf4baec58727",
+      "destination_sha256": "c733985236dccb6d7875eb8c31d2a947fe90c004235fe1de499cc37730f455df"
+    },
+    "backend/studio/apps/media_rendering/video_outputs.py": {
+      "destination": "python/fpl_presentation/rendering/video_outputs.py",
+      "sha256": "468b0cc81491b7ffd2881594ac7dec55a3987d15a7a21e2ef47f8f348c6751af",
+      "destination_sha256": "35beb70f349838c5c3cb35de4076efbe13a33ea54181324b1cdcc3e290948c90"
+    },
+    "backend/studio/apps/media_rendering/video_segment_work.py": {
+      "destination": "python/fpl_presentation/rendering/video_segment_work.py",
+      "sha256": "042bd0098d94e360409b7fc15b056e6a15720d3846bc65a040649ebe9aad5634",
+      "destination_sha256": "4fe5fb031953ee308ed31a2310895421bf6c088f586d1781c065275eec5db524"
+    },
+    "backend/studio/apps/media_rendering/visual_grids.py": {
+      "destination": "python/fpl_presentation/rendering/visual_grids.py",
+      "sha256": "dbed84e9528337464d7923a1c002868df21a51af6da4737e88860925f6ed793c",
+      "destination_sha256": "53b8c86b73560908840a7943276d7859abc67447c93538ae996015d9400400ba"
+    },
+    "backend/studio/apps/media_rendering/visual_samples.py": {
+      "destination": "python/fpl_presentation/rendering/visual_samples.py",
+      "sha256": "8515aa6991daf8cff55aa8e24e8f99c97b1e803cc1117ef193e8440fa3cef8d5",
+      "destination_sha256": "34e258ebeb8a1c67f7a90aacf5b963df26d07a5eb5ebe666f9ade63b50739f20"
+    },
+    "backend/studio/apps/presentation_workshop/__init__.py": {
+      "destination": "python/fpl_presentation/business/__init__.py",
+      "sha256": "d07d836dd232453387b03757230d0ad41225ff3c8f108efc5f7eb338155d9d67",
+      "destination_sha256": "d07d836dd232453387b03757230d0ad41225ff3c8f108efc5f7eb338155d9d67"
+    },
+    "backend/studio/apps/presentation_workshop/archive_transport.py": {
+      "destination": "python/fpl_presentation/business/archive_transport.py",
+      "sha256": "f40c0f2e34b22c6ff2b8fd127431f1d05b6d1acbf138939c32d9c9221eefe0cd",
+      "destination_sha256": "b1f8f08c84d0f321a75fc726bee086625065362d5a38ccafee5f0f160d03b10c"
+    },
+    "backend/studio/apps/presentation_workshop/asset_references.py": {
+      "destination": "python/fpl_presentation/business/asset_references.py",
+      "sha256": "9002c788b958645b85da3b039b4f0880445a712302a9a831dc2e68edb5d39b76",
+      "destination_sha256": "14a611f530cd4689407bcddd57ca8dc9b351b7472e12272e86524552efc5270b"
+    },
+    "backend/studio/apps/presentation_workshop/assets.py": {
+      "destination": "python/fpl_presentation/business/assets.py",
+      "sha256": "cee4ed5f0e35688c3f308c967a6c0955f6fecebe82849d2f55211efdef95b953",
+      "destination_sha256": "41ddd8158ed167c71cb9679f29bc6da96d68186c5de58f5bd8108fa9b3f8362e"
+    },
+    "backend/studio/apps/presentation_workshop/connection_labels.py": {
+      "destination": "python/fpl_presentation/business/connection_labels.py",
+      "sha256": "6fa7983b3d126fc286320b90b7fbed19e6af2a5a9f69e0717dc0462bcd485cf8",
+      "destination_sha256": "6fa7983b3d126fc286320b90b7fbed19e6af2a5a9f69e0717dc0462bcd485cf8"
+    },
+    "backend/studio/apps/presentation_workshop/connection_routes.py": {
+      "destination": "python/fpl_presentation/business/connection_routes.py",
+      "sha256": "b84ca72c5aec2a0993f266e1fc5856a02d73e058e6dc3f8839eed1f4291abfbe",
+      "destination_sha256": "b84ca72c5aec2a0993f266e1fc5856a02d73e058e6dc3f8839eed1f4291abfbe"
+    },
+    "backend/studio/apps/presentation_workshop/exchange/__init__.py": {
+      "destination": "python/fpl_presentation/business/exchange/__init__.py",
+      "sha256": "842fe52c3b1eb8ffb484549b6a4f25c9abb8d24e899311112d6c2754d74e9739",
+      "destination_sha256": "234963f7f39215b578f695b3e2c1aa84177bf738a1728a3abb4e75f75a72874a"
+    },
+    "backend/studio/apps/presentation_workshop/exchange/archives.py": {
+      "destination": "python/fpl_presentation/business/exchange/archives.py",
+      "sha256": "8dec45f653e86f1020e1e9d801bf04e05c85fdda98d82ca78a6d3f6672151cb9",
+      "destination_sha256": "2cea7f26047d82f00cb46d69ec662ec23e660283554bb726a6cbd4caadeacf6f"
+    },
+    "backend/studio/apps/presentation_workshop/exchange/contracts.py": {
+      "destination": "python/fpl_presentation/business/exchange/contracts.py",
+      "sha256": "b6502d4ed671bc279a3be1e3e4f7c515fd836a83b3865274302ecf05ba42c7ca",
+      "destination_sha256": "5f9ef8ad94f1ea2a427597137216818f939763f80622ea04e6f108a070cc0026"
+    },
+    "backend/studio/apps/presentation_workshop/exchange/export_formats.py": {
+      "destination": "python/fpl_presentation/business/exchange/export_formats.py",
+      "sha256": "fa2def1dd3e7c5250cb45d94bdb50761570ab3263099b029ab2c696eb58f9574",
+      "destination_sha256": "838a21998a9a082252dd861a6978ff0425954da5991cd29806e2820eb727e11a"
+    },
+    "backend/studio/apps/presentation_workshop/exchange/pptx_appearance.py": {
+      "destination": "python/fpl_presentation/business/exchange/pptx_appearance.py",
+      "sha256": "4361974d259b34c1ea42ca6c5db0f82516074dca275437def86cf9e1a8a7c2c6",
+      "destination_sha256": "7107c8793cbce2152e475da4edda6354932c67a6c0da55673e4df8d4f331e5c5"
+    },
+    "backend/studio/apps/presentation_workshop/exchange/pptx_import.py": {
+      "destination": "python/fpl_presentation/business/exchange/pptx_import.py",
+      "sha256": "c56021e67af08e55fa82bb330336d0c5b72f936f56b493197d751d278f6389b3",
+      "destination_sha256": "5bac26e83ff73cc2fc6ed6984577f55b398deb0a0bf3b3e8f0172cecca6325cb"
+    },
+    "backend/studio/apps/presentation_workshop/exchange/transfers.py": {
+      "destination": "python/fpl_presentation/business/exchange/transfers.py",
+      "sha256": "fc871f20a03f99667674cb4b9b7434185d009deffa741793e5cf93b13d07c2b2",
+      "destination_sha256": "e1a5d5ffa3e45a4acd6aa60b4a127d71c58b08b9b543380ace2eb0c7ed682754"
+    },
+    "backend/studio/apps/presentation_workshop/exports.py": {
+      "destination": "python/fpl_presentation/business/exports.py",
+      "sha256": "ed555188445bcfe9c2ec33ab9243e44e7c8397d340defde1c42c9aadf75dde69",
+      "destination_sha256": "e37ee1c894ae21da37f3a53250d490f8a862324b31302901e8846f0945638d6b"
+    },
+    "backend/studio/apps/presentation_workshop/image_crop.py": {
+      "destination": "python/fpl_presentation/business/image_crop.py",
+      "sha256": "086aab5b093c430503ee9e6908c779a402785ec770fd8a833f1eabafe44e9ce3",
+      "destination_sha256": "b3c60fe06fd23c848e944278dbeb30e154be8f5b3a05e6ca13b4822e517b95b6"
+    },
+    "backend/studio/apps/presentation_workshop/imports.py": {
+      "destination": "python/fpl_presentation/business/imports.py",
+      "sha256": "c3b5863aeb68e4b400382980d896ad2cc302a21a36990f563b27397c27a66efb",
+      "destination_sha256": "949679cac45cc5de212af5c6e3004037edbff411ac1eb33a2be3a1a0dd6975c7"
+    },
+    "backend/studio/apps/presentation_workshop/migration_operations.py": {
+      "destination": "python/fpl_presentation/business/migration_operations.py",
+      "sha256": "afb53fa8bec02bd2faa9566bac970bc608a553ac3020b9fc34954e42966cedd6",
+      "destination_sha256": "4ecc3a470fe1c8c7b2f4dccfb57edc02ac7aa8267fbcd1cc9172414892089f50"
+    },
+    "backend/studio/apps/presentation_workshop/migration_references.py": {
+      "destination": "python/fpl_presentation/business/migration_references.py",
+      "sha256": "f8ab8c85a628949333c855b14daf640e7b01902ce9ea5d110a79977762aba25e",
+      "destination_sha256": "b22c883393fe4739272dc309e1daabf588ebf2de2b44b1a55cb39c1fd9f91d0d"
+    },
+    "backend/studio/apps/presentation_workshop/native_shapes.py": {
+      "destination": "python/fpl_presentation/business/native_shapes.py",
+      "sha256": "423d2ee2a06f7b6815e76ef01916a74f476ff69b3ccf84d8501f499471901672",
+      "destination_sha256": "423d2ee2a06f7b6815e76ef01916a74f476ff69b3ccf84d8501f499471901672"
+    },
+    "backend/studio/apps/presentation_workshop/operations.py": {
+      "destination": "python/fpl_presentation/business/operations.py",
+      "sha256": "26b5c9f0c14f0b2ec728ea8fa5002eeafd252789daf13008d36847ae98c478f1",
+      "destination_sha256": "29b3cdad52e21e1b546ace2ecf70a31d6063f142f2588aa64840329dcdf01624"
+    },
+    "backend/studio/apps/presentation_workshop/pptx_appearance.py": {
+      "destination": "python/fpl_presentation/business/pptx_appearance.py",
+      "sha256": "4c9d61fc120e3e4d6befa44d4b3cce2e8658b91d220a575c5adbdc5f523295bb",
+      "destination_sha256": "4c9d61fc120e3e4d6befa44d4b3cce2e8658b91d220a575c5adbdc5f523295bb"
+    },
+    "backend/studio/apps/presentation_workshop/pptx_export.py": {
+      "destination": "python/fpl_presentation/business/pptx_export.py",
+      "sha256": "3496435e99076f0220b40532f49a8f7d4a3aea5696d112a75d766eaa3ea29368",
+      "destination_sha256": "4c32e55c958199bf511b1fbc3ec3d7b81e2d9e816240bbfc2240b98d2b8545a3"
+    },
+    "backend/studio/apps/presentation_workshop/pptx_media.py": {
+      "destination": "python/fpl_presentation/business/pptx_media.py",
+      "sha256": "0a0825ef1685fba6128e7d0c526fd724e9f2f64de73cb9fd46b05e9da73c6ecf",
+      "destination_sha256": "196d949a8ead0520321b24d65fbb472de11e59f4060f19af67de306c91b91456"
+    },
+    "backend/studio/apps/presentation_workshop/pptx_objects.py": {
+      "destination": "python/fpl_presentation/business/pptx_objects.py",
+      "sha256": "a1071c4d1dba40ce6b31509bbde40ad7066da2507f2a7b6535a0edba480dc514",
+      "destination_sha256": "a1071c4d1dba40ce6b31509bbde40ad7066da2507f2a7b6535a0edba480dc514"
+    },
+    "backend/studio/apps/presentation_workshop/pptx_paths.py": {
+      "destination": "python/fpl_presentation/business/pptx_paths.py",
+      "sha256": "154be15be99053abb7a29c427321e383857aed008023cf637a663f18703b12ae",
+      "destination_sha256": "154be15be99053abb7a29c427321e383857aed008023cf637a663f18703b12ae"
+    },
+    "backend/studio/apps/presentation_workshop/pptx_playback.py": {
+      "destination": "python/fpl_presentation/business/pptx_playback.py",
+      "sha256": "145b486ecde923bd35a1f2bf1e5adf8515f52d896570fc681e4656605548bd53",
+      "destination_sha256": "145b486ecde923bd35a1f2bf1e5adf8515f52d896570fc681e4656605548bd53"
+    },
+    "backend/studio/apps/presentation_workshop/pptx_scene.py": {
+      "destination": "python/fpl_presentation/business/pptx_scene.py",
+      "sha256": "db0503f9f24472544dc39d6dedc1a10f287950e419a94aea990edeb1d6ed82be",
+      "destination_sha256": "bf4ea66e32ccd482a1342c07f92bcf74cb458e1db824d537800700cd84428cd7"
+    },
+    "backend/studio/apps/presentation_workshop/pptx_styles.py": {
+      "destination": "python/fpl_presentation/business/pptx_styles.py",
+      "sha256": "afd889a648228d915b552ea768ba34cf5e73abe7e4ff6e8e5251395f271b9f14",
+      "destination_sha256": "881a36585094916e8bfc77842e00e47905556112df2c3cadde6fbb371ef782c5"
+    },
+    "backend/studio/apps/presentation_workshop/pptx_text.py": {
+      "destination": "python/fpl_presentation/business/pptx_text.py",
+      "sha256": "15244fe1a803cc977e4d78a6e3dc6f5b26a68e589fd4df9c155b6e4cfa4adcfd",
+      "destination_sha256": "15244fe1a803cc977e4d78a6e3dc6f5b26a68e589fd4df9c155b6e4cfa4adcfd"
+    },
+    "backend/studio/apps/presentation_workshop/project_errors.py": {
+      "destination": "python/fpl_presentation/business/project_errors.py",
+      "sha256": "b66464886ef422385c62cc3cc3b7f1a59046b5185d1c32262fe827725e197f95",
+      "destination_sha256": "b66464886ef422385c62cc3cc3b7f1a59046b5185d1c32262fe827725e197f95"
+    },
+    "backend/studio/apps/presentation_workshop/projects.py": {
+      "destination": "python/fpl_presentation/business/projects.py",
+      "sha256": "4e636a2030b18aa8120541073b74d4a7a29e1fc29493f4c4e320fce960f4b6ff",
+      "destination_sha256": "8a8161950a9807d0132070f8de8f0eb6f3f675d0ed987dc68edc20a335e17c18"
+    },
+    "backend/studio/apps/presentation_workshop/scene_edits.py": {
+      "destination": "python/fpl_presentation/business/scene_edits.py",
+      "sha256": "2e39b82ad6ed140d7401f854912fb75c6c65fd463bedeced3daf8bac183afd8f",
+      "destination_sha256": "71d83a56172438606348d2fdaa5a03ee87db7f25a6d2593ce78e36793000672a"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/__init__.py": {
+      "destination": "python/fpl_presentation/business/schemas/__init__.py",
+      "sha256": "f6116bc90a201eef93c9375f12cb0c4db8ab848f0f5cb76376b36e3cbc79c76a",
+      "destination_sha256": "4bc40c29700b98345669931b7b5039e8d0f1c087da1de79e3eaf1b8772e04034"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/annotations.py": {
+      "destination": "python/fpl_presentation/business/schemas/annotations.py",
+      "sha256": "2f2bd4542e28a3d94564147482a8141b89541f27eddf775b8b6d319bff958e5a",
+      "destination_sha256": "fef5f4be5af33c7dee30157e8dd02bc11b333bb05469b948df6baee6e5d0757e"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/appearance.py": {
+      "destination": "python/fpl_presentation/business/schemas/appearance.py",
+      "sha256": "4930a241ab7686322baa50dbabe4de42b3ef52b8b4a03a19f5c846ba604cdda6",
+      "destination_sha256": "671752d9079b99ac291bcb115b8f87d2e9723d6e5188705fdfb7f6baf7875fdc"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/document.py": {
+      "destination": "python/fpl_presentation/business/schemas/document.py",
+      "sha256": "2487a1744a93882d90bb4c97d633fd2d27a78c127b4a3f740d4d0325b85865be",
+      "destination_sha256": "7d0dfaa23808037d6efbb8696c46fda91f19b9b5d0116b8c025e126a48377291"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/elements.py": {
+      "destination": "python/fpl_presentation/business/schemas/elements.py",
+      "sha256": "d6c16a32f45369bed984d518b98c053f47474686bb6bf0a8f349e1cf364ed4e1",
+      "destination_sha256": "25b575aea48d7cb02f174dc8e35137a23099b7e23c2dd138a7a9613d125061be"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/objects.py": {
+      "destination": "python/fpl_presentation/business/schemas/objects.py",
+      "sha256": "18fcb497fe5f11c506a25b9e1e772f0f55e0d1cad05e7b3ad8dbae712a46c4c9",
+      "destination_sha256": "15d120fb2863914de88d37b0723b2d422c5f1afa51f1eea1233937b12df7ea72"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/operations.py": {
+      "destination": "python/fpl_presentation/business/schemas/operations.py",
+      "sha256": "2e9bdc07f4e146fab71f8237ae9eea0aa17b0af1f1ed70ff7eebe93687a0ce0f",
+      "destination_sha256": "7893aae511a7934e3e273ca61f27f48c4b847a85ef96fe38e3854e705ed2d3dd"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/paths.py": {
+      "destination": "python/fpl_presentation/business/schemas/paths.py",
+      "sha256": "84eea00bf29e4b058c8d156e65f6b0832a8d75472a7e925fe37c9c587c11c6bc",
+      "destination_sha256": "f2ea5e7d98b1609099bf6cdd44c9ff52273716186ad2d15a53a56af763acf740"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/playback.py": {
+      "destination": "python/fpl_presentation/business/schemas/playback.py",
+      "sha256": "cc7a0df961275f35fc79f2844edb2ab7e173c2fed6bff0892d403b7e6a0c8b60",
+      "destination_sha256": "8d9d9a6637a7052ccf54057aaf1ca642906883380d24d20faf14cdc757345f8b"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/scene.py": {
+      "destination": "python/fpl_presentation/business/schemas/scene.py",
+      "sha256": "09441f96546336d4de85a992a68ba988be8365bb2b7cf00e47e21c7dc80b048b",
+      "destination_sha256": "04c0f6d01ed7effe4e7c0e34543944c5cc552b9d13a24776c1b5df144ce04de5"
+    },
+    "backend/studio/apps/presentation_workshop/schemas/values.py": {
+      "destination": "python/fpl_presentation/business/schemas/values.py",
+      "sha256": "887eb20384b61e68d81edfc3e65734d7b179db7bb1fc9ee490e3919715baac60",
+      "destination_sha256": "887eb20384b61e68d81edfc3e65734d7b179db7bb1fc9ee490e3919715baac60"
+    },
+    "backend/studio/apps/presentation_workshop/storage/__init__.py": {
+      "destination": "python/fpl_presentation/business/storage/__init__.py",
+      "sha256": "7fe7ea7507f7ae16bca7aaa8b4571ab940e150fd330da38da3f18df4b3929e6c",
+      "destination_sha256": "93fb53e4e2d6e3fd5b1603beefb608630116c541d0a383f706134502daa465f2"
+    },
+    "backend/studio/apps/presentation_workshop/storage/migration_records.py": {
+      "destination": "python/fpl_presentation/business/storage/migration_records.py",
+      "sha256": "2e1778310c84992a73dd0274daa7b10245004fb73532af2ad8056541a9451d9b",
+      "destination_sha256": "b73b0cf444ebf345716fcae54fd98ca3c8cb84469b8f5d7fd309f0fdf2d17504"
+    },
+    "backend/studio/apps/presentation_workshop/storage/migrations/__init__.py": {
+      "destination": "python/fpl_presentation/business/storage/migrations/__init__.py",
+      "sha256": "d07d836dd232453387b03757230d0ad41225ff3c8f108efc5f7eb338155d9d67",
+      "destination_sha256": "d07d836dd232453387b03757230d0ad41225ff3c8f108efc5f7eb338155d9d67"
+    },
+    "backend/studio/apps/presentation_workshop/storage/migrations/registry.py": {
+      "destination": "python/fpl_presentation/business/storage/migrations/registry.py",
+      "sha256": "959042d048fcee8d9eecd034eca04e330d31d4e4882ff07e698fd724c7b81285",
+      "destination_sha256": "9aff13134a1e4ede309fc173118601be6e6defb27df48c16b8f5fd38a6dd6cd2"
+    },
+    "backend/studio/apps/presentation_workshop/storage/migrations/versions/__init__.py": {
+      "destination": "python/fpl_presentation/business/storage/migrations/versions/__init__.py",
+      "sha256": "d07d836dd232453387b03757230d0ad41225ff3c8f108efc5f7eb338155d9d67",
+      "destination_sha256": "d07d836dd232453387b03757230d0ad41225ff3c8f108efc5f7eb338155d9d67"
+    },
+    "backend/studio/apps/presentation_workshop/storage/migrations/versions/v0001.py": {
+      "destination": "python/fpl_presentation/business/storage/migrations/versions/v0001.py",
+      "sha256": "7a9351d620115db5ad82fe07aa5747212d2a3b403ea70c4db1dc7c754f7eaf81",
+      "destination_sha256": "7a9351d620115db5ad82fe07aa5747212d2a3b403ea70c4db1dc7c754f7eaf81"
+    },
+    "backend/studio/apps/presentation_workshop/storage/migrations/versions/v0002.py": {
+      "destination": "python/fpl_presentation/business/storage/migrations/versions/v0002.py",
+      "sha256": "3912690b19f3f40a010e820f7dfba8cf5c3d2aac1ecda29dd3b9399be16cbb0b",
+      "destination_sha256": "3912690b19f3f40a010e820f7dfba8cf5c3d2aac1ecda29dd3b9399be16cbb0b"
+    },
+    "backend/studio/apps/presentation_workshop/storage/migrations/versions/v0003.py": {
+      "destination": "python/fpl_presentation/business/storage/migrations/versions/v0003.py",
+      "sha256": "ba4b36cddaeab8a54685d0ec84ec2535caa8afbbfd333c06cdcbc18dedcded26",
+      "destination_sha256": "ba4b36cddaeab8a54685d0ec84ec2535caa8afbbfd333c06cdcbc18dedcded26"
+    },
+    "backend/studio/apps/presentation_workshop/storage/migrations/versions/v0004.py": {
+      "destination": "python/fpl_presentation/business/storage/migrations/versions/v0004.py",
+      "sha256": "096565583e5a00885ec25f692863402d3d157a4a05fb1efb5afcc29521309c46",
+      "destination_sha256": "096565583e5a00885ec25f692863402d3d157a4a05fb1efb5afcc29521309c46"
+    },
+    "backend/studio/apps/presentation_workshop/storage/models.py": {
+      "destination": "python/fpl_presentation/business/storage/models.py",
+      "sha256": "5d9e95db7c678a4178b245a4d34dd6824174df0fd97e2d96ccfac7aad0ee4bbc",
+      "destination_sha256": "cfd6569d27eb0cf1a9619df803d3fcfc8550b6ea460bc8306c1de398e0c36219"
+    },
+    "backend/studio/apps/presentation_workshop/storage/service_models.py": {
+      "destination": "python/fpl_presentation/business/storage/service_models.py",
+      "sha256": "388e5345b4dfe6c81bc4a0725e56cf6d3464b42d335444acf01b1eb2dd5d27d1",
+      "destination_sha256": "9ad28c173bc37fa1cb1885ad92cddb927e5ce42e28ff7efefb058e399dd1af8d"
+    },
+    "backend/studio/apps/presentation_workshop/templates/__init__.py": {
+      "destination": "python/fpl_presentation/business/templates/__init__.py",
+      "sha256": "d7f99898c45576a6551879f0c8c7ab9344d5c0521a7eb418c3f8477a528d59fb",
+      "destination_sha256": "d7f99898c45576a6551879f0c8c7ab9344d5c0521a7eb418c3f8477a528d59fb"
+    },
+    "backend/studio/apps/presentation_workshop/templates/binding.py": {
+      "destination": "python/fpl_presentation/business/templates/binding.py",
+      "sha256": "861f92436ccbf73fbd3556df1c132072280fe03b88a5438ae05ebcdc9082d051",
+      "destination_sha256": "09abdf26d5f92f1e9b2f8ac04932be94199f112e0f7104e23aa9a6d1b495fec5"
+    },
+    "backend/studio/apps/presentation_workshop/templates/contracts.py": {
+      "destination": "python/fpl_presentation/business/templates/contracts.py",
+      "sha256": "23889c81d4aaabb03f0f8f1a0a67ce6b512c54b829519a308135d1a4fbd5bf03",
+      "destination_sha256": "0d19572ed2daecba63ebac22cf49528dfefeee8ce2cb32e4fd32aa3bb44e21fd"
+    },
+    "backend/studio/apps/presentation_workshop/templates/layout_application.py": {
+      "destination": "python/fpl_presentation/business/templates/layout_application.py",
+      "sha256": "fba79029ab88a68bb42af90a2fca3e68ff946014c2fe55d9e6f2751d58aeb4f8",
+      "destination_sha256": "814cec16a6675a38d1a9778d131a7fa2f55700ed199616d5814ffe793ac3bd42"
+    },
+    "backend/studio/apps/presentation_workshop/templates/legacy.py": {
+      "destination": "python/fpl_presentation/business/templates/legacy.py",
+      "sha256": "1412f98fbbdd55b81bf33d0c5fa601693c57b1e616ab97a2215ff31af438ca11",
+      "destination_sha256": "56d9f84a34c6db24617cd9da64b59d128d4f2d9864171c3d15bf0fd28dc23833"
+    },
+    "backend/studio/apps/presentation_workshop/templates/library.py": {
+      "destination": "python/fpl_presentation/business/templates/library.py",
+      "sha256": "d740fcd69783854b1cf52a86fc948d4793ba33f4343ad9fb397e00de6e313e2d",
+      "destination_sha256": "5d8554b82a78151fe40051cc1ac3bd19cbccfb9b4eadc9504e5c244e518aae9a"
+    },
+    "backend/studio/apps/presentation_workshop/templates/models.py": {
+      "destination": "python/fpl_presentation/business/templates/models.py",
+      "sha256": "ae6573ab4a6610a55dc6fac2661b4d19da83d15f52e5480ee9fdb0583808ec71",
+      "destination_sha256": "a8ff3e4d66c231ea31f6c508ec5ab72e33451d7e0540dcd624029590727b6cd6"
+    },
+    "backend/studio/apps/presentation_workshop/templates/native_scene.py": {
+      "destination": "python/fpl_presentation/business/templates/native_scene.py",
+      "sha256": "3d93bc3209b34d3b59926f5a400bb294ee04e1f9807512915278328e8634b366",
+      "destination_sha256": "9a024ce29a9772b52c35b60e245b016c7483e98b1fd8fa756a33fff7994cf4b7"
+    },
+    "backend/studio/apps/presentation_workshop/templates/resolver.py": {
+      "destination": "python/fpl_presentation/business/templates/resolver.py",
+      "sha256": "6616f2f01f075de166a94538910beba6c559aa151d15c1ab10bcc9631d9b3845",
+      "destination_sha256": "354e33b35601f2a654836ab73f33d0a2ef64b0adb10a3982b8a4c89291d380b2"
+    },
+    "backend/studio/apps/presentation_workshop/templates/scenes.py": {
+      "destination": "python/fpl_presentation/business/templates/scenes.py",
+      "sha256": "2511e3297757409bb6c523eea2702f8668c65b2d79ac02fe4931db8ef18c46c7",
+      "destination_sha256": "b353a8acc8a8047a36773823f7a254eb987bd61c0bc4d6d0a60093130ea180bd"
+    },
+    "backend/studio/apps/presentation_workshop/templates/schema.py": {
+      "destination": "python/fpl_presentation/business/templates/schema.py",
+      "sha256": "ea57deb1a742882fb4d903c26f88e4f56410f313f99d76042379c2932b1ae632",
+      "destination_sha256": "c9b852f27fcdf41d74c65b36f4a4bcd2ee495d8a5c1e065fb92bf8bc36fc1044"
+    },
+    "backend/studio/apps/presentation_workshop/transport/__init__.py": {
+      "destination": "python/fpl_presentation/business/transport/__init__.py",
+      "sha256": "fa9450a67e6f736267a9e216d92e82130688328acc5bf1568ff4d03fadbbe08b",
+      "destination_sha256": "6937816d97a8d7d9600c4a7184df40a1c3cc09c134e255858fdc2f34dfd7085c"
+    },
+    "backend/studio/apps/presentation_workshop/transport/website/__init__.py": {
+      "destination": "python/fpl_presentation/business/transport/website/__init__.py",
+      "sha256": "eb82e426e1b83a4c1e55a0d7c7b0ac36b0cc0e0e6b7dee57c1574d374d8da742",
+      "destination_sha256": "eb82e426e1b83a4c1e55a0d7c7b0ac36b0cc0e0e6b7dee57c1574d374d8da742"
+    },
+    "backend/studio/apps/presentation_workshop/transport/website/compatibility.py": {
+      "destination": "python/fpl_presentation/business/transport/website/compatibility.py",
+      "sha256": "ce9a6dcbae4507f90a3823676d552a4926ca323157a273e9269b63f0a370f175",
+      "destination_sha256": "aeea1ba103e7cf93aacd4ae40f78e8d5a2f79d35bd0509f4657eef77c149a0ab"
+    },
+    "backend/studio/apps/presentation_workshop/transport/website/dependencies.py": {
+      "destination": "python/fpl_presentation/business/transport/website/dependencies.py",
+      "sha256": "0aa4deece1f3791241ce3b2061113a701f8d129cc59eef3538e07575a081cae0",
+      "destination_sha256": "0367bad6e4771cde065bb7074bc1a2a8fa24211fe161040750b286769aca7796"
+    },
+    "backend/studio/apps/presentation_workshop/transport/website/exchange.py": {
+      "destination": "python/fpl_presentation/business/transport/website/exchange.py",
+      "sha256": "766439abf4a6d1e1c2b345040f719926a914c32c80babe951861e5adbefdb833",
+      "destination_sha256": "b9ef4b68d5423420f95971a2e6d2352d29c2bdc3335b887ce268321774f77aeb"
+    },
+    "backend/studio/apps/presentation_workshop/transport/website/exports.py": {
+      "destination": "python/fpl_presentation/business/transport/website/exports.py",
+      "sha256": "adeb49d0f696bd3621997943672f5e7352ebb0edebfc13eb9118d9ef3c73d310",
+      "destination_sha256": "c75e50dda855b4fbe39975d2ef2598be97bf33eb6b0a23b28b2a610a4b69bb3c"
+    },
+    "backend/studio/apps/presentation_workshop/transport/website/projects.py": {
+      "destination": "python/fpl_presentation/business/transport/website/projects.py",
+      "sha256": "d04282a8d1f03a310431f749f601fda892c418e1fcb31681bf6bd76d18a13884",
+      "destination_sha256": "21835242e9c4c63df98a5e4c8a4a28736f4445748ea1373344750247533a307d"
+    },
+    "backend/studio/apps/presentation_workshop/transport/website/templates.py": {
+      "destination": "python/fpl_presentation/business/transport/website/templates.py",
+      "sha256": "90c9f2fb9974c607cb4c4f4a6f70e6201b6b64fb11e93ca522e78cc13638befb",
+      "destination_sha256": "9f9309bc453cef1aaafbacee8206011c64fec5d8f6478d899513efa452032dcb"
+    },
+    "backend/studio/apps/presentation_workshop/visible_scene.py": {
+      "destination": "python/fpl_presentation/business/visible_scene.py",
+      "sha256": "adf84cf7728c7ca00e1902739622f33884814700b558dda1574a70959b1ce070",
+      "destination_sha256": "b9171db850548385156839e88cf646701578e32716f37fcba7ee4a02ec75a858"
+    },
+    "backend/studio/assembly/independent/asset_library/__init__.py": {
+      "destination": "python/fpl_presentation/assembly/media/__init__.py",
+      "sha256": "db358b8278a495033928c3aa326f4170f24e74c37bc20a0b61b7b9de54288d21",
+      "destination_sha256": "7737c46e91e15cfb9191b8883072d18b3e55967005f5cec0d96882e005d3565c"
+    },
+    "backend/studio/assembly/independent/asset_library/application.py": {
+      "destination": "python/fpl_presentation/assembly/media/application.py",
+      "sha256": "e7a52b4edc1c57ebc86c0463784d90d0dd3f8218359283d7f39803de6c1e08f8",
+      "destination_sha256": "e919b46871abebb833d9cc8ae67b83ac0bbbef2f48de5c9d392757c418528e77"
+    },
+    "backend/studio/assembly/independent/asset_references.py": {
+      "destination": "python/fpl_presentation/assembly/asset_references.py",
+      "sha256": "02d0a92f61e5f30c4033be7833cdc30714c17b0c4cffe5cb123ad2a816077e12",
+      "destination_sha256": "8f0ec2becd2d60caa598c8c8124710a6a89ef12443fa50fabb1afca17645d2e4"
+    },
+    "backend/studio/assembly/independent/media_rendering/__init__.py": {
+      "destination": "python/fpl_presentation/assembly/rendering/__init__.py",
+      "sha256": "fab4957d408bff401050ce0166493d256a52df7b540c9e5ab9e4da8376167f65",
+      "destination_sha256": "efb29907bac05a8b240e74a7ab131bcc42ca17118032fe9c174581c10d63d9b7"
+    },
+    "backend/studio/assembly/independent/media_rendering/application.py": {
+      "destination": "python/fpl_presentation/assembly/rendering/application.py",
+      "sha256": "adccc9f194be914873ff08707507a9329ac40b6574419a656e269b40544fc329",
+      "destination_sha256": "02e4542b0c8db141f21ed2aa2b62f1fcb9e5aee79e532f0ec8948bf9d78ea0d3"
+    },
+    "backend/studio/assembly/independent/media_rendering/reads.py": {
+      "destination": "python/fpl_presentation/assembly/rendering/reads.py",
+      "sha256": "b92c2cc5195107ba3837497e65ed1a55a2f2a9c928321f0a6db7af29823ba75f",
+      "destination_sha256": "5bf22dab10404e0f0338f895fad4052fc57256fc4cc2e10647f4aad74e99e968"
+    },
+    "backend/studio/assembly/independent/presentation_workshop/__init__.py": {
+      "destination": "python/fpl_presentation/assembly/application/__init__.py",
+      "sha256": "1c6f2023c28957cc744d32fcc78b9da12767755820de4745aae3c988a5d16dae",
+      "destination_sha256": "8751e8dc3a7d09b5ebffb27d2758937e45c3c0593a30500b2aa421ab2ba655a5"
+    },
+    "backend/studio/assembly/independent/presentation_workshop/application.py": {
+      "destination": "python/fpl_presentation/assembly/application/application.py",
+      "sha256": "dedd81d8237752955eea3ed20148cd05048a48ac4ee7e55f55114fed4ba14ccd",
+      "destination_sha256": "00bca02c6401b5d2d5caf8f02b2e1bece7079d4b3358eb859f5895e47985c6c7"
+    },
+    "backend/studio/contracts/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/__init__.py",
+      "sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748",
+      "destination_sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748"
+    },
+    "backend/studio/contracts/agent_runtime/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/agent_runtime/__init__.py",
+      "sha256": "e007ff7364650938c86a3910c5f353a03325e5850bed39661e9fecae065bf331",
+      "destination_sha256": "dba4e8bf3857a3ded06302d44c5c534b6d1a84e105ee43bfefd492d4cfd6e393"
+    },
+    "backend/studio/contracts/agent_runtime/catalog.py": {
+      "destination": "python/fpl_presentation/contracts/agent_runtime/catalog.py",
+      "sha256": "b347ce16652f25f690125a3fe37781a82d06f51ee9513cc0d2c3202986c6959a",
+      "destination_sha256": "e8553bae364de1d2e4cd97a905d142e31a79eda25dd7235e4f5ff8ce027ce955"
+    },
+    "backend/studio/contracts/agent_runtime/definitions.py": {
+      "destination": "python/fpl_presentation/contracts/agent_runtime/definitions.py",
+      "sha256": "5f16d8b176b260cabe737d0aee3ef4daf37feae4b54f0a687d87f205b3edb640",
+      "destination_sha256": "4d894f59e42354a272efac14212a39bdf90d876e27a1d5a62f3273184301fda2"
+    },
+    "backend/studio/contracts/agent_runtime/identifiers.py": {
+      "destination": "python/fpl_presentation/contracts/agent_runtime/identifiers.py",
+      "sha256": "575db9ec440739bfab0c780bc88c3da8b16e2159b4b32e0c20680349224368b0",
+      "destination_sha256": "575db9ec440739bfab0c780bc88c3da8b16e2159b4b32e0c20680349224368b0"
+    },
+    "backend/studio/contracts/amadeus/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/amadeus/__init__.py",
+      "sha256": "102c8c51eb1399203c0b544e1798ed21eb1efa7ee252ff5968a06c0a23c273e5",
+      "destination_sha256": "9a89c31761c1b171589bd7eb7d50d1154f47d807b5c32285322bd0a6af74c827"
+    },
+    "backend/studio/contracts/amadeus/amadeus_native.py": {
+      "destination": "python/fpl_presentation/contracts/amadeus/amadeus_native.py",
+      "sha256": "371785231272e1b58ffd00347e5746e1c0cee46b5c8480b8e8a3992e5c12aaf7",
+      "destination_sha256": "d718f81f176c5c8e89debefdfde95f1e34eeee1e6e51efab46df3904474225c3"
+    },
+    "backend/studio/contracts/amadeus/amadeus_skills.py": {
+      "destination": "python/fpl_presentation/contracts/amadeus/amadeus_skills.py",
+      "sha256": "6b4ac2ca328f6cd3831ebdfc9ebfb892ee35cb0b455bf3f006456272cb4b73dc",
+      "destination_sha256": "95544ef7411765c12a92ebd137713b66a2d3e750833089d3683f9cf6062b3b0a"
+    },
+    "backend/studio/contracts/amadeus/message_forks.py": {
+      "destination": "python/fpl_presentation/contracts/amadeus/message_forks.py",
+      "sha256": "51275394db49974b75dcaad4546f22f8011e53d43aeb0b4c0c5a08ffb90b76e2",
+      "destination_sha256": "51275394db49974b75dcaad4546f22f8011e53d43aeb0b4c0c5a08ffb90b76e2"
+    },
+    "backend/studio/contracts/asset_library/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/__init__.py",
+      "sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748",
+      "destination_sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748"
+    },
+    "backend/studio/contracts/asset_library/annotation.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/annotation.py",
+      "sha256": "eac86f77c4badf18133003abd7083103989261cb6785a70c470693ea34c22212",
+      "destination_sha256": "3dadd838be8a6e888d612ef49230db4bfe6852432551e1a4dfa40d2a5af15888"
+    },
+    "backend/studio/contracts/asset_library/content_identity.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/content_identity.py",
+      "sha256": "6b7f168059205229fa8ad2ffe8c1fcbbfec9c77cb45ea9cf4bb0d57e3c59675f",
+      "destination_sha256": "6b7f168059205229fa8ad2ffe8c1fcbbfec9c77cb45ea9cf4bb0d57e3c59675f"
+    },
+    "backend/studio/contracts/asset_library/descriptions.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/descriptions.py",
+      "sha256": "4126a9f7d745ddcbbabee89c9c07178e32d388622b6ee2721e64e4f59590489d",
+      "destination_sha256": "4126a9f7d745ddcbbabee89c9c07178e32d388622b6ee2721e64e4f59590489d"
+    },
+    "backend/studio/contracts/asset_library/errors.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/errors.py",
+      "sha256": "a93144394133fa93d17682a8d587cba590b8367977982d3ebf708b5c12d0dd74",
+      "destination_sha256": "a93144394133fa93d17682a8d587cba590b8367977982d3ebf708b5c12d0dd74"
+    },
+    "backend/studio/contracts/asset_library/file_types.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/file_types.py",
+      "sha256": "213c4c267794ec6220eaa1f484df55ef4d8901873d346495d69b4212f4f94656",
+      "destination_sha256": "213c4c267794ec6220eaa1f484df55ef4d8901873d346495d69b4212f4f94656"
+    },
+    "backend/studio/contracts/asset_library/files.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/files.py",
+      "sha256": "629121c80a83ea13055d9fb75614d0a80a6e9b16afb3d60a8d1ad5c59204f149",
+      "destination_sha256": "629121c80a83ea13055d9fb75614d0a80a6e9b16afb3d60a8d1ad5c59204f149"
+    },
+    "backend/studio/contracts/asset_library/incoming.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/incoming.py",
+      "sha256": "a5afcccb7de95066a5496d1a287cad53c05920ba9ea008b71bc032028e59c57c",
+      "destination_sha256": "a5afcccb7de95066a5496d1a287cad53c05920ba9ea008b71bc032028e59c57c"
+    },
+    "backend/studio/contracts/asset_library/media_content.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/media_content.py",
+      "sha256": "61b24938e3fdef256864dd6a4988a7b3768922b2fce48e4610224f84a1af08cc",
+      "destination_sha256": "61b24938e3fdef256864dd6a4988a7b3768922b2fce48e4610224f84a1af08cc"
+    },
+    "backend/studio/contracts/asset_library/project_snapshots.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/project_snapshots.py",
+      "sha256": "19a6216618c467f57aaa5c3bad0c5a54d1ff03f55c2063c253040c09afd86860",
+      "destination_sha256": "19a6216618c467f57aaa5c3bad0c5a54d1ff03f55c2063c253040c09afd86860"
+    },
+    "backend/studio/contracts/asset_library/references.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/references.py",
+      "sha256": "7ea628708044ff849b4230b39565ab3dcd79c1139f89e0064ffa1803448533dd",
+      "destination_sha256": "87806a49fc9c6b76e474cc284ad959e74f59803ff93f8dcd0ff935e365871523"
+    },
+    "backend/studio/contracts/asset_library/retention_authority.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/retention_authority.py",
+      "sha256": "c7e2cd894322b2a731c022aecd641098d537c330d52ee39e6247176b541d70c6",
+      "destination_sha256": "926552f2c92a49df11ae7bc59bbf4e1a3225f0fa558a19a3ba3c10ed543c3052"
+    },
+    "backend/studio/contracts/asset_library/reveal.py": {
+      "destination": "python/fpl_presentation/contracts/asset_library/reveal.py",
+      "sha256": "c1134e32003920af43c27a54d827acfc46269a52261a5051948ce7ce1cead2fb",
+      "destination_sha256": "c1134e32003920af43c27a54d827acfc46269a52261a5051948ce7ce1cead2fb"
+    },
+    "backend/studio/contracts/audio_annotation/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/audio_annotation/__init__.py",
+      "sha256": "2b8504e066289cb3298f6c24e9a70dc5d9caaa1ee2d5a8a3550d24754a07645b",
+      "destination_sha256": "2b8504e066289cb3298f6c24e9a70dc5d9caaa1ee2d5a8a3550d24754a07645b"
+    },
+    "backend/studio/contracts/audio_annotation/identifiers.py": {
+      "destination": "python/fpl_presentation/contracts/audio_annotation/identifiers.py",
+      "sha256": "62293f64822b804ca9d47a2ffb3c024c1d3e6e358b49269f39b1c81549398858",
+      "destination_sha256": "62293f64822b804ca9d47a2ffb3c024c1d3e6e358b49269f39b1c81549398858"
+    },
+    "backend/studio/contracts/audio_annotation/task_sources.py": {
+      "destination": "python/fpl_presentation/contracts/audio_annotation/task_sources.py",
+      "sha256": "504a189530755995e8adf6ddc7373dee1b47be7d6009128dedf2e28cc57612f4",
+      "destination_sha256": "10a95f8b0487712af7e9c26ade3d98bfd9c685fa04fa32def1459bcf66e24684"
+    },
+    "backend/studio/contracts/creative_workshop/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/creative_workshop/__init__.py",
+      "sha256": "e05cd81a4079acf6ece8298792246e554ba3cd5a60f9227d9d27887d0343f7b9",
+      "destination_sha256": "fdd06d6ee38692f9d7b4e65d912494c21bb374172722c3b1d901abe401a2709e"
+    },
+    "backend/studio/contracts/creative_workshop/creative_preview.py": {
+      "destination": "python/fpl_presentation/contracts/creative_workshop/creative_preview.py",
+      "sha256": "8ff286eb32d2f67f6b451b4cc4ddb46228ba0c4d44d0888419d528f06fa9871c",
+      "destination_sha256": "81a02ff0fbf133d43c912dc156bb0102d64ca37df17430ef6bee883c14c08c20"
+    },
+    "backend/studio/contracts/creative_workshop/creative_source_evidence.py": {
+      "destination": "python/fpl_presentation/contracts/creative_workshop/creative_source_evidence.py",
+      "sha256": "b090c35a17137da42cb8ae4e603c7333a0550e196a134ad0028ffe93e717d4cd",
+      "destination_sha256": "885d18f886920520d61309639e13dacb103dfe69b7b24610015ae0f238b4dbd9"
+    },
+    "backend/studio/contracts/creative_workshop/creative_stdio.py": {
+      "destination": "python/fpl_presentation/contracts/creative_workshop/creative_stdio.py",
+      "sha256": "b889ed2da5aed0ba76c5648523f244ad6ac07b4ae62c8e459301517e2419c6b2",
+      "destination_sha256": "b889ed2da5aed0ba76c5648523f244ad6ac07b4ae62c8e459301517e2419c6b2"
+    },
+    "backend/studio/contracts/galgame_workshop/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/__init__.py",
+      "sha256": "5b5028d01bdfc896b8f1b0d115bf99693bec1f5db128afe8ae03ed91991dc547",
+      "destination_sha256": "d17adcaa85832ca5cb083005cc5faea005e22de0cdb3fd4d4cdc9b1180b3b675"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_annotation_source.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_annotation_source.py",
+      "sha256": "ad6c64ed8c5aefbbaf8c05843e8223d1524343dc112e426776db853701e6776d",
+      "destination_sha256": "37c5859d352976c51f6cf55d37fd09cbc9a7bee433918346c246964074a001c0"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_asr.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_asr.py",
+      "sha256": "3c277ddfaac7c9a4b939127abdf151699803f5f381aac116f379acfc7c39b235",
+      "destination_sha256": "90d5324d50c5228db6a68751c9c23a7d6191e4601baa61a1fdf0104e5a1b0247"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_asr_execution.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_asr_execution.py",
+      "sha256": "1f761fadded1808038827949c0ceaa2f7aab9348ebd37045674efb28ddc71c27",
+      "destination_sha256": "e80df95c54735a5e62547f67f63b0e98764b550428fd6cbd3c9bee73741be988"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_assets.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_assets.py",
+      "sha256": "ddaad00e62d73caf74c69f62a3fc5fa9d587632d4ff080efc0376ac964651a5d",
+      "destination_sha256": "5ba10ee477b29a646c95d0def7d2d7c48d9936a80ddaffbd30402ddf97ed1f81"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_exports.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_exports.py",
+      "sha256": "51e46a102b4f7818d080805ef6fda49110595127968936a2f97f118f30dcd465",
+      "destination_sha256": "5c6a28179bd8c64456a242991a9f55c84ca760f81f8939405dde862a78fb7aae"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_frames.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_frames.py",
+      "sha256": "b4d9628d5f60e57b894f2788a61a4dfb2e7718abee0fa903748ec9cf15a5271f",
+      "destination_sha256": "191f52a948c9bac3480ddde90464ac8989e21f3fe73ade531b176a5c24c53e51"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_handoff.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_handoff.py",
+      "sha256": "136bd262ae20ecbbf9007cab29769bd880726f9cf7dbe89cc8ed4eb6496ab9eb",
+      "destination_sha256": "b642bfccfe58e9e9ec415a0693bb66d6148e1debb4e05b02803a8c2459b37e43"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_render.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_render.py",
+      "sha256": "6e7ef1781f11496fc291b4a5c2ed52ad2e446184b3fb9c3afb8a68515f0c4f7c",
+      "destination_sha256": "ef04bae83145efa240ab2da60e727015761190a252fdf2e84662fb7a8047648b"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_snapshot.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_snapshot.py",
+      "sha256": "ae09e26d52cf420adfdb8cc4f44d13078863a3ee998f49a733b19b6416c47ae4",
+      "destination_sha256": "75f3f6aadbfeccffb33792a9cabc9b4f4f3c16d3152c7417f50d1af39b6d4ec7"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_upload.py": {
+      "destination": "python/fpl_presentation/contracts/galgame_workshop/galgame_upload.py",
+      "sha256": "2f2814a5c4d05f3c33dfa4cfde6ce8899ee397f012c0484fd398fd143046d9b1",
+      "destination_sha256": "fffcbd50d62365fa539e4c8ba062891230449ff76ef88e166777d77fc43a8dfb"
+    },
+    "backend/studio/contracts/gateway/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/gateway/__init__.py",
+      "sha256": "89e2be8aa29da0a63370727a6ed3c4c0385127b8c5e6663558daa8ff554074e2",
+      "destination_sha256": "7492dc4ff450df603cfa774615ccaff5a0430b648cd47e7c5dfefdae28633473"
+    },
+    "backend/studio/contracts/gateway/automation_manifest.py": {
+      "destination": "python/fpl_presentation/contracts/gateway/automation_manifest.py",
+      "sha256": "8645f74a3582b183848de7463ef2e71710893d1f641b78a345de4e6ebfdcde41",
+      "destination_sha256": "8645f74a3582b183848de7463ef2e71710893d1f641b78a345de4e6ebfdcde41"
+    },
+    "backend/studio/contracts/gateway/catalog.py": {
+      "destination": "python/fpl_presentation/contracts/gateway/catalog.py",
+      "sha256": "fd167a1d35c2a1123de5d6ca46330a7d13bcb8d4d287cec20bd4d3029b8cfba6",
+      "destination_sha256": "fd167a1d35c2a1123de5d6ca46330a7d13bcb8d4d287cec20bd4d3029b8cfba6"
+    },
+    "backend/studio/contracts/gateway/protocol_hash.py": {
+      "destination": "python/fpl_presentation/contracts/gateway/protocol_hash.py",
+      "sha256": "ed523e818f8f2cf9d5e1338f13f66ce6ac7c4171df34f284691415b7bdf025f8",
+      "destination_sha256": "ed523e818f8f2cf9d5e1338f13f66ce6ac7c4171df34f284691415b7bdf025f8"
+    },
+    "backend/studio/contracts/gateway/resource_routes.py": {
+      "destination": "python/fpl_presentation/contracts/gateway/resource_routes.py",
+      "sha256": "2659555c71538806761007201bf26da4dd874bdd711fe98a1e4f70d63e80e3b5",
+      "destination_sha256": "2659555c71538806761007201bf26da4dd874bdd711fe98a1e4f70d63e80e3b5"
+    },
+    "backend/studio/contracts/gateway/service_status.py": {
+      "destination": "python/fpl_presentation/contracts/gateway/service_status.py",
+      "sha256": "37f054ffc28646a126f8c4b01523971856a56d47984105fc4c8384534520c564",
+      "destination_sha256": "fecc02e441833cc918378e5320ff1d23614cc39cc5ae3f06d60c7d49d92b2f12"
+    },
+    "backend/studio/contracts/identity/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/identity/__init__.py",
+      "sha256": "3a1896611ddb9508ffed1d2920c7b5e6b762104aa913debf4f759330863412a9",
+      "destination_sha256": "c3ff36af7ddef0004190624ec3dbbb92879d5bffdcb08cd4df15d84c02a99a6f"
+    },
+    "backend/studio/contracts/identity/account_directory.py": {
+      "destination": "python/fpl_presentation/contracts/identity/account_directory.py",
+      "sha256": "a86516f871c5b2e4bf33e0a479c1a6795b09527d47bce36bd211ea70f9c543e6",
+      "destination_sha256": "a86516f871c5b2e4bf33e0a479c1a6795b09527d47bce36bd211ea70f9c543e6"
+    },
+    "backend/studio/contracts/identity/approved_operations.py": {
+      "destination": "python/fpl_presentation/contracts/identity/approved_operations.py",
+      "sha256": "7244e59864787322fd71d644f3ac205670957c73072347b21921f85876cc88df",
+      "destination_sha256": "7244e59864787322fd71d644f3ac205670957c73072347b21921f85876cc88df"
+    },
+    "backend/studio/contracts/identity/claims.py": {
+      "destination": "python/fpl_presentation/contracts/identity/claims.py",
+      "sha256": "057b934b18cf907cee8b1e70364895ce6017d65e50af2ca81d735d321867c2f8",
+      "destination_sha256": "af167aa78b4fd1a421faaba258a4b1aadf464bcfe7376b238d5da6e13fe67a83"
+    },
+    "backend/studio/contracts/identity/cloud_authority.py": {
+      "destination": "python/fpl_presentation/contracts/identity/cloud_authority.py",
+      "sha256": "7c93722ba3c9f496552b9740ff1c570085221825cc7cf7b112368fdbaee860c7",
+      "destination_sha256": "9856f382f23a22e296be2188c9b154df56e908dd3bfcc2a6bb9fb85a0dda6cbe"
+    },
+    "backend/studio/contracts/identity/delegation.py": {
+      "destination": "python/fpl_presentation/contracts/identity/delegation.py",
+      "sha256": "d28b3a1a5ccf491cabeca139d3d4f5e8a7eadf4d30915acab7589e5a3aeedc18",
+      "destination_sha256": "35c9206294290cf660ac09005e250ff56cde2e85f849a9c987017cb3320368c0"
+    },
+    "backend/studio/contracts/identity/errors.py": {
+      "destination": "python/fpl_presentation/contracts/identity/errors.py",
+      "sha256": "dc6ce27a1f0022ec4a5810837933bea8fcdcbaf65982e8b8f1585e685ed5a883",
+      "destination_sha256": "dc6ce27a1f0022ec4a5810837933bea8fcdcbaf65982e8b8f1585e685ed5a883"
+    },
+    "backend/studio/contracts/identity/happier.py": {
+      "destination": "python/fpl_presentation/contracts/identity/happier.py",
+      "sha256": "2088516513550c994f19ce01ad6f6e70376be233e95a834c5796f859c7258824",
+      "destination_sha256": "2088516513550c994f19ce01ad6f6e70376be233e95a834c5796f859c7258824"
+    },
+    "backend/studio/contracts/identity/permissions.py": {
+      "destination": "python/fpl_presentation/contracts/identity/permissions.py",
+      "sha256": "56864b08aa4c1d7ed83a5261347896323631e9397c5f603e24109d791c3725fa",
+      "destination_sha256": "56864b08aa4c1d7ed83a5261347896323631e9397c5f603e24109d791c3725fa"
+    },
+    "backend/studio/contracts/identity/principal.py": {
+      "destination": "python/fpl_presentation/contracts/identity/principal.py",
+      "sha256": "94c0512cfd8cb9fa0671a1f8c45dbf1d79ddcfb810293d3e7d9a1ec7a24430e3",
+      "destination_sha256": "233e99614ebff6c607dbdd4e53dbf0a29423bb25857c1a6518ba6b6cc79b1f88"
+    },
+    "backend/studio/contracts/integrations/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/integrations/__init__.py",
+      "sha256": "0ab302f1fcd8f304ba12b29c7a33799269c4af96d5d613b317dc3dab847fc5a8",
+      "destination_sha256": "5b72176f53f52074047d172448c42c95c061d6b49ece1c69bc2741a0bd5de891"
+    },
+    "backend/studio/contracts/integrations/external_sync.py": {
+      "destination": "python/fpl_presentation/contracts/integrations/external_sync.py",
+      "sha256": "fac5f3c7260ee789d0f5782cbf9a5cd16d245838e08d05fe6d22642b9a20355b",
+      "destination_sha256": "501ae567f64c5bc6ca4adb6320ab71a231fd3d3649d76e5f68beceb3007bc4fb"
+    },
+    "backend/studio/contracts/integrations/integration_intents.py": {
+      "destination": "python/fpl_presentation/contracts/integrations/integration_intents.py",
+      "sha256": "15d20c8186dd9187f562618200a55b07168b62ca387fede29e9955200d9f8d73",
+      "destination_sha256": "9051342bcc429f6c7a9833a8a1fcf69a8dfe923e88d0e30b4878ec7f8f08894f"
+    },
+    "backend/studio/contracts/management/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/management/__init__.py",
+      "sha256": "e30e62729d871f251e8354975aa97c255d8a97b518cda5a51192852806783e2e",
+      "destination_sha256": "e8bbcbc7bc4440d1eaa19ca17c10727c697e316d60f5bde8a5254812ad6718ca"
+    },
+    "backend/studio/contracts/management/migration_batches.py": {
+      "destination": "python/fpl_presentation/contracts/management/migration_batches.py",
+      "sha256": "52e5790307e9681b0e38aa8ff887db11dd28768a9b91334bbb8249a443a3878d",
+      "destination_sha256": "52e5790307e9681b0e38aa8ff887db11dd28768a9b91334bbb8249a443a3878d"
+    },
+    "backend/studio/contracts/media_rendering/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/media_rendering/__init__.py",
+      "sha256": "92112fbc78eab82e1ea12f3e48f5db8bb98503e1303692de7ac38d65116f9a54",
+      "destination_sha256": "153d6ad25d4196aba070e2ec64c61987fb6d9b569ad0208f35800af3ad827625"
+    },
+    "backend/studio/contracts/media_rendering/image_crop.py": {
+      "destination": "python/fpl_presentation/contracts/media_rendering/image_crop.py",
+      "sha256": "e1a81a5a8ed9366f3c64b6f248cea89241ed6890928362a68c73e205b62688cd",
+      "destination_sha256": "e1a81a5a8ed9366f3c64b6f248cea89241ed6890928362a68c73e205b62688cd"
+    },
+    "backend/studio/contracts/media_rendering/media_info.py": {
+      "destination": "python/fpl_presentation/contracts/media_rendering/media_info.py",
+      "sha256": "afebb891c150b22b246c82f58100d1035b5ae6a9f9b32600e1b200c5dc415a3a",
+      "destination_sha256": "afebb891c150b22b246c82f58100d1035b5ae6a9f9b32600e1b200c5dc415a3a"
+    },
+    "backend/studio/contracts/media_rendering/output.py": {
+      "destination": "python/fpl_presentation/contracts/media_rendering/output.py",
+      "sha256": "dbcdbd75bb2047ca1417fd61f77d14c79c46b774975fadf535a90025bb7ed7c7",
+      "destination_sha256": "dbcdbd75bb2047ca1417fd61f77d14c79c46b774975fadf535a90025bb7ed7c7"
+    },
+    "backend/studio/contracts/media_rendering/output_formats.py": {
+      "destination": "python/fpl_presentation/contracts/media_rendering/output_formats.py",
+      "sha256": "d3c0ee6a8cb70ab049ab7953a0972cb9e0ca9e1271c13e4cc10647d7cddd49d8",
+      "destination_sha256": "d3c0ee6a8cb70ab049ab7953a0972cb9e0ca9e1271c13e4cc10647d7cddd49d8"
+    },
+    "backend/studio/contracts/media_rendering/video_frames.py": {
+      "destination": "python/fpl_presentation/contracts/media_rendering/video_frames.py",
+      "sha256": "33370a4e5dd6e1720e161f642f4106cbb50e99f00ade41e200be7ebce728d463",
+      "destination_sha256": "33370a4e5dd6e1720e161f642f4106cbb50e99f00ade41e200be7ebce728d463"
+    },
+    "backend/studio/contracts/model_service/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/model_service/__init__.py",
+      "sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748",
+      "destination_sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748"
+    },
+    "backend/studio/contracts/model_service/annotation.py": {
+      "destination": "python/fpl_presentation/contracts/model_service/annotation.py",
+      "sha256": "33a836f7ad6be0b850d3acf07f5f6b65a341d214a4ab0f9ad354dea02114568d",
+      "destination_sha256": "3e8fac229f5f6f3c106c7c6265ddf5ec313858439cd950bc0dbc92d08811c967"
+    },
+    "backend/studio/contracts/motion_compositor/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/motion_compositor/__init__.py",
+      "sha256": "2fee8716a73e1d3f8408de0360654eef3d0e452258b742862dc2c60dcc1fe6a3",
+      "destination_sha256": "556c94f8a6e671b43f0c58ead2a948a3e28b27b4b22d5ac1ab8c292a652ef405"
+    },
+    "backend/studio/contracts/motion_compositor/document.py": {
+      "destination": "python/fpl_presentation/contracts/motion_compositor/document.py",
+      "sha256": "739bfdcc00f0661495320b7cd69769ea21b136f79fcefd353ff92f84927abc89",
+      "destination_sha256": "739bfdcc00f0661495320b7cd69769ea21b136f79fcefd353ff92f84927abc89"
+    },
+    "backend/studio/contracts/motion_compositor/motion_assets.py": {
+      "destination": "python/fpl_presentation/contracts/motion_compositor/motion_assets.py",
+      "sha256": "96df75efe0138f1552c4b035089ef71a551cb4d9adbb36a5066e5490051dfe6a",
+      "destination_sha256": "06f77588bf95c357faca5934485ee2a142a63d83100d547c087138657d507340"
+    },
+    "backend/studio/contracts/motion_compositor/motion_exports.py": {
+      "destination": "python/fpl_presentation/contracts/motion_compositor/motion_exports.py",
+      "sha256": "63b229778cb49e274f9f734a959ce8f92d5109b4a50ea11127f096b0d3397b3d",
+      "destination_sha256": "09d22e223711425f6f96a68f6c7d590fd410aa84af78f58d5c0e0203bcbb7668"
+    },
+    "backend/studio/contracts/motion_compositor/motion_preview.py": {
+      "destination": "python/fpl_presentation/contracts/motion_compositor/motion_preview.py",
+      "sha256": "22c82f3db2df195fe6f071156cd376598ad499927092995821774b557b3943b9",
+      "destination_sha256": "c64c713c7ceada1d7dd019ab707160bbe6bb92c43fec81e6a562a18033ce7dda"
+    },
+    "backend/studio/contracts/motion_compositor/motion_snapshot.py": {
+      "destination": "python/fpl_presentation/contracts/motion_compositor/motion_snapshot.py",
+      "sha256": "d6308b220ff0ee38cfaa0a8a79f66e4c825842e546088131ff1151f50a9387d0",
+      "destination_sha256": "6594db69752aaa2fb78cbfc27c03cb2d2f6f83a0a58bef3502441760afc16b00"
+    },
+    "backend/studio/contracts/presentation_workshop/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/presentation_workshop/__init__.py",
+      "sha256": "7c50580475040c8c74e91cc0016490a22d45199b22586a183570068175868210",
+      "destination_sha256": "5cb524a8e5fe558350bf71df8d3a56e02a89459cc7bf190432c29bbc527498c0"
+    },
+    "backend/studio/contracts/presentation_workshop/presentation_archives.py": {
+      "destination": "python/fpl_presentation/contracts/presentation_workshop/presentation_archives.py",
+      "sha256": "a443f5d52fc86038a173017e7c808bb6175364092a4ee59a7b6892225d89701c",
+      "destination_sha256": "45c559d8726d65255a34199732b1fc867b62f6889906fc359c2bda33c9a31613"
+    },
+    "backend/studio/contracts/presentation_workshop/presentation_assets.py": {
+      "destination": "python/fpl_presentation/contracts/presentation_workshop/presentation_assets.py",
+      "sha256": "bde5dd69c416340b8771efcb574c0d09b587bf4770eee8e6a0756379773067ac",
+      "destination_sha256": "0f89d7e274c7656bdedaa19b9fc7ace0dc97860edcf69f1fca3fea94f3a0cbc7"
+    },
+    "backend/studio/contracts/presentation_workshop/presentation_migration.py": {
+      "destination": "python/fpl_presentation/contracts/presentation_workshop/presentation_migration.py",
+      "sha256": "a3b98baa560d52cede8fc0b638da417ea83ba83a1507988cabbe62fbea4982d0",
+      "destination_sha256": "461d93526df4f91b39342d0731cdf16970cc9bef1447deb074b81d4d31fd9d74"
+    },
+    "backend/studio/contracts/remote_desktop/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/remote_desktop/__init__.py",
+      "sha256": "903ca3ab47c451bd8558d37de85af317ae1ac456df421457b07b5a565a1de731",
+      "destination_sha256": "4d1dea8d31c43863123e7b2fa86fade511444e16a072d05fb974e176ee678aaf"
+    },
+    "backend/studio/contracts/remote_desktop/apps.py": {
+      "destination": "python/fpl_presentation/contracts/remote_desktop/apps.py",
+      "sha256": "990754dd6696f1b613fcab226465f242e7f776d89c259cbac412afcd1829a2b2",
+      "destination_sha256": "990754dd6696f1b613fcab226465f242e7f776d89c259cbac412afcd1829a2b2"
+    },
+    "backend/studio/contracts/remote_desktop/setup.py": {
+      "destination": "python/fpl_presentation/contracts/remote_desktop/setup.py",
+      "sha256": "f05577c8d34125969b76d8bf6a9aec6144918a992408290a65bdd17722688306",
+      "destination_sha256": "f05577c8d34125969b76d8bf6a9aec6144918a992408290a65bdd17722688306"
+    },
+    "backend/studio/contracts/thought_workshop/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/thought_workshop/__init__.py",
+      "sha256": "ffff29f0953df9f4eba22a0202063271d37d3ca664d2c31cca752f27b157e5e3",
+      "destination_sha256": "8091ff149a76c664d9bf4aa643d901f7a235f550f4d54b3cdb26760d133ddbd7"
+    },
+    "backend/studio/contracts/thought_workshop/community_assets.py": {
+      "destination": "python/fpl_presentation/contracts/thought_workshop/community_assets.py",
+      "sha256": "29bee71274d7fe819a85f6b0608ba2cc5dcdcc68c3b7650f1ac7b08acc0b8c39",
+      "destination_sha256": "fc5b514d7fd02a2cab3976e2223ae27635764e762b39623b529ab74756533f0f"
+    },
+    "backend/studio/contracts/thought_workshop/community_uploads.py": {
+      "destination": "python/fpl_presentation/contracts/thought_workshop/community_uploads.py",
+      "sha256": "a5273be7a2aa3020a6eda5e2bf1d2aab81b8d0b965f363ae5b1124a739ceffad",
+      "destination_sha256": "32b801301527ed4dddf8ffc662fee58f118b13a2e3cabcebe6055b1dba9233c7"
+    },
+    "backend/studio/contracts/thought_workshop/thought_archives.py": {
+      "destination": "python/fpl_presentation/contracts/thought_workshop/thought_archives.py",
+      "sha256": "aea02174bd8422c4919d95bb3c7b905ebaecb8c021a89cfea41847edb550fc1a",
+      "destination_sha256": "1a9601b626d6f01da948eb434e802c62778f87fca1bbd9b89f9e6006bc807308"
+    },
+    "backend/studio/contracts/thought_workshop/thought_assets.py": {
+      "destination": "python/fpl_presentation/contracts/thought_workshop/thought_assets.py",
+      "sha256": "82e182a6d45d8ff8242e6f11c1c9581c768e029d2818b19e010379bd66ad3e33",
+      "destination_sha256": "8da66c389cde94ba23540a5ffdbb2bbc6962d2b58bfe65ae066312198a8fbff5"
+    },
+    "backend/studio/contracts/thought_workshop/thought_uploads.py": {
+      "destination": "python/fpl_presentation/contracts/thought_workshop/thought_uploads.py",
+      "sha256": "d0b6d37a034ce8225c70fc7e7fa86d9a7727ddf5f481c1e10f80cffdd4e976c6",
+      "destination_sha256": "d0b6d37a034ce8225c70fc7e7fa86d9a7727ddf5f481c1e10f80cffdd4e976c6"
+    },
+    "backend/studio/contracts/thought_workshop/writing.py": {
+      "destination": "python/fpl_presentation/contracts/thought_workshop/writing.py",
+      "sha256": "8db827adc029baea8ce7203cfb24656f05ee5b3381f1b63f42adf90d6b1967e8",
+      "destination_sha256": "8db827adc029baea8ce7203cfb24656f05ee5b3381f1b63f42adf90d6b1967e8"
+    },
+    "backend/studio/contracts/tools/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/tools/__init__.py",
+      "sha256": "fa36693fc770e89ee174d1af7d2b6a699cc9c1d19fc4691ab9ae40604ff2470b",
+      "destination_sha256": "162cdb2881be2e790e0222ed063e1a8da707d359d2b321dd0c50516709a77a57"
+    },
+    "backend/studio/contracts/tools/tools_video.py": {
+      "destination": "python/fpl_presentation/contracts/tools/tools_video.py",
+      "sha256": "262eaae696fb3b1e600b14f5bb3f769ac4c35b507bdd19778ee407f94d442f3f",
+      "destination_sha256": "d716612478beb09b458f2e3f0769280c33954394c0bb36d92afa701c57b3c702"
+    },
+    "backend/studio/contracts/tools/tools_video_library.py": {
+      "destination": "python/fpl_presentation/contracts/tools/tools_video_library.py",
+      "sha256": "6530b646be2e79295918a0c7bd0cd46398993b909a73effdc7f9ef59d1925abe",
+      "destination_sha256": "14b4e0222c43017ce664acfe9af6d7fd57bfc9984a25714eba80a01d1cabe8dc"
+    },
+    "backend/studio/contracts/video_editor/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/__init__.py",
+      "sha256": "738cc2f2dd34c133de6e89ad23554651af8da91078cbb8b6a46c1b510951174b",
+      "destination_sha256": "e3f7e3ec3326a6034f5d2d90cba879f149cd154922700f18a9b05feafcbe2853"
+    },
+    "backend/studio/contracts/video_editor/audio_seam_results.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/audio_seam_results.py",
+      "sha256": "3fddd0af7bc3ce9993559542debbcdb27dc3f83e064fb1d7750ea9d30460743b",
+      "destination_sha256": "3fddd0af7bc3ce9993559542debbcdb27dc3f83e064fb1d7750ea9d30460743b"
+    },
+    "backend/studio/contracts/video_editor/timeline_document.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/timeline_document.py",
+      "sha256": "0d31ebdcf21cbc2f5b3ff4b61fa000b4f852c16c6ad2c5d1a694bd3dcca8f6fb",
+      "destination_sha256": "0d31ebdcf21cbc2f5b3ff4b61fa000b4f852c16c6ad2c5d1a694bd3dcca8f6fb"
+    },
+    "backend/studio/contracts/video_editor/video_assets.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/video_assets.py",
+      "sha256": "3de342d0527d13730e3c6a0ba7adcde01b8b2a0e5f1f22b7f03015529bdd150e",
+      "destination_sha256": "72e3c839fba506b9c1c2538df03275077ded72ea935471614aa6e09fdfc61508"
+    },
+    "backend/studio/contracts/video_editor/video_audio.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/video_audio.py",
+      "sha256": "4f9da9ff6fa87c6f6054a563daa6e3b9fe66528822cc81c7b25f85749afc2711",
+      "destination_sha256": "28dd4a4b2006e592a64fc5de3efa29fe0d3f5c0df68401755ed8409de27390a5"
+    },
+    "backend/studio/contracts/video_editor/video_exports.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/video_exports.py",
+      "sha256": "031016edcc69d8ff219bdac2d5f07b30c1d0362ceb5c5294cd121effb739942f",
+      "destination_sha256": "fcd819cce23798b9cb10492d275e4cb84996e997f24c82fe35863f338e6418b2"
+    },
+    "backend/studio/contracts/video_editor/video_frames.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/video_frames.py",
+      "sha256": "93ff9ebc31030d7a499abd611ca7acb6bc0b92e6e2ab28f8f382c70692749673",
+      "destination_sha256": "944866089e2d86b7cd6fe5bf6f61eb1ef60f8b8ee9f94c8ddd4c6555095f6522"
+    },
+    "backend/studio/contracts/video_editor/video_handoff.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/video_handoff.py",
+      "sha256": "f630073fda313ea28735e2ceac23387e97bb336bde7621a1e7ed49bd2d64a066",
+      "destination_sha256": "9e56fee76419065ee1f32de88c6b6ddf2c9405726fa164e24cf132f5e1e9b786"
+    },
+    "backend/studio/contracts/video_editor/video_processing.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/video_processing.py",
+      "sha256": "5390db1da3acdf6efabb507c7e4e58576f8124bf4c32905a743f1b37e14b9e2a",
+      "destination_sha256": "2f6ce4015be5b4a76fdbca0238d6b6abc11bf3ff9a9d29f1711a4f432860b901"
+    },
+    "backend/studio/contracts/video_editor/video_segment_handoff.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/video_segment_handoff.py",
+      "sha256": "0ee06bb72b05282ebd084a8d5b8eb56a33d18af6d07e5855932ce07c2b2aeb38",
+      "destination_sha256": "4c18fd57e83b96e8af9a2af94b4a17cd130b4c10082b97e7ad49bd1d423815a1"
+    },
+    "backend/studio/contracts/video_editor/video_segments.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/video_segments.py",
+      "sha256": "6eeaf521fbc03cd1edf70a8ebd3bf59dadcb912f1f13202a7ae4069461c0119b",
+      "destination_sha256": "14fe21ffc5b738735411ad1a75f068b6767d966bbe4d47c264f62344fb0e9e00"
+    },
+    "backend/studio/contracts/video_editor/video_snapshot.py": {
+      "destination": "python/fpl_presentation/contracts/video_editor/video_snapshot.py",
+      "sha256": "4eb220b70367f7c812eb475a780a17b140d726ee351cf2fd0dc110a90b18b690",
+      "destination_sha256": "fe0b230615219972b90554c0387d08f3cfe277a2a1ac4319edcb076f63a3a31a"
+    },
+    "backend/studio/contracts/visual_workshop/__init__.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/__init__.py",
+      "sha256": "8717c769b96d3b2b0eaa72d1381849358d073636d1abed9040cab462fdde797e",
+      "destination_sha256": "181f8ceff3726b664e85479f5e4cdd144ccffec56158f08b70e2366f542034ab"
+    },
+    "backend/studio/contracts/visual_workshop/visual_acceptance_assets.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_acceptance_assets.py",
+      "sha256": "472f3ee255359c413f29ca4a660be70d0051bda1a3e32930646a93d8c4e36864",
+      "destination_sha256": "09b27e44ff677431e5655e23c8078c3a7620a6f0a8b3faa0854a50fd43fcd7ff"
+    },
+    "backend/studio/contracts/visual_workshop/visual_agent_report.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_agent_report.py",
+      "sha256": "ac49c92d80930f34147a72ae0e6df12c336ffa195d8006960cc7bc26a1f134f9",
+      "destination_sha256": "ac49c92d80930f34147a72ae0e6df12c336ffa195d8006960cc7bc26a1f134f9"
+    },
+    "backend/studio/contracts/visual_workshop/visual_agent_review.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_agent_review.py",
+      "sha256": "7d27a2ee8fd4f538755597f05a0dd905ae77be9cd83c515d2eb03f8d468dce99",
+      "destination_sha256": "bbd5812f56556fe9de2faae7ae5ebe09f85d1ab422f254071b6a2dd2455f83d6"
+    },
+    "backend/studio/contracts/visual_workshop/visual_catalog.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_catalog.py",
+      "sha256": "e1f9193ac7497d7ad314b4b0fc45f8c458a8d98dccb947c7b4af151f5d12e646",
+      "destination_sha256": "71abe9ff4b58fa02be5402cbb0cb2a9b3ac521f7cb78053c4f1be93f7233a87d"
+    },
+    "backend/studio/contracts/visual_workshop/visual_composition.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_composition.py",
+      "sha256": "076941f79b9a38b15e1e6762aaaf5e97cf10f077b83b755917c460b4e1c4d117",
+      "destination_sha256": "b5d5245285b7c96279537e32c809262269c3f092601df6c71504dd3d71b3d5ce"
+    },
+    "backend/studio/contracts/visual_workshop/visual_generation.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_generation.py",
+      "sha256": "1c80219ab11e64431ecc98a106509a4c03572877c9937b19e519e3c68e0dce3b",
+      "destination_sha256": "a0440c15fab411897695616a2328e7a6fc99a057e2a4447ea1a38d1b62b687a7"
+    },
+    "backend/studio/contracts/visual_workshop/visual_generation_approval.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_generation_approval.py",
+      "sha256": "2a295b7b1ca0113b8ad456868ca5f8f91eae9a547b359b9904dc2bec24eac06f",
+      "destination_sha256": "04367adf4fe969931d746111be938d09d1021cea8c2fb6a71cfc1680b7f5eb14"
+    },
+    "backend/studio/contracts/visual_workshop/visual_paths.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_paths.py",
+      "sha256": "2fd7d8da84a8520dd2fc30fb135644cb4eddf6f41fd2395bad5ea518e53ef6be",
+      "destination_sha256": "a74fe6480fc6c013ba2b041f9c9ae8b9239e5571da17b0a3ddeb343447718c60"
+    },
+    "backend/studio/contracts/visual_workshop/visual_review.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_review.py",
+      "sha256": "568b0a9737e07107b3675f33aa77bf9579511a7229e84b195ff8241bd695facf",
+      "destination_sha256": "3adbf4d60b5b47b643dbc65965c12ec9372fcdeadeda2240f5b6fbaddd91f6d7"
+    },
+    "backend/studio/contracts/visual_workshop/visual_samples.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_samples.py",
+      "sha256": "ff1ddf82fd558305c1824d8a2c57672e37687e666e65b42ef4996db96a649668",
+      "destination_sha256": "2d647956f909067e96dc19401078ccfd35af8b713356c1abf8e077cd217de1f2"
+    },
+    "backend/studio/contracts/visual_workshop/visual_snapshot.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_snapshot.py",
+      "sha256": "6db1e34a3b9823823518b5e26c50c2547f8bef70505ac18c46ec3b4b02058131",
+      "destination_sha256": "f8ef0fed9d4e4d6b8c29de94c8aa4f0d175b4e16f7912b110f7b188fcbbaa017"
+    },
+    "backend/studio/contracts/visual_workshop/visual_upload.py": {
+      "destination": "python/fpl_presentation/contracts/visual_workshop/visual_upload.py",
+      "sha256": "f8af369299b5813e1e19f07c1e05508b3330884fb743155cba5f0614229feba4",
+      "destination_sha256": "58d62af6f07fd99d6c3375003e25530987d464c9ac48efd15d0e29d8bcb48994"
+    },
+    "backend/studio/runtime/__init__.py": {
+      "destination": "python/fpl_presentation/runtime/__init__.py",
+      "sha256": "bd03cc7972a91586ec583399cdf43c4bf9e50c3ba1c67bb6f203244f60b4d18a",
+      "destination_sha256": "bd03cc7972a91586ec583399cdf43c4bf9e50c3ba1c67bb6f203244f60b4d18a"
+    },
+    "backend/studio/runtime/database/__init__.py": {
+      "destination": "python/fpl_presentation/runtime/database/__init__.py",
+      "sha256": "0aa41f99b54ac81d4265478eac1cb7f175e8aa25951a7f892e10bdb095851102",
+      "destination_sha256": "9cea172d196f98a900f9a4738850c79f167597a23f5bb19e8656ec137710a59d"
+    },
+    "backend/studio/runtime/database/migration_receipts.py": {
+      "destination": "python/fpl_presentation/runtime/database/migration_receipts.py",
+      "sha256": "c0eb9c8920471b163fd9ee59871d70f1616d581bfe095a1597ce32abc35609e1",
+      "destination_sha256": "25868199acfcd11928ea06019d85bdb662083c7d91ddfe8e971b1be014ac9513"
+    },
+    "backend/studio/runtime/database/migrations.py": {
+      "destination": "python/fpl_presentation/runtime/database/migrations.py",
+      "sha256": "18fecf8f737ded9504ae2cecfc71fdf212ff91d06bd845de36ac45cea9bb4c66",
+      "destination_sha256": "18fecf8f737ded9504ae2cecfc71fdf212ff91d06bd845de36ac45cea9bb4c66"
+    },
+    "backend/studio/runtime/database/operation_receipts.py": {
+      "destination": "python/fpl_presentation/runtime/database/operation_receipts.py",
+      "sha256": "7499eeb218c694139a8d593a0a107f5bf996b3542435931a9e1f0817f2cbe9e9",
+      "destination_sha256": "b66945ffbd852a56cfcfbbe70045c24a39f67fff3576fe7aba137cc9bd0baa57"
+    },
+    "backend/studio/runtime/database/orm_base.py": {
+      "destination": "python/fpl_presentation/runtime/database/orm_base.py",
+      "sha256": "3f96db38f573be9ac05af98452c81f75339b92193cb9aeb5fa8ad132e8d8fc4f",
+      "destination_sha256": "3f96db38f573be9ac05af98452c81f75339b92193cb9aeb5fa8ad132e8d8fc4f"
+    },
+    "backend/studio/runtime/database/project_operations.py": {
+      "destination": "python/fpl_presentation/runtime/database/project_operations.py",
+      "sha256": "fd8f701ab6fb4b0f00fc6aac17540495a0d5fa859b3972fbd4a376f5b0dd0f4b",
+      "destination_sha256": "fb177aa339d470be720f3ee3f589f7e006e853741f91a72cff387fc5f7fa9f3c"
+    },
+    "backend/studio/runtime/database/project_records.py": {
+      "destination": "python/fpl_presentation/runtime/database/project_records.py",
+      "sha256": "95af8c34c2fe7ac084a96f2af875fdd2c5e4acb81f0e803e699282fb2e33e2c8",
+      "destination_sha256": "c910fa1f745e689bc42d695ae68a6691820076615582a26034fee1be50478279"
+    },
+    "backend/studio/runtime/database/sessions.py": {
+      "destination": "python/fpl_presentation/runtime/database/sessions.py",
+      "sha256": "d4727d40d7ff7594a180db52432f2aa2daafef0e7a1497d60330ccdde2a687be",
+      "destination_sha256": "6c1c066a189a7e43c2f0e83e97618b3431ec328a50b0e58a703bff16fc22be17"
+    },
+    "backend/studio/runtime/entity_edits.py": {
+      "destination": "python/fpl_presentation/runtime/entity_edits.py",
+      "sha256": "ff8269c5f89ed3d205cfff7a7f0c5cb4b6b12c15c1b18b19102ae49b18221e55",
+      "destination_sha256": "c454d53690ac37394a36ca9cc9a050cf3c9966226a0e3f8e96fca4a29bb87ba1"
+    },
+    "backend/studio/runtime/files/__init__.py": {
+      "destination": "python/fpl_presentation/runtime/files/__init__.py",
+      "sha256": "b40290c82695f588e6e10e0bd62b3926a2207423cd2c64ee28844ceeeeb908c2",
+      "destination_sha256": "9cbad6dcb68ac921446a61358f59019a9e56fbe7ad77e2d1dc87070a8b5df87e"
+    },
+    "backend/studio/runtime/files/borrowed_media.py": {
+      "destination": "python/fpl_presentation/runtime/files/borrowed_media.py",
+      "sha256": "a132d52ffb870c8340bbcaed37259df5de40aa91aa15f47dd6d8e3f2ca8daae1",
+      "destination_sha256": "c55a438546278a815d0b0729deb7579019171758d4de7c9d3eac8c35dcbe3ee8"
+    },
+    "backend/studio/runtime/files/content_types.py": {
+      "destination": "python/fpl_presentation/runtime/files/content_types.py",
+      "sha256": "92c32ed680c12ac40e35066a53502235a251bd4bc3f53e3aeacb686b1ec9c972",
+      "destination_sha256": "92c32ed680c12ac40e35066a53502235a251bd4bc3f53e3aeacb686b1ec9c972"
+    },
+    "backend/studio/runtime/files/digests.py": {
+      "destination": "python/fpl_presentation/runtime/files/digests.py",
+      "sha256": "806122563cb6a07f74891dd1b23ded793c268d32a669128fd7da5cc62a053253",
+      "destination_sha256": "806122563cb6a07f74891dd1b23ded793c268d32a669128fd7da5cc62a053253"
+    },
+    "backend/studio/runtime/files/directory_staging.py": {
+      "destination": "python/fpl_presentation/runtime/files/directory_staging.py",
+      "sha256": "ca36486ca1a93319a5ee9f845921d35c0b4c0a3accf5502095e6d72ec11cfa94",
+      "destination_sha256": "ca36486ca1a93319a5ee9f845921d35c0b4c0a3accf5502095e6d72ec11cfa94"
+    },
+    "backend/studio/runtime/files/glb.py": {
+      "destination": "python/fpl_presentation/runtime/files/glb.py",
+      "sha256": "4465bc388ee815ac89d1f221b2bd9800973d0bc1b5da5af763db4ee61c3c024f",
+      "destination_sha256": "4465bc388ee815ac89d1f221b2bd9800973d0bc1b5da5af763db4ee61c3c024f"
+    },
+    "backend/studio/runtime/files/image_sizes.py": {
+      "destination": "python/fpl_presentation/runtime/files/image_sizes.py",
+      "sha256": "3afface574358f42129bc39c334e93c471ac5fe3e5ca5ca91bb2565951a92ad6",
+      "destination_sha256": "3afface574358f42129bc39c334e93c471ac5fe3e5ca5ca91bb2565951a92ad6"
+    },
+    "backend/studio/runtime/files/incoming.py": {
+      "destination": "python/fpl_presentation/runtime/files/incoming.py",
+      "sha256": "9bea87abc22238f63846b21ee4967df1d68fe0e55e526525c4e8031c29fde7f3",
+      "destination_sha256": "9bea87abc22238f63846b21ee4967df1d68fe0e55e526525c4e8031c29fde7f3"
+    },
+    "backend/studio/runtime/files/inspection.py": {
+      "destination": "python/fpl_presentation/runtime/files/inspection.py",
+      "sha256": "1be319d552692351fe91f5d575ce542166e3ac132078621fa255c4bc57fabaed",
+      "destination_sha256": "6b0d34898684ab9b76cf5d2136c2085dac9586b5d7fb9303eaf5fc43b5ec89dd"
+    },
+    "backend/studio/runtime/files/media_metadata.py": {
+      "destination": "python/fpl_presentation/runtime/files/media_metadata.py",
+      "sha256": "99db4859c55df83bb948cc1ca6ddcda441fdbad7c54bf02174057756b2722d5d",
+      "destination_sha256": "99db4859c55df83bb948cc1ca6ddcda441fdbad7c54bf02174057756b2722d5d"
+    },
+    "backend/studio/runtime/files/media_output.py": {
+      "destination": "python/fpl_presentation/runtime/files/media_output.py",
+      "sha256": "8c43078d16889ae3a4144fb987eb3f8915d3f30e83bf12224c61cca1d6128589",
+      "destination_sha256": "8c43078d16889ae3a4144fb987eb3f8915d3f30e83bf12224c61cca1d6128589"
+    },
+    "backend/studio/runtime/files/names.py": {
+      "destination": "python/fpl_presentation/runtime/files/names.py",
+      "sha256": "ebf257db6878fbd56a01c4a215ab1c4a2351f66b8717c08a86192ebd78905049",
+      "destination_sha256": "ebf257db6878fbd56a01c4a215ab1c4a2351f66b8717c08a86192ebd78905049"
+    },
+    "backend/studio/runtime/files/project_archives.py": {
+      "destination": "python/fpl_presentation/runtime/files/project_archives.py",
+      "sha256": "9bab4c2dda9e384cd30a0010ff766cb066c1685add2ff577a25a6173050da5f5",
+      "destination_sha256": "eb555c6de4e5ae47389c63582cad6d49c62f502c5f88a105620e01013027d943"
+    },
+    "backend/studio/runtime/files/raster.py": {
+      "destination": "python/fpl_presentation/runtime/files/raster.py",
+      "sha256": "c5f931a26f743da3db6aa58888f5bdd8855aca16b2cfd9cc643a687560d5b61d",
+      "destination_sha256": "a446924dac614112d64f078a1dd2ce992366861fae4437d643978d4e8fd41494"
+    },
+    "backend/studio/runtime/files/signed_payloads.py": {
+      "destination": "python/fpl_presentation/runtime/files/signed_payloads.py",
+      "sha256": "fdd14f197f4a4d4d9fb3bdf1f3aff603467f26d3b993598e2a08a62accdb55b6",
+      "destination_sha256": "fdd14f197f4a4d4d9fb3bdf1f3aff603467f26d3b993598e2a08a62accdb55b6"
+    },
+    "backend/studio/runtime/files/svg.py": {
+      "destination": "python/fpl_presentation/runtime/files/svg.py",
+      "sha256": "23bd2f5626c3ebb364ac688e0161b275cda0294373be006c613cca77618d718d",
+      "destination_sha256": "23bd2f5626c3ebb364ac688e0161b275cda0294373be006c613cca77618d718d"
+    },
+    "backend/studio/runtime/files/zip_members.py": {
+      "destination": "python/fpl_presentation/runtime/files/zip_members.py",
+      "sha256": "8cb11d7fe8948b1bcdbd425255caa6e60d0b1435da53d9cf3935bb6ef6444752",
+      "destination_sha256": "8cb11d7fe8948b1bcdbd425255caa6e60d0b1435da53d9cf3935bb6ef6444752"
+    },
+    "backend/studio/runtime/http/__init__.py": {
+      "destination": "python/fpl_presentation/runtime/http/__init__.py",
+      "sha256": "a1052e75c9e27af69c39e5d778d5819aa6fff6abdc877abd2c0e58a99811d409",
+      "destination_sha256": "c1576cae113e52aa97945c51d6103f816049b3f6eb7d229e56c25385e1ab13ab"
+    },
+    "backend/studio/runtime/http/account_errors.py": {
+      "destination": "python/fpl_presentation/runtime/http/account_errors.py",
+      "sha256": "765e602d1e52953271e0e480b5fc4699ebfa87ff9123f5d4cf34bebf070b3db6",
+      "destination_sha256": "edabf21daa02a6b7d95dcfb5c4b347be13e1265d93a6b1e8b49a6961046f10ec"
+    },
+    "backend/studio/runtime/http/approved_request_body.py": {
+      "destination": "python/fpl_presentation/runtime/http/approved_request_body.py",
+      "sha256": "b0b36b88510f5005ec280eb4c1e134c319925bf43a16f91d744c031045bba408",
+      "destination_sha256": "0c576c8a2f45e85bb162397d2d0d7520ab0c67cde93f0ecc6bb35b339227dc01"
+    },
+    "backend/studio/runtime/http/authentication.py": {
+      "destination": "python/fpl_presentation/runtime/http/authentication.py",
+      "sha256": "2448cfaaea5e026b935b32b08e721b6785ae999bcf0a087f54ad5170c85b0af3",
+      "destination_sha256": "3debb3a216edf3a62167d0b0876fe642c38501882fc05949a4aaf319e31b4fec"
+    },
+    "backend/studio/runtime/http/capability_client.py": {
+      "destination": "python/fpl_presentation/runtime/http/capability_client.py",
+      "sha256": "1fdf63fb1313700f7af1ab900134fe010655266f6ff905c18df433347b82f0ad",
+      "destination_sha256": "0f84594764626dd664a41f41f5290d6fce939c7a5cb22eee6cfff11edbd7526c"
+    },
+    "backend/studio/runtime/http/framed_media.py": {
+      "destination": "python/fpl_presentation/runtime/http/framed_media.py",
+      "sha256": "3e13d55555c53a10f66a140422d5016ec5e102f555600fca70ca55105a4cab79",
+      "destination_sha256": "a6f977499fbcdf3d6b2bec36887804f26dad878d2a248e494a26ed3d2d5b5ffd"
+    },
+    "backend/studio/runtime/http/media_response.py": {
+      "destination": "python/fpl_presentation/runtime/http/media_response.py",
+      "sha256": "bc2c3fb6c8b205156c714e550f22318a0cf4d1bc56511a7fb4ff2b59e3d3f1fc",
+      "destination_sha256": "4112fa2f9c9521d3a8fb2424b2f17806e213b1b9534d0bf946066a6b31a596a7"
+    },
+    "backend/studio/runtime/http/problem_details.py": {
+      "destination": "python/fpl_presentation/runtime/http/problem_details.py",
+      "sha256": "13f40bfc96bbca8d0c9215664460b261fd2c1177b4a51756e1491a6e485abdc9",
+      "destination_sha256": "4fbfaa6a5c60ca94c2170b3c8a434c915600cb9c379b2567d439ad6dfe01a1b4"
+    },
+    "backend/studio/runtime/http/request_limit.py": {
+      "destination": "python/fpl_presentation/runtime/http/request_limit.py",
+      "sha256": "21f5d25b85011084055468ff129190e238b0a1b560ce2bcb4a89121c2bfca988",
+      "destination_sha256": "21f5d25b85011084055468ff129190e238b0a1b560ce2bcb4a89121c2bfca988"
+    },
+    "backend/studio/runtime/http/web.py": {
+      "destination": "python/fpl_presentation/runtime/http/web.py",
+      "sha256": "597ae79a091cd91259a8af7bac74a618157d77e0413dac5446d0e158ea9dd6b0",
+      "destination_sha256": "d4435bd7d8f959e09a16aae6a059bce226ab0628022b888adbfc0b2526b5f729"
+    },
+    "backend/studio/runtime/ids.py": {
+      "destination": "python/fpl_presentation/runtime/ids.py",
+      "sha256": "a79428ffe7ca5662cc53cd5da670eed235d657fb18763f93193fd954f74959cf",
+      "destination_sha256": "a79428ffe7ca5662cc53cd5da670eed235d657fb18763f93193fd954f74959cf"
+    },
+    "backend/studio/runtime/lifecycle/__init__.py": {
+      "destination": "python/fpl_presentation/runtime/lifecycle/__init__.py",
+      "sha256": "a0014890daedb46ea3bb568898b0b9a46a357c03b299cf47024f54ff903c2816",
+      "destination_sha256": "470f72916dabab9f8293a0c7a08a88b713e99255ba975877aac2a27fcc1bd812"
+    },
+    "backend/studio/runtime/lifecycle/locking.py": {
+      "destination": "python/fpl_presentation/runtime/lifecycle/locking.py",
+      "sha256": "0add3fdce2521f264c1315fa2aaa3fd5b00e8d08f8d69f82007f5b92650e75be",
+      "destination_sha256": "0add3fdce2521f264c1315fa2aaa3fd5b00e8d08f8d69f82007f5b92650e75be"
+    },
+    "backend/studio/runtime/messaging/__init__.py": {
+      "destination": "python/fpl_presentation/runtime/messaging/__init__.py",
+      "sha256": "fa8e0d1a1c171d4bebd65e2e379521943d1181f2a0b787d8cdf97151e6aba503",
+      "destination_sha256": "d284dafeeccf0c259b1e5feebb933c4d4f03e42b2f4fa6dcd47f3e713e8ad07a"
+    },
+    "backend/studio/runtime/messaging/timed_peer.py": {
+      "destination": "python/fpl_presentation/runtime/messaging/timed_peer.py",
+      "sha256": "4fae9eb0d85ba73ab2e89eee9f5ecde590f91599595e9ac99fb928d2313b9d1e",
+      "destination_sha256": "b62db6cec8043e71616943b752c4b253fd0abf8fc436795da687bf3817848962"
+    },
+    "backend/studio/runtime/operation_batches.py": {
+      "destination": "python/fpl_presentation/runtime/operation_batches.py",
+      "sha256": "ec95babfe4e94913ea03445fae1ef481cd161ee98a6b83cae721dbd223fa84ee",
+      "destination_sha256": "ec95babfe4e94913ea03445fae1ef481cd161ee98a6b83cae721dbd223fa84ee"
+    },
+    "backend/studio/runtime/operation_errors.py": {
+      "destination": "python/fpl_presentation/runtime/operation_errors.py",
+      "sha256": "92e2a98b2860309628ce7a16aa4c223bacdb1b25b6796733bea60c386e268296",
+      "destination_sha256": "92e2a98b2860309628ce7a16aa4c223bacdb1b25b6796733bea60c386e268296"
+    },
+    "backend/studio/runtime/project_errors.py": {
+      "destination": "python/fpl_presentation/runtime/project_errors.py",
+      "sha256": "b15353770202a015ab189acef276acf5324b0e37a12c02d3c3ca19bb7f84fd77",
+      "destination_sha256": "b15353770202a015ab189acef276acf5324b0e37a12c02d3c3ca19bb7f84fd77"
+    },
+    "backend/studio/runtime/revisions.py": {
+      "destination": "python/fpl_presentation/runtime/revisions.py",
+      "sha256": "292f2806546bc351460caf76a2be66a4e48c0ef5378b8993ff79f97ae6718e06",
+      "destination_sha256": "292f2806546bc351460caf76a2be66a4e48c0ef5378b8993ff79f97ae6718e06"
+    },
+    "backend/studio/runtime/tasks/__init__.py": {
+      "destination": "python/fpl_presentation/runtime/tasks/__init__.py",
+      "sha256": "5eb6b81da7d6e5b90aed85bd569ee26d4a3b8dce94e35dc40907f995314a5ceb",
+      "destination_sha256": "34c24b7f70137b61c935ce82433df38b4776e713639e36234c19c54ac985f42c"
+    },
+    "backend/studio/runtime/tasks/blocking_io.py": {
+      "destination": "python/fpl_presentation/runtime/tasks/blocking_io.py",
+      "sha256": "df1c23aeddbd394160dcdbe41f946845d1ea556ec110ca27a4c65479b786f3c4",
+      "destination_sha256": "df1c23aeddbd394160dcdbe41f946845d1ea556ec110ca27a4c65479b786f3c4"
+    },
+    "backend/studio/runtime/tasks/polling.py": {
+      "destination": "python/fpl_presentation/runtime/tasks/polling.py",
+      "sha256": "2a1443ac528457ce0b9be3a710928b7a0ff82b142d112dc8ca4507d4d4e741e1",
+      "destination_sha256": "2a1443ac528457ce0b9be3a710928b7a0ff82b142d112dc8ca4507d4d4e741e1"
+    },
+    "backend/studio/runtime/time.py": {
+      "destination": "python/fpl_presentation/runtime/time.py",
+      "sha256": "1c8ae9aafab7e107ec602b9d6df1c2e7603f60914dc1da4c5730ffd9290e6af3",
+      "destination_sha256": "1c8ae9aafab7e107ec602b9d6df1c2e7603f60914dc1da4c5730ffd9290e6af3"
+    }
+  },
+  "adaptation": "Owned import namespace; explicit app assembly, Core identity/model/integration/peer adapters; registered upstream migrations unchanged."
+}

@@ -1,0 +1,67 @@
+{
+  "tests/apps/presentation_workshop/test_presentation_media.py": {
+    "sha256": "2d11369665d7f3e8179a18d7cc7e5dd28c82b085f5cec35aac214cb8a9944d32",
+    "test_functions": [
+      "test_svg_normalization_and_tint",
+      "test_svg_rejects_unsupported_content",
+      "test_svg_rejects_entities_invalid_size_and_missing_references",
+      "test_svg_gradients_masks_and_multicolor_are_preserved",
+      "test_svg_rejects_exponentially_expanded_references",
+      "test_monochrome_outline_tint_keeps_transparent_fill"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/presentation_workshop/test_presentation_free_connections.py": {
+    "sha256": "81a6679de631e531cb1f29b610caad016efbf9abe689290903fef04b5d3dc97d",
+    "test_functions": [
+      "test_endpoint_is_one_binding_or_finite_point"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/presentation_workshop/test_presentation_connection_routes.py": {
+    "sha256": "714ec7bd5d3e3390ee5322127a849eb97cb1f90b1bb186ff6f9c2f7ac1915131",
+    "test_functions": [
+      "test_follow_web_vectors",
+      "test_offset_defaults_and_limits"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/presentation_workshop/test_presentation_connection_labels.py": {
+    "sha256": "2f5b6bdd0b3f5deceb43fd423562b13efe7aeb3cfb7ccca3741eb5d1cc1e8073",
+    "test_functions": [
+      "test_label_layout_matches_web",
+      "test_label_defaults_are_additive_and_coordinates_are_validated"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/presentation_workshop/test_presentation_native_templates.py": {
+    "sha256": "6e1120e278d39372c7c06691552d5e5f961411ea084d79eb9f0b7aab2b0312d6",
+    "test_functions": [
+      "test_native_override_keeps_required_null_fields_and_matches_web_fixture"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/presentation_workshop/test_presentation_pptx_text.py": {
+    "sha256": "369e6cda1544bc8a555ee11a38284447e2844620b5d02b8967e455d7e7c240c8",
+    "test_functions": [
+      "test_import_native_text_size_matches_displayed_size"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/presentation_workshop/test_presentation_templates.py": {
+    "sha256": "50d8ade4e0aa8085b98f3a523567cd946b4155ec21404552828c9eb81bb57b97",
+    "test_functions": [
+      "test_shared_master_fixtures",
+      "test_toc_continuations_rename_reorder_and_materialize"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/presentation_workshop/test_presentation_crop.py": {
+    "sha256": "6aa3dcafabe6d3111b2dc006eb24f7981aeae8ee9fc97e86e3ce43a3a059049f",
+    "test_functions": [
+      "test_shared_crop_vectors",
+      "test_extreme_crop_precision_reports_an_error"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  }
+}

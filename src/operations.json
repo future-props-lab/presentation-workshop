@@ -1,0 +1,1414 @@
+[
+  {
+    "operation_id": "list_examples_v1_presentation_workshop_examples_get",
+    "method": "GET",
+    "path": "/v1/presentation-workshop/examples",
+    "operation": {
+      "operationId": "list_examples_v1_presentation_workshop_examples_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "query",
+          "required": false,
+          "schema": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 24,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationExampleList"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "List Examples",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_example_v1_presentation_workshop_examples_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/examples",
+    "operation": {
+      "operationId": "create_example_v1_presentation_workshop_examples_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationExampleIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationExampleOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Example",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "delete_example_v1_presentation_workshop_examples__example_id__delete",
+    "method": "DELETE",
+    "path": "/v1/presentation-workshop/examples/{example_id}",
+    "operation": {
+      "operationId": "delete_example_v1_presentation_workshop_examples__example_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "example_id",
+          "required": true,
+          "schema": {
+            "title": "Example Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "title": "Response Delete Example V1 Presentation Workshop Examples  Example Id  Delete",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Delete Example",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_example_v1_presentation_workshop_examples__example_id__get",
+    "method": "GET",
+    "path": "/v1/presentation-workshop/examples/{example_id}",
+    "operation": {
+      "operationId": "get_example_v1_presentation_workshop_examples__example_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "example_id",
+          "required": true,
+          "schema": {
+            "title": "Example Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationExampleOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Example",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "put_example_v1_presentation_workshop_examples__example_id__put",
+    "method": "PUT",
+    "path": "/v1/presentation-workshop/examples/{example_id}",
+    "operation": {
+      "operationId": "put_example_v1_presentation_workshop_examples__example_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "example_id",
+          "required": true,
+          "schema": {
+            "title": "Example Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationExamplePut"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationExampleOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Put Example",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_from_example_v1_presentation_workshop_examples__example_id__documents_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/examples/{example_id}/documents",
+    "operation": {
+      "operationId": "create_from_example_v1_presentation_workshop_examples__example_id__documents_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "example_id",
+          "required": true,
+          "schema": {
+            "title": "Example Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TemplateCreateDocument"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create From Example",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_import_v1_presentation_workshop_imports_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/imports",
+    "operation": {
+      "operationId": "create_import_v1_presentation_workshop_imports_post",
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_create_import_v1_presentation_workshop_imports_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Import",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "preview_import_v1_presentation_workshop_imports_preview_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/imports/preview",
+    "operation": {
+      "operationId": "preview_import_v1_presentation_workshop_imports_preview_post",
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_preview_import_v1_presentation_workshop_imports_preview_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportPreview"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Preview Import",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "import_template_bundle_v1_presentation_workshop_library_import_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/library/import",
+    "operation": {
+      "operationId": "import_template_bundle_v1_presentation_workshop_library_import_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TemplateBundleIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateBundleOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Import Template Bundle",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "list_projects_v1_presentation_workshop_projects_get",
+    "method": "GET",
+    "path": "/v1/presentation-workshop/projects",
+    "operation": {
+      "operationId": "list_projects_v1_presentation_workshop_projects_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "query",
+          "required": false,
+          "schema": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 30,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationProjectList"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "List Projects",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_project_v1_presentation_workshop_projects_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/projects",
+    "operation": {
+      "operationId": "create_project_v1_presentation_workshop_projects_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationProjectIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Project",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "delete_project_v1_presentation_workshop_projects__project_id__delete",
+    "method": "DELETE",
+    "path": "/v1/presentation-workshop/projects/{project_id}",
+    "operation": {
+      "operationId": "delete_project_v1_presentation_workshop_projects__project_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "title": "Response Delete Project V1 Presentation Workshop Projects  Project Id  Delete",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Delete Project",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_project_v1_presentation_workshop_projects__project_id__get",
+    "method": "GET",
+    "path": "/v1/presentation-workshop/projects/{project_id}",
+    "operation": {
+      "operationId": "get_project_v1_presentation_workshop_projects__project_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Project",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "put_project_v1_presentation_workshop_projects__project_id__put",
+    "method": "PUT",
+    "path": "/v1/presentation-workshop/projects/{project_id}",
+    "operation": {
+      "operationId": "put_project_v1_presentation_workshop_projects__project_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationProjectPut"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Put Project",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "export_pptx_v1_presentation_workshop_projects__project_id__export_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/projects/{project_id}/export",
+    "operation": {
+      "operationId": "export_pptx_v1_presentation_workshop_projects__project_id__export_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationExportIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Export Pptx",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "preview_export_v1_presentation_workshop_projects__project_id__export_preview_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/projects/{project_id}/export/preview",
+    "operation": {
+      "operationId": "preview_export_v1_presentation_workshop_projects__project_id__export_preview_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationExportIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportPreview"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Preview Export",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "export_file_v1_presentation_workshop_projects__project_id__export__format__post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/projects/{project_id}/export/{format}",
+    "operation": {
+      "operationId": "export_file_v1_presentation_workshop_projects__project_id__export__format__post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "format",
+          "required": true,
+          "schema": {
+            "enum": [
+              "json",
+              "fplppt"
+            ],
+            "title": "Format",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationExportIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            },
+            "application/zip": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Export File",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "apply_presentation_operations_v1_presentation_workshop_projects__project_id__operations_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/projects/{project_id}/operations",
+    "operation": {
+      "operationId": "apply_presentation_operations_v1_presentation_workshop_projects__project_id__operations_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationOperationsIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Apply Presentation Operations",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "apply_template_change_v1_presentation_workshop_projects__project_id__template_apply_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/projects/{project_id}/template/apply",
+    "operation": {
+      "operationId": "apply_template_change_v1_presentation_workshop_projects__project_id__template_apply_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TemplateChangeApply"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Apply Template Change",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "preview_template_change_v1_presentation_workshop_projects__project_id__template_preview_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/projects/{project_id}/template/preview",
+    "operation": {
+      "operationId": "preview_template_change_v1_presentation_workshop_projects__project_id__template_preview_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TemplateChangeIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateChangePreview"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Preview Template Change",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "list_templates_v1_presentation_workshop_templates_get",
+    "method": "GET",
+    "path": "/v1/presentation-workshop/templates",
+    "operation": {
+      "operationId": "list_templates_v1_presentation_workshop_templates_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "query",
+          "required": false,
+          "schema": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 24,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationTemplateList"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "List Templates",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_template_v1_presentation_workshop_templates_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/templates",
+    "operation": {
+      "operationId": "create_template_v1_presentation_workshop_templates_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationTemplateIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationTemplateOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Template",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "delete_template_v1_presentation_workshop_templates__template_id__delete",
+    "method": "DELETE",
+    "path": "/v1/presentation-workshop/templates/{template_id}",
+    "operation": {
+      "operationId": "delete_template_v1_presentation_workshop_templates__template_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "template_id",
+          "required": true,
+          "schema": {
+            "title": "Template Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "title": "Response Delete Template V1 Presentation Workshop Templates  Template Id  Delete",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Delete Template",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_template_v1_presentation_workshop_templates__template_id__get",
+    "method": "GET",
+    "path": "/v1/presentation-workshop/templates/{template_id}",
+    "operation": {
+      "operationId": "get_template_v1_presentation_workshop_templates__template_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "template_id",
+          "required": true,
+          "schema": {
+            "title": "Template Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationTemplateOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Template",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "put_template_v1_presentation_workshop_templates__template_id__put",
+    "method": "PUT",
+    "path": "/v1/presentation-workshop/templates/{template_id}",
+    "operation": {
+      "operationId": "put_template_v1_presentation_workshop_templates__template_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "template_id",
+          "required": true,
+          "schema": {
+            "title": "Template Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresentationTemplatePut"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationTemplateOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Put Template",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_from_template_v1_presentation_workshop_templates__template_id__documents_post",
+    "method": "POST",
+    "path": "/v1/presentation-workshop/templates/{template_id}/documents",
+    "operation": {
+      "operationId": "create_from_template_v1_presentation_workshop_templates__template_id__documents_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "template_id",
+          "required": true,
+          "schema": {
+            "title": "Template Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TemplateCreateDocument"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresentationProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create From Template",
+      "tags": [
+        "presentation-workshop"
+      ]
+    }
+  }
+]
