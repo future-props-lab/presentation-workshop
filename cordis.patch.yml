@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-presentation-workshop
+      name: "@dsh-plugin-fpl/dsh-presentation-workshop"
+      config:
+        endpoint: http://127.0.0.1:9362
