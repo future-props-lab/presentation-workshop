@@ -1,0 +1,6 @@
+{
+  "id": "dsh-presentation-workshop",
+  "name": "演示工坊",
+  "module": "fpl_presentation",
+  "port": 9362
+}
