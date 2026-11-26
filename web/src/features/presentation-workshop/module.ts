@@ -8,7 +8,7 @@ const definition = {
   shell: "presentation-workshop",
   shellConfig: {
     subtitle: "Presentation Workshop",
-    backSubtitle: "浏览全部应用",
+    backSubtitle: "演示工坊",
     navigation: [
       {
         page: "presentation-workshop-projects",
