@@ -51,7 +51,7 @@ function StudioHeaderActions({
       </a>
       <a
         className="studio-docs-link"
-        href="https://github.com/dsh-plugin-fpl/dsh-presentation-workshop#readme"
+        href="https://github.com/future-props-lab/presentation-workshop#readme"
         target="_blank"
         rel="noreferrer"
       >
