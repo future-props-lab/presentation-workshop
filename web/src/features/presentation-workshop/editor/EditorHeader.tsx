@@ -1,3 +1,4 @@
+import {ProjectFilesLink} from '@shared/ui/ProjectFilesLink';
 import { DocumentTemplateButton } from "../master/DocumentTemplatePanel";
 import {
   ArrowLeft,
@@ -33,6 +34,7 @@ export function EditorHeader({
   } = session;
   return (
     <header className="presentation-topbar">
+        <ProjectFilesLink />
       <button className="icon-btn" aria-label="返回文稿列表" onClick={onBack}>
         <ArrowLeft size={20} />
       </button>
