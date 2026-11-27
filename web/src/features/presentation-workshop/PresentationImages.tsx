@@ -1,18 +1,20 @@
+import {
+  LibraryBrowser,
+  readLibraryFile,
+} from "@shared/ui/LibraryAttachmentPicker";
 import { containDialogComposition } from "./dialogKeyboard";
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { X, Search, Upload } from "lucide-react";
+import { X, Upload } from "lucide-react";
 import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
-import { listImages } from "./api";
-import { presentationKeys } from "./queryKeys";
-import { newElement } from "./templates";
-import { ElementImage } from "./SlideSurface";
+import { uploadImage } from "./api";
 import { SvgImport } from "./SvgImport";
 
 export function PresentationImages({
+  projectId,
   onClose,
   onChoose,
   onUpload,
+  onChooseAttachment,
   initialTab = "文件库",
   initialFile,
   busy = false,
@@ -21,9 +23,11 @@ export function PresentationImages({
   chooseLabel = "插入",
   uploadHint = "选择图片，插入后可裁剪与调整样式",
 }: {
+  projectId?: string;
   onClose: () => void;
   onChoose: (id: string) => void;
   onUpload?: (file: File) => Promise<void>;
+  onChooseAttachment?: (file: File) => Promise<void>;
   initialTab?: string;
   initialFile?: File;
   busy?: boolean;
@@ -33,15 +37,7 @@ export function PresentationImages({
   uploadHint?: string;
 }) {
   const root = useDrawerFocus<HTMLDivElement>(onClose, true, false);
-  const [tab, setTab] = useState(initialTab),
-    [query, setQuery] = useState(""),
-    [page, setPage] = useState(0);
-  const images = useQuery({
-    queryKey: presentationKeys.imageSearch(query),
-    queryFn: ({ signal }) => listImages(signal, query),
-  });
-  const items = images.data?.items ?? [],
-    total = Math.max(1, Math.ceil(items.length / 24));
+  const [tab, setTab] = useState(initialTab);
   return (
     <div
       className="presentation-modal-backdrop"
@@ -79,86 +75,36 @@ export function PresentationImages({
               aria-selected={value === tab}
               onClick={() => setTab(value)}
             >
-              {value}
+              {value === "文件库" ? "浏览素材" : value}
             </button>
           ))}
         </div>
         {error && <p role="alert">{error}</p>}
         {tab === "文件库" ? (
-          <>
-            <label className="presentation-media-search">
-              <Search size={16} />
-              <input
-                aria-label="搜索素材"
-                value={query}
-                placeholder="搜索文件名称…"
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setPage(0);
-                }}
-              />
-            </label>
-            {images.isPending ? (
-              <p role="status">加载图片…</p>
-            ) : images.isError ? (
-              <p role="alert">
-                图片加载失败{" "}
-                <button className="btn" onClick={() => void images.refetch()}>
-                  重试
-                </button>
-              </p>
-            ) : null}
-            <div className="presentation-image-grid presentation-dialog-body">
-              {items.slice(page * 24, (page + 1) * 24).map((image) => (
-                <button
-                  key={image.id}
-                  disabled={busy}
-                  onClick={() => onChoose(image.id)}
-                  aria-label={`${chooseLabel} ${image.display_name || image.original_filename}`}
-                >
-                  <div>
-                    <ElementImage
-                      contain
-                      element={newElement(
-                        image.mime_type === "image/svg+xml"
-                          ? "vector"
-                          : "image",
-                        { asset_id: image.id },
-                      )}
-                    />
-                  </div>
-                  <span>{image.display_name || image.original_filename}</span>
-                  {image.mime_type === "image/svg+xml" && <small>SVG</small>}
-                </button>
-              ))}
-            </div>
-            {!images.isPending && !images.isError && !items.length && (
-              <p>
-                {query
-                  ? "没有匹配的素材"
-                  : "文件库中还没有图片，可上传图片或导入 SVG。"}
-              </p>
-            )}
-            <footer>
-              <button
-                className="btn"
-                disabled={page === 0}
-                onClick={() => setPage(page - 1)}
-              >
-                上一页
-              </button>
-              <span>
-                {page + 1} / {total}
-              </span>
-              <button
-                className="btn"
-                disabled={page + 1 >= total}
-                onClick={() => setPage(page + 1)}
-              >
-                下一页
-              </button>
-            </footer>
-          </>
+          <LibraryBrowser
+            picker
+            projectId={projectId}
+            accept="image/*"
+            disabled={busy}
+            onSelect={async (items, signal) => {
+              const item = items[0];
+              if (!item) return;
+              if (item.source === "core") {
+                const upload = onChooseAttachment || onUpload;
+                const file = await readLibraryFile(item, signal);
+                signal.throwIfAborted();
+                if (upload) await upload(file);
+                else {
+                  const asset = await uploadImage(file);
+                  signal.throwIfAborted();
+                  onChoose(asset.id);
+                }
+              } else {
+                signal.throwIfAborted();
+                onChoose(item.id);
+              }
+            }}
+          />
         ) : tab === "SVG" ? (
           <SvgImport
             initialFile={initialFile}

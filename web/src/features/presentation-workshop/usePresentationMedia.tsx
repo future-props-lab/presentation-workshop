@@ -15,6 +15,7 @@ type Request = {
   file?: File;
 };
 export function usePresentationMedia({
+  projectId,
   slideId,
   selected,
   current,
@@ -22,6 +23,7 @@ export function usePresentationMedia({
   select,
   readOnly,
 }: {
+  projectId?: string;
   slideId: string;
   selected: string[];
   current: () => Draft;
@@ -93,7 +95,7 @@ export function usePresentationMedia({
       height = bitmap.height;
       bitmap.close();
     }
-    if (version !== token.current || permission.current) return;
+    if (version !== token.current || permission.current || active.current !== target.slideId) return;
     const factor = Math.min(480 / width, 600 / height),
       element = newElement(vector ? "vector" : "image", {
         asset_id: id,
@@ -145,6 +147,7 @@ export function usePresentationMedia({
   const execute = async (
     load: () => Promise<{ id: string; file: Blob }>,
     target = request,
+    propagate = false,
   ) => {
     if (!target || readOnly || busy) return;
     const version = ++token.current;
@@ -157,16 +160,17 @@ export function usePresentationMedia({
     } catch (e) {
       if (version === token.current)
         setError(e instanceof Error ? e.message : "素材处理失败");
+      if (propagate) throw e;
     } finally {
       if (version === token.current) setBusy(false);
     }
   };
-  const upload = (file: File) =>
+  const upload = (file: File, propagate = false) =>
     execute(async () => ({
       id: (await runTransfer((onProgress) => uploadImage(file, { onProgress })))
         .id,
       file,
-    }));
+    }), request, propagate);
   const icon = (svg: string, name: string) => {
     if (readOnly) return;
     const target = { slideId, tab: "SVG" };
@@ -191,6 +195,7 @@ export function usePresentationMedia({
     isOpen: !!request,
     dialog: request ? (
       <PresentationImages
+        projectId={projectId}
         key={`${request.slideId}:${request.elementId ?? "insert"}:${request.tab}`}
         initialTab={request.tab}
         initialFile={request.file}
@@ -203,9 +208,10 @@ export function usePresentationMedia({
             file: await runTransfer((onProgress) =>
               imageBlob(id, { onProgress }),
             ),
-          }))
+          })).catch(() => {})
         }
-        onUpload={upload}
+        onUpload={file => upload(file)}
+        onChooseAttachment={file => upload(file, true)}
       />
     ) : null,
   };

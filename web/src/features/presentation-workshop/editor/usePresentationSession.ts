@@ -218,6 +218,7 @@ export function usePresentationSession({
       ),
     }));
   const media = usePresentationMedia({
+    projectId: initial.id,
     slideId: slide.id,
     selected,
     current: draft.current,
