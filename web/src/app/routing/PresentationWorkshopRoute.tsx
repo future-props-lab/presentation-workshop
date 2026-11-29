@@ -27,13 +27,7 @@ export function PresentationWorkshopRoute({
   const content = (
     <Page
       key={`${page}:${projectId ?? "library"}`}
-      utilities={
-        !editing ? (
-          <WorkshopUtilities
-            application={PRESENTATION_WORKSHOP_MODULE.definition.name}
-          />
-        ) : undefined
-      }
+      utilities={!editing ? <WorkshopUtilities /> : undefined}
       templates={page === "presentation-workshop-templates"}
       templateId={editor ? projectId : undefined}
       projectId={

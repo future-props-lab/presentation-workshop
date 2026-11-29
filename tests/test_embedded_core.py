@@ -29,6 +29,15 @@ def test_embedded_bootstrap_identity_and_generation_catalog(tmp_path, monkeypatc
         assert client.get('/v1/core/storage').status_code == 403
         assert client.get("/ready").status_code == 200
         assert client.get("/", follow_redirects=False).headers["location"] == "/core/"
+        for target, path in {
+            "home": "/core/", "models": "/core/model-service",
+            "assistant": "/core/model-test", "account": "/core/account",
+        }.items():
+            redirect = client.get(f"/v1/app/core?target={target}", follow_redirects=False)
+            assert redirect.status_code == 303
+            # A relative Location keeps desktop navigation on the proxy's
+            # frontend origin instead of escaping to the backend listener.
+            assert redirect.headers["location"] == path
         assert client.get('/app-icon.svg').status_code == 200
         assert client.get('/brand/absent.png').status_code == 200
         assert client.get("/__desktop/status").status_code == 401
