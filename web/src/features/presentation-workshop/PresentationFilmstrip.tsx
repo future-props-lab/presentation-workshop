@@ -1,5 +1,5 @@
 import { ArrowUp, ArrowDown, Copy, Trash2, Plus } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { SlidePreview } from "./SlideSurface";
 import type { Deck } from "./types";
 
@@ -35,6 +35,18 @@ export function PresentationFilmstrip({
   const dragged = useRef<string | null>(null);
   const anchor = useRef(active);
   const initialActive = useRef<HTMLButtonElement>(null);
+  const focusedControl = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const previous = focusedControl.current;
+    // Deleting a page (or its batch actions) unmounts the focused button.
+    // Keep subsequent keyboard shortcuts inside the editor's history scope.
+    if (
+      previous &&
+      !previous.isConnected &&
+      previous.ownerDocument.activeElement === previous.ownerDocument.body
+    )
+      initialActive.current?.focus({ preventScroll: true });
+  });
   useEffect(() => {
     initialActive.current?.scrollIntoView?.({ block: "nearest" });
   }, []);
@@ -68,6 +80,15 @@ export function PresentationFilmstrip({
     <aside
       className="presentation-filmstrip"
       aria-label="幻灯片列表"
+      onFocusCapture={(event) => {
+        if (event.target instanceof HTMLElement)
+          focusedControl.current = event.target;
+      }}
+      onPointerDownCapture={(event) => {
+        // macOS WebKit can click a button without focusing it first.
+        if (event.target instanceof Element)
+          focusedControl.current = event.target.closest<HTMLElement>("button");
+      }}
       onKeyDown={(event) => {
         if (
           (event.ctrlKey || event.metaKey) &&
