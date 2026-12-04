@@ -1,0 +1,4193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Presentation native document structural compatibility contract",
+  "x-fpl-source": "python-baseline-2026-12-03; provider schema declarations only",
+  "x-fpl-static-factories": 61,
+  "$defs": {
+    "LayoutObjectLink": {
+      "additionalProperties": false,
+      "properties": {
+        "element_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Element Id",
+          "type": "string"
+        },
+        "default_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Default Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "default_id"
+      ],
+      "title": "LayoutObjectLink",
+      "type": "object"
+    },
+    "PresentationAnimation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "element_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Element Id",
+          "type": "string"
+        },
+        "type": {
+          "default": "in",
+          "enum": [
+            "in",
+            "out",
+            "emphasis"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "effect": {
+          "default": "fade",
+          "enum": [
+            "fade",
+            "slide",
+            "zoom",
+            "rotate",
+            "bounce",
+            "flip",
+            "back",
+            "lightSpeed",
+            "pulse",
+            "shake",
+            "swing",
+            "tada",
+            "wobble",
+            "heartBeat"
+          ],
+          "title": "Effect",
+          "type": "string"
+        },
+        "direction": {
+          "default": "none",
+          "enum": [
+            "none",
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "trigger": {
+          "default": "click",
+          "enum": [
+            "click",
+            "with_previous",
+            "after_previous"
+          ],
+          "title": "Trigger",
+          "type": "string"
+        },
+        "duration": {
+          "default": 800,
+          "maximum": 10000,
+          "minimum": 50,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "delay": {
+          "default": 0,
+          "maximum": 30000,
+          "minimum": 0,
+          "title": "Delay",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "element_id"
+      ],
+      "title": "PresentationAnimation",
+      "type": "object"
+    },
+    "PresentationReply": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "PresentationReply",
+      "type": "object"
+    },
+    "PresentationAnnotation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "element_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Element Id"
+        },
+        "replies": {
+          "items": {
+            "$ref": "#/$defs/PresentationReply"
+          },
+          "maxItems": 100,
+          "title": "Replies",
+          "type": "array",
+          "default": []
+        },
+        "resolved": {
+          "default": false,
+          "title": "Resolved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "PresentationAnnotation",
+      "type": "object"
+    },
+    "PresentationCell": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "default": "",
+          "maxLength": 20000,
+          "title": "Text",
+          "type": "string"
+        },
+        "fill": {
+          "default": "#FFFFFF",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Fill",
+          "type": "string"
+        },
+        "color": {
+          "default": "#17334A",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "bold": {
+          "default": false,
+          "title": "Bold",
+          "type": "boolean"
+        },
+        "italic": {
+          "default": false,
+          "title": "Italic",
+          "type": "boolean"
+        },
+        "underline": {
+          "default": false,
+          "title": "Underline",
+          "type": "boolean"
+        },
+        "strike": {
+          "default": false,
+          "title": "Strike",
+          "type": "boolean"
+        },
+        "align": {
+          "default": "left",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "title": "Align",
+          "type": "string"
+        },
+        "row_span": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Row Span",
+          "type": "integer"
+        },
+        "col_span": {
+          "default": 1,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Col Span",
+          "type": "integer"
+        },
+        "covered": {
+          "default": false,
+          "title": "Covered",
+          "type": "boolean"
+        }
+      },
+      "title": "PresentationCell",
+      "type": "object"
+    },
+    "PresentationChapter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "PresentationChapter",
+      "type": "object"
+    },
+    "PresentationSeries": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "title": "Name",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "values"
+      ],
+      "title": "PresentationSeries",
+      "type": "object"
+    },
+    "PresentationChart": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "column",
+            "bar",
+            "line",
+            "area",
+            "scatter",
+            "pie",
+            "ring",
+            "radar"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Categories",
+          "type": "array"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/PresentationSeries"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Series",
+          "type": "array"
+        },
+        "colors": {
+          "default": [
+            "#5474E5",
+            "#18A999",
+            "#F0AD4E"
+          ],
+          "items": {
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Colors",
+          "type": "array"
+        },
+        "stacked": {
+          "default": false,
+          "title": "Stacked",
+          "type": "boolean"
+        },
+        "smooth": {
+          "default": false,
+          "title": "Smooth",
+          "type": "boolean"
+        },
+        "axis_color": {
+          "default": "#56677A",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Axis Color",
+          "type": "string"
+        },
+        "grid_color": {
+          "default": "#DDE4EB",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Grid Color",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "categories",
+        "series"
+      ],
+      "title": "PresentationChart",
+      "type": "object"
+    },
+    "PresentationPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "PresentationPoint",
+      "type": "object"
+    },
+    "PresentationConnection": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "source_point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationPoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target_point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationPoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_anchor": {
+          "default": "right",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "title": "Source Anchor",
+          "type": "string"
+        },
+        "target_anchor": {
+          "default": "left",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "title": "Target Anchor",
+          "type": "string"
+        },
+        "source_offset": {
+          "default": 0.5,
+          "description": "沿起点所在边的位置比例；左右边从上到下，上下边从左到右",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Source Offset",
+          "type": "number"
+        },
+        "target_offset": {
+          "default": 0.5,
+          "description": "沿终点所在边的位置比例；左右边从上到下，上下边从左到右",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Target Offset",
+          "type": "number"
+        },
+        "style": {
+          "default": "step",
+          "enum": [
+            "straight",
+            "step"
+          ],
+          "title": "Style",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Label",
+          "type": "string"
+        },
+        "label_position": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label Position"
+        },
+        "label_offset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationPoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "label_font_size": {
+          "anyOf": [
+            {
+              "maximum": 72,
+              "minimum": 6,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label Font Size"
+        },
+        "color": {
+          "default": "#365F62",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "width": {
+          "default": 2,
+          "maximum": 30,
+          "minimum": 0.5,
+          "title": "Width",
+          "type": "number"
+        },
+        "arrow": {
+          "default": true,
+          "title": "Arrow",
+          "type": "boolean"
+        },
+        "arrow_size": {
+          "anyOf": [
+            {
+              "enum": [
+                "small",
+                "medium",
+                "large"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arrow Size"
+        },
+        "layer": {
+          "default": 0,
+          "maximum": 300,
+          "minimum": 0,
+          "title": "Layer",
+          "type": "integer"
+        },
+        "waypoints": {
+          "items": {
+            "$ref": "#/$defs/PresentationPoint"
+          },
+          "maxItems": 32,
+          "title": "Waypoints",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "PresentationConnection",
+      "type": "object"
+    },
+    "PresentationCrop": {
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Left",
+          "type": "number"
+        },
+        "top": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Top",
+          "type": "number"
+        },
+        "right": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Right",
+          "type": "number"
+        },
+        "bottom": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Bottom",
+          "type": "number"
+        }
+      },
+      "required": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "title": "PresentationCrop",
+      "type": "object"
+    },
+    "PresentationElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Name",
+          "type": "string"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "image",
+            "vector",
+            "rect",
+            "roundRect",
+            "ellipse",
+            "triangle",
+            "diamond",
+            "arrow",
+            "line",
+            "rightTriangle",
+            "pentagon",
+            "hexagon",
+            "star",
+            "parallelogram",
+            "trapezoid",
+            "leftArrow",
+            "upArrow",
+            "downArrow",
+            "doubleArrow",
+            "callout",
+            "roundCallout",
+            "ellipseCallout",
+            "table",
+            "chart",
+            "formula",
+            "video",
+            "audio",
+            "path"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Height",
+          "type": "number"
+        },
+        "rotation": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "flip_x": {
+          "default": false,
+          "title": "Flip X",
+          "type": "boolean"
+        },
+        "flip_y": {
+          "default": false,
+          "title": "Flip Y",
+          "type": "boolean"
+        },
+        "vector_color": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vector Color"
+        },
+        "image_border": {
+          "default": false,
+          "title": "Image Border",
+          "type": "boolean"
+        },
+        "locked": {
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "fill": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Fill",
+          "type": "string"
+        },
+        "stroke": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Stroke",
+          "type": "string"
+        },
+        "stroke_width": {
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Stroke Width",
+          "type": "number"
+        },
+        "fill_opacity": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fill Opacity",
+          "type": "number"
+        },
+        "stroke_dash": {
+          "default": "solid",
+          "enum": [
+            "solid",
+            "dash",
+            "dot"
+          ],
+          "title": "Stroke Dash",
+          "type": "string"
+        },
+        "start_arrow": {
+          "default": "none",
+          "enum": [
+            "none",
+            "triangle",
+            "open",
+            "circle"
+          ],
+          "title": "Start Arrow",
+          "type": "string"
+        },
+        "end_arrow": {
+          "default": "none",
+          "enum": [
+            "none",
+            "triangle",
+            "open",
+            "circle"
+          ],
+          "title": "End Arrow",
+          "type": "string"
+        },
+        "corner_radius": {
+          "anyOf": [
+            {
+              "maximum": 5000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corner Radius"
+        },
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/PresentationParagraph"
+          },
+          "maxItems": 200,
+          "title": "Paragraphs",
+          "type": "array"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Asset Id"
+        },
+        "crop": {
+          "$ref": "#/$defs/PresentationCrop"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationTable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "chart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationChart"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "formula": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationFormula"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "media": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationMedia"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "paint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationPaint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "shadow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationShadow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text_layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationTextLayout"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "image_effects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationImageEffects"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationPath"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "link": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationLink"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height",
+        "rotation",
+        "locked",
+        "fill",
+        "stroke",
+        "stroke_width",
+        "paragraphs",
+        "asset_id",
+        "crop"
+      ],
+      "title": "PresentationElement",
+      "type": "object"
+    },
+    "PresentationFormula": {
+      "additionalProperties": false,
+      "properties": {
+        "latex": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Latex",
+          "type": "string"
+        },
+        "color": {
+          "default": "#17334A",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "size": {
+          "default": 36,
+          "maximum": 240,
+          "minimum": 6,
+          "title": "Size",
+          "type": "number"
+        }
+      },
+      "required": [
+        "latex"
+      ],
+      "title": "PresentationFormula",
+      "type": "object"
+    },
+    "PresentationGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "分组",
+          "maxLength": 120,
+          "title": "Name",
+          "type": "string"
+        },
+        "element_ids": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Element Ids",
+          "type": "array",
+          "default": []
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "PresentationGroup",
+      "type": "object"
+    },
+    "PresentationImageEffects": {
+      "additionalProperties": false,
+      "properties": {
+        "brightness": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Brightness",
+          "type": "number"
+        },
+        "contrast": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Contrast",
+          "type": "number"
+        },
+        "saturation": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Saturation",
+          "type": "number"
+        },
+        "grayscale": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Grayscale",
+          "type": "number"
+        },
+        "blur": {
+          "default": 0,
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Blur",
+          "type": "number"
+        },
+        "tint": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tint"
+        },
+        "crop_shape": {
+          "default": "rect",
+          "enum": [
+            "rect",
+            "ellipse",
+            "triangle",
+            "diamond"
+          ],
+          "title": "Crop Shape",
+          "type": "string"
+        }
+      },
+      "title": "PresentationImageEffects",
+      "type": "object"
+    },
+    "PresentationInfographic": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "group_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Group Id",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "antv",
+            "scene"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "template": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Template",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 50000,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "group_id",
+        "format",
+        "source"
+      ],
+      "title": "PresentationInfographic",
+      "type": "object"
+    },
+    "PresentationLayoutSource": {
+      "additionalProperties": false,
+      "properties": {
+        "template_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Template Id"
+        },
+        "template_revision": {
+          "minimum": 0,
+          "title": "Template Revision",
+          "type": "integer"
+        },
+        "page_type": {
+          "enum": [
+            "cover",
+            "toc",
+            "section",
+            "content",
+            "ending"
+          ],
+          "title": "Page Type",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/LayoutObjectLink"
+          },
+          "maxItems": 200,
+          "title": "Objects",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "template_revision",
+        "page_type"
+      ],
+      "title": "PresentationLayoutSource",
+      "type": "object"
+    },
+    "PresentationLink": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "web",
+            "slide"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "target"
+      ],
+      "title": "PresentationLink",
+      "type": "object"
+    },
+    "PresentationMedia": {
+      "additionalProperties": false,
+      "properties": {
+        "poster_asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Poster Asset Id"
+        },
+        "autoplay": {
+          "default": false,
+          "title": "Autoplay",
+          "type": "boolean"
+        },
+        "loop": {
+          "default": false,
+          "title": "Loop",
+          "type": "boolean"
+        },
+        "icon_color": {
+          "default": "#5474E5",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Icon Color",
+          "type": "string"
+        }
+      },
+      "title": "PresentationMedia",
+      "type": "object"
+    },
+    "PresentationPaint": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "default": "solid",
+          "enum": [
+            "solid",
+            "linear",
+            "radial",
+            "image"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "color": {
+          "default": "#FFFFFF",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "end_color": {
+          "default": "#5474E5",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "End Color",
+          "type": "string"
+        },
+        "angle": {
+          "default": 90,
+          "maximum": 360,
+          "minimum": 0,
+          "title": "Angle",
+          "type": "number"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "fit": {
+          "default": "cover",
+          "enum": [
+            "cover",
+            "contain",
+            "repeat"
+          ],
+          "title": "Fit",
+          "type": "string"
+        }
+      },
+      "title": "PresentationPaint",
+      "type": "object"
+    },
+    "PresentationParagraph": {
+      "additionalProperties": false,
+      "properties": {
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/PresentationRun"
+          },
+          "maxItems": 1000,
+          "title": "Runs",
+          "type": "array"
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "title": "Align",
+          "type": "string"
+        },
+        "line_height": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Line Height",
+          "type": "number"
+        },
+        "bullet": {
+          "title": "Bullet",
+          "type": "boolean"
+        },
+        "numbered": {
+          "default": false,
+          "description": "Decimal list item; mutually exclusive with bullet.",
+          "title": "Numbered",
+          "type": "boolean"
+        },
+        "indent": {
+          "maximum": 8,
+          "minimum": 0,
+          "title": "Indent",
+          "type": "integer",
+          "default": 0
+        },
+        "first_line_indent": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "First Line Indent",
+          "type": "number",
+          "default": 0.0
+        },
+        "space_before": {
+          "maximum": 120,
+          "minimum": 0,
+          "title": "Space Before",
+          "type": "number",
+          "default": 0.0
+        },
+        "space_after": {
+          "maximum": 120,
+          "minimum": 0,
+          "title": "Space After",
+          "type": "number",
+          "default": 0.0
+        }
+      },
+      "required": [
+        "runs",
+        "align",
+        "line_height",
+        "bullet"
+      ],
+      "title": "PresentationParagraph",
+      "type": "object"
+    },
+    "PresentationPath": {
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "items": {
+            "$ref": "#/$defs/PresentationPathPoint"
+          },
+          "maxItems": 512,
+          "minItems": 2,
+          "title": "Points",
+          "type": "array"
+        },
+        "closed": {
+          "default": false,
+          "title": "Closed",
+          "type": "boolean"
+        },
+        "smooth": {
+          "default": false,
+          "title": "Smooth",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "points"
+      ],
+      "title": "PresentationPath",
+      "type": "object"
+    },
+    "PresentationPathPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "PresentationPathPoint",
+      "type": "object"
+    },
+    "PresentationReference": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "opacity": {
+          "default": 0.35,
+          "maximum": 1,
+          "minimum": 0.05,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "mode": {
+          "default": "side",
+          "enum": [
+            "side",
+            "overlay"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id"
+      ],
+      "title": "PresentationReference",
+      "type": "object"
+    },
+    "PresentationRun": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 20000,
+          "title": "Text",
+          "type": "string"
+        },
+        "font": {
+          "enum": [
+            "Microsoft YaHei",
+            "Arial",
+            "Consolas"
+          ],
+          "title": "Font",
+          "type": "string"
+        },
+        "size": {
+          "maximum": 240,
+          "minimum": 6,
+          "title": "Size",
+          "type": "number"
+        },
+        "color": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "bold": {
+          "title": "Bold",
+          "type": "boolean"
+        },
+        "italic": {
+          "title": "Italic",
+          "type": "boolean"
+        },
+        "underline": {
+          "title": "Underline",
+          "type": "boolean"
+        },
+        "strike": {
+          "title": "Strike",
+          "type": "boolean",
+          "default": false
+        },
+        "highlight": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Highlight"
+        },
+        "script": {
+          "enum": [
+            "normal",
+            "sup",
+            "sub"
+          ],
+          "title": "Script",
+          "type": "string",
+          "default": "normal"
+        },
+        "code": {
+          "title": "Code",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "text",
+        "font",
+        "size",
+        "color",
+        "bold",
+        "italic",
+        "underline"
+      ],
+      "title": "PresentationRun",
+      "type": "object"
+    },
+    "PresentationShadow": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "default": "#000000",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "x": {
+          "default": 4,
+          "maximum": 100,
+          "minimum": -100,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 4,
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Y",
+          "type": "number"
+        },
+        "blur": {
+          "default": 8,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Blur",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 0.25,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        }
+      },
+      "title": "PresentationShadow",
+      "type": "object"
+    },
+    "PresentationSlide": {
+      "additionalProperties": false,
+      "properties": {
+        "layout_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationLayoutSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "background": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Background",
+          "type": "string"
+        },
+        "notes": {
+          "maxLength": 20000,
+          "title": "Notes",
+          "type": "string"
+        },
+        "elements": {
+          "items": {
+            "$ref": "#/$defs/PresentationElement"
+          },
+          "maxItems": 300,
+          "title": "Elements",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/PresentationGroup"
+          },
+          "maxItems": 200,
+          "title": "Groups",
+          "type": "array",
+          "default": []
+        },
+        "connections": {
+          "items": {
+            "$ref": "#/$defs/PresentationConnection"
+          },
+          "maxItems": 200,
+          "title": "Connections",
+          "type": "array",
+          "default": []
+        },
+        "infographics": {
+          "items": {
+            "$ref": "#/$defs/PresentationInfographic"
+          },
+          "maxItems": 50,
+          "title": "Infographics",
+          "type": "array",
+          "default": []
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "image_asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Archived account image; excluded from slide rendering and PPTX.",
+          "title": "Image Asset Id"
+        },
+        "animations": {
+          "items": {
+            "$ref": "#/$defs/PresentationAnimation"
+          },
+          "maxItems": 600,
+          "title": "Animations",
+          "type": "array",
+          "default": []
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationTransition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "background_style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationPaint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "section": {
+          "maxLength": 120,
+          "title": "Section",
+          "type": "string",
+          "default": ""
+        },
+        "page_type": {
+          "enum": [
+            "cover",
+            "toc",
+            "section",
+            "content",
+            "ending"
+          ],
+          "title": "Page Type",
+          "type": "string",
+          "default": "content"
+        },
+        "title": {
+          "maxLength": 500,
+          "title": "Title",
+          "type": "string",
+          "default": ""
+        },
+        "chapter_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapter Id"
+        },
+        "template_hidden": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 110,
+          "title": "Template Hidden",
+          "type": "array",
+          "default": []
+        },
+        "toc_offset": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Toc Offset",
+          "type": "integer",
+          "default": 0
+        },
+        "notes_rich": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/PresentationParagraph"
+              },
+              "maxItems": 200,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes Rich"
+        },
+        "annotations": {
+          "items": {
+            "$ref": "#/$defs/PresentationAnnotation"
+          },
+          "maxItems": 200,
+          "title": "Annotations",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "id",
+        "background",
+        "notes",
+        "elements"
+      ],
+      "title": "PresentationSlide",
+      "type": "object"
+    },
+    "PresentationTable": {
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PresentationCell"
+            },
+            "type": "array"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Rows",
+          "type": "array"
+        },
+        "column_widths": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Column Widths",
+          "type": "array"
+        },
+        "font_size": {
+          "default": 20,
+          "maximum": 240,
+          "minimum": 6,
+          "title": "Font Size",
+          "type": "number"
+        },
+        "border_color": {
+          "default": "#CDD5DE",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Border Color",
+          "type": "string"
+        },
+        "border_width": {
+          "default": 1,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Border Width",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rows",
+        "column_widths"
+      ],
+      "title": "PresentationTable",
+      "type": "object"
+    },
+    "PresentationTextLayout": {
+      "additionalProperties": false,
+      "properties": {
+        "vertical": {
+          "default": false,
+          "title": "Vertical",
+          "type": "boolean"
+        },
+        "align": {
+          "default": "top",
+          "enum": [
+            "top",
+            "middle",
+            "bottom"
+          ],
+          "title": "Align",
+          "type": "string"
+        },
+        "padding": {
+          "default": 8,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Padding",
+          "type": "number"
+        },
+        "letter_spacing": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": -10,
+          "title": "Letter Spacing",
+          "type": "number"
+        },
+        "auto_fit": {
+          "default": false,
+          "title": "Auto Fit",
+          "type": "boolean"
+        }
+      },
+      "title": "PresentationTextLayout",
+      "type": "object"
+    },
+    "PresentationTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "default": "none",
+          "enum": [
+            "none",
+            "fade",
+            "slideX",
+            "slideY",
+            "slideX3D",
+            "slideY3D",
+            "rotate",
+            "scaleX",
+            "scaleY",
+            "scale",
+            "scaleReverse",
+            "random"
+          ],
+          "title": "Effect",
+          "type": "string"
+        },
+        "duration": {
+          "default": 600,
+          "maximum": 10000,
+          "minimum": 50,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "advance_after": {
+          "anyOf": [
+            {
+              "maximum": 3600,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Advance After"
+        }
+      },
+      "title": "PresentationTransition",
+      "type": "object"
+    },
+    "TemplateBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "template_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Template Id"
+        },
+        "template_revision": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Template Revision",
+          "type": "integer"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/TemplateDefinition"
+        }
+      },
+      "required": [
+        "name",
+        "snapshot"
+      ],
+      "title": "TemplateBinding",
+      "type": "object"
+    },
+    "TemplateDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "default": 1,
+          "enum": [
+            1,
+            2
+          ],
+          "title": "Version",
+          "type": "integer"
+        },
+        "global_scene": {
+          "$ref": "#/$defs/TemplateScene",
+          "default": {
+            "page_types": {},
+            "elements": [],
+            "groups": [],
+            "connections": [],
+            "infographics": [],
+            "semantics": []
+          }
+        },
+        "width": {
+          "default": 1280,
+          "maximum": 4096,
+          "minimum": 320,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 720,
+          "maximum": 4096,
+          "minimum": 240,
+          "title": "Height",
+          "type": "integer"
+        },
+        "font": {
+          "default": "Microsoft YaHei",
+          "enum": [
+            "Microsoft YaHei",
+            "Arial",
+            "Consolas"
+          ],
+          "title": "Font",
+          "type": "string"
+        },
+        "foreground": {
+          "default": "#142B45",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Foreground",
+          "type": "string"
+        },
+        "accent": {
+          "default": "#EC805B",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Accent",
+          "type": "string"
+        },
+        "number_start": {
+          "default": 1,
+          "maximum": 9999,
+          "minimum": 0,
+          "title": "Number Start",
+          "type": "integer"
+        },
+        "number_total": {
+          "default": false,
+          "title": "Number Total",
+          "type": "boolean"
+        },
+        "number_hidden_types": {
+          "items": {
+            "enum": [
+              "cover",
+              "toc",
+              "section",
+              "content",
+              "ending"
+            ],
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Number Hidden Types",
+          "type": "array",
+          "default": [
+            "cover"
+          ]
+        },
+        "layouts": {
+          "additionalProperties": {
+            "$ref": "#/$defs/TemplatePageLayout"
+          },
+          "propertyNames": {
+            "enum": [
+              "cover",
+              "toc",
+              "section",
+              "content",
+              "ending"
+            ]
+          },
+          "title": "Layouts",
+          "type": "object",
+          "default": {
+            "cover": {
+              "scene": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "defaults": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "background": "#FAF8F3",
+              "background_asset_id": null,
+              "chapter": {
+                "x": 64.0,
+                "y": 208.0,
+                "width": 1152.0,
+                "height": 32.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 20.0,
+                  "color": "#EC805B",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "title": {
+                "x": 64.0,
+                "y": 264.0,
+                "width": 1152.0,
+                "height": 100.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 56.0,
+                  "color": "#142B45",
+                  "bold": true,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "number": {
+                "x": 1116.0,
+                "y": 672.0,
+                "width": 100.0,
+                "height": 24.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 14.0,
+                  "color": "#7B8794",
+                  "bold": false,
+                  "align": "right"
+                },
+                "visible": true
+              },
+              "toc": {
+                "x": 64.0,
+                "y": 192.0,
+                "width": 1152.0,
+                "height": 408.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 28.0,
+                  "color": "#142B45",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "toc_capacity": 7,
+              "body_top": 400.0
+            },
+            "toc": {
+              "scene": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "defaults": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "background": "#FAF8F3",
+              "background_asset_id": null,
+              "chapter": {
+                "x": 64.0,
+                "y": 36.0,
+                "width": 1152.0,
+                "height": 32.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 20.0,
+                  "color": "#EC805B",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "title": {
+                "x": 64.0,
+                "y": 88.0,
+                "width": 1152.0,
+                "height": 64.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 44.0,
+                  "color": "#142B45",
+                  "bold": true,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "number": {
+                "x": 1116.0,
+                "y": 672.0,
+                "width": 100.0,
+                "height": 24.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 14.0,
+                  "color": "#7B8794",
+                  "bold": false,
+                  "align": "right"
+                },
+                "visible": true
+              },
+              "toc": {
+                "x": 64.0,
+                "y": 192.0,
+                "width": 1152.0,
+                "height": 408.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 28.0,
+                  "color": "#142B45",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "toc_capacity": 7,
+              "body_top": 176.0
+            },
+            "section": {
+              "scene": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "defaults": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "background": "#FAF8F3",
+              "background_asset_id": null,
+              "chapter": {
+                "x": 64.0,
+                "y": 208.0,
+                "width": 1152.0,
+                "height": 32.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 20.0,
+                  "color": "#EC805B",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "title": {
+                "x": 64.0,
+                "y": 264.0,
+                "width": 1152.0,
+                "height": 100.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 56.0,
+                  "color": "#142B45",
+                  "bold": true,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "number": {
+                "x": 1116.0,
+                "y": 672.0,
+                "width": 100.0,
+                "height": 24.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 14.0,
+                  "color": "#7B8794",
+                  "bold": false,
+                  "align": "right"
+                },
+                "visible": true
+              },
+              "toc": {
+                "x": 64.0,
+                "y": 192.0,
+                "width": 1152.0,
+                "height": 408.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 28.0,
+                  "color": "#142B45",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "toc_capacity": 7,
+              "body_top": 400.0
+            },
+            "content": {
+              "scene": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "defaults": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "background": "#FAF8F3",
+              "background_asset_id": null,
+              "chapter": {
+                "x": 64.0,
+                "y": 36.0,
+                "width": 1152.0,
+                "height": 32.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 20.0,
+                  "color": "#EC805B",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "title": {
+                "x": 64.0,
+                "y": 88.0,
+                "width": 1152.0,
+                "height": 64.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 44.0,
+                  "color": "#142B45",
+                  "bold": true,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "number": {
+                "x": 1116.0,
+                "y": 672.0,
+                "width": 100.0,
+                "height": 24.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 14.0,
+                  "color": "#7B8794",
+                  "bold": false,
+                  "align": "right"
+                },
+                "visible": true
+              },
+              "toc": {
+                "x": 64.0,
+                "y": 192.0,
+                "width": 1152.0,
+                "height": 408.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 28.0,
+                  "color": "#142B45",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "toc_capacity": 7,
+              "body_top": 176.0
+            },
+            "ending": {
+              "scene": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "defaults": {
+                "page_types": {},
+                "elements": [],
+                "groups": [],
+                "connections": [],
+                "infographics": [],
+                "semantics": []
+              },
+              "background": "#FAF8F3",
+              "background_asset_id": null,
+              "chapter": {
+                "x": 64.0,
+                "y": 208.0,
+                "width": 1152.0,
+                "height": 32.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 20.0,
+                  "color": "#EC805B",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": false
+              },
+              "title": {
+                "x": 64.0,
+                "y": 264.0,
+                "width": 1152.0,
+                "height": 100.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 56.0,
+                  "color": "#142B45",
+                  "bold": true,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "number": {
+                "x": 1116.0,
+                "y": 672.0,
+                "width": 100.0,
+                "height": 24.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 14.0,
+                  "color": "#7B8794",
+                  "bold": false,
+                  "align": "right"
+                },
+                "visible": true
+              },
+              "toc": {
+                "x": 64.0,
+                "y": 192.0,
+                "width": 1152.0,
+                "height": 408.0,
+                "style": {
+                  "font": "Microsoft YaHei",
+                  "size": 28.0,
+                  "color": "#142B45",
+                  "bold": false,
+                  "align": "left"
+                },
+                "visible": true
+              },
+              "toc_capacity": 7,
+              "body_top": 400.0
+            }
+          }
+        },
+        "fixed": {
+          "items": {
+            "$ref": "#/$defs/TemplateFixedElement"
+          },
+          "maxItems": 40,
+          "title": "Fixed",
+          "type": "array",
+          "default": []
+        }
+      },
+      "title": "TemplateDefinition",
+      "type": "object"
+    },
+    "TemplateFixedElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "default": "text",
+          "enum": [
+            "text",
+            "image",
+            "rect"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Text",
+          "type": "string"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "x": {
+          "default": 64,
+          "maximum": 4096,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 640,
+          "maximum": 4096,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "default": 160,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "default": 40,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Height",
+          "type": "number"
+        },
+        "style": {
+          "$ref": "#/$defs/TemplateTextStyle",
+          "default": {
+            "font": "Microsoft YaHei",
+            "size": 32.0,
+            "color": "#142B45",
+            "bold": false,
+            "align": "left"
+          }
+        },
+        "fill": {
+          "default": "#FFFFFF",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Fill",
+          "type": "string"
+        },
+        "opacity": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "layer": {
+          "default": "front",
+          "enum": [
+            "behind",
+            "front"
+          ],
+          "title": "Layer",
+          "type": "string"
+        },
+        "page_types": {
+          "items": {
+            "enum": [
+              "cover",
+              "toc",
+              "section",
+              "content",
+              "ending"
+            ],
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Page Types",
+          "type": "array",
+          "default": [
+            "cover",
+            "toc",
+            "section",
+            "content",
+            "ending"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "TemplateFixedElement",
+      "type": "object"
+    },
+    "TemplateOverrides": {
+      "additionalProperties": false,
+      "description": "Explicit replacement fields; absence follows the pinned template.",
+      "properties": {
+        "font": {
+          "anyOf": [
+            {
+              "enum": [
+                "Microsoft YaHei",
+                "Arial",
+                "Consolas"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font"
+        },
+        "foreground": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Foreground"
+        },
+        "accent": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accent"
+        },
+        "number_start": {
+          "anyOf": [
+            {
+              "maximum": 9999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number Start"
+        },
+        "number_total": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number Total"
+        },
+        "number_hidden_types": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "cover",
+                  "toc",
+                  "section",
+                  "content",
+                  "ending"
+                ],
+                "type": "string"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number Hidden Types"
+        },
+        "layouts": {
+          "additionalProperties": {
+            "$ref": "#/$defs/TemplatePageLayout"
+          },
+          "propertyNames": {
+            "enum": [
+              "cover",
+              "toc",
+              "section",
+              "content",
+              "ending"
+            ]
+          },
+          "title": "Layouts",
+          "type": "object",
+          "default": {}
+        },
+        "fixed": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/TemplateFixedElement"
+              },
+              "maxItems": 40,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixed"
+        },
+        "global_scene": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemplateScene"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "TemplateOverrides",
+      "type": "object"
+    },
+    "TemplatePageLayout": {
+      "additionalProperties": false,
+      "properties": {
+        "scene": {
+          "$ref": "#/$defs/TemplateScene",
+          "default": {
+            "page_types": {},
+            "elements": [],
+            "groups": [],
+            "connections": [],
+            "infographics": [],
+            "semantics": []
+          }
+        },
+        "defaults": {
+          "$ref": "#/$defs/TemplateScene",
+          "default": {
+            "page_types": {},
+            "elements": [],
+            "groups": [],
+            "connections": [],
+            "infographics": [],
+            "semantics": []
+          }
+        },
+        "background": {
+          "default": "#FAF8F3",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Background",
+          "type": "string"
+        },
+        "background_asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Background Asset Id"
+        },
+        "chapter": {
+          "$ref": "#/$defs/TemplateSlot",
+          "default": {
+            "x": 64.0,
+            "y": 36.0,
+            "width": 1152.0,
+            "height": 32.0,
+            "style": {
+              "font": "Microsoft YaHei",
+              "size": 20.0,
+              "color": "#142B45",
+              "bold": false,
+              "align": "left"
+            },
+            "visible": true
+          }
+        },
+        "title": {
+          "$ref": "#/$defs/TemplateSlot",
+          "default": {
+            "x": 64.0,
+            "y": 88.0,
+            "width": 1152.0,
+            "height": 64.0,
+            "style": {
+              "font": "Microsoft YaHei",
+              "size": 44.0,
+              "color": "#142B45",
+              "bold": true,
+              "align": "left"
+            },
+            "visible": true
+          }
+        },
+        "number": {
+          "$ref": "#/$defs/TemplateSlot",
+          "default": {
+            "x": 1116.0,
+            "y": 672.0,
+            "width": 100.0,
+            "height": 24.0,
+            "style": {
+              "font": "Microsoft YaHei",
+              "size": 14.0,
+              "color": "#7B8794",
+              "bold": false,
+              "align": "right"
+            },
+            "visible": true
+          }
+        },
+        "toc": {
+          "$ref": "#/$defs/TemplateSlot",
+          "default": {
+            "x": 64.0,
+            "y": 192.0,
+            "width": 1152.0,
+            "height": 408.0,
+            "style": {
+              "font": "Microsoft YaHei",
+              "size": 28.0,
+              "color": "#142B45",
+              "bold": false,
+              "align": "left"
+            },
+            "visible": true
+          }
+        },
+        "toc_capacity": {
+          "default": 7,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Toc Capacity",
+          "type": "integer"
+        },
+        "body_top": {
+          "default": 176,
+          "maximum": 4096,
+          "minimum": 0,
+          "title": "Body Top",
+          "type": "number"
+        }
+      },
+      "title": "TemplatePageLayout",
+      "type": "object"
+    },
+    "TemplateScene": {
+      "additionalProperties": false,
+      "properties": {
+        "page_types": {
+          "additionalProperties": {
+            "items": {
+              "enum": [
+                "cover",
+                "toc",
+                "section",
+                "content",
+                "ending"
+              ],
+              "type": "string"
+            },
+            "maxItems": 5,
+            "type": "array"
+          },
+          "maxProperties": 100,
+          "propertyNames": {
+            "maxLength": 64,
+            "minLength": 1
+          },
+          "title": "Page Types",
+          "type": "object",
+          "default": {}
+        },
+        "elements": {
+          "items": {
+            "$ref": "#/$defs/PresentationElement"
+          },
+          "maxItems": 100,
+          "title": "Elements",
+          "type": "array",
+          "default": []
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/PresentationGroup"
+          },
+          "maxItems": 100,
+          "title": "Groups",
+          "type": "array",
+          "default": []
+        },
+        "connections": {
+          "items": {
+            "$ref": "#/$defs/PresentationConnection"
+          },
+          "maxItems": 100,
+          "title": "Connections",
+          "type": "array",
+          "default": []
+        },
+        "infographics": {
+          "items": {
+            "$ref": "#/$defs/PresentationInfographic"
+          },
+          "maxItems": 30,
+          "title": "Infographics",
+          "type": "array",
+          "default": []
+        },
+        "semantics": {
+          "items": {
+            "$ref": "#/$defs/TemplateSemantic"
+          },
+          "maxItems": 4,
+          "title": "Semantics",
+          "type": "array",
+          "default": []
+        }
+      },
+      "title": "TemplateScene",
+      "type": "object"
+    },
+    "TemplateSemantic": {
+      "additionalProperties": false,
+      "properties": {
+        "element_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Element Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "chapter",
+            "title",
+            "number",
+            "toc"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "role"
+      ],
+      "title": "TemplateSemantic",
+      "type": "object"
+    },
+    "TemplateSlot": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "default": 64,
+          "maximum": 4096,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 88,
+          "maximum": 4096,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "default": 1152,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "default": 64,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Height",
+          "type": "number"
+        },
+        "style": {
+          "$ref": "#/$defs/TemplateTextStyle",
+          "default": {
+            "font": "Microsoft YaHei",
+            "size": 32.0,
+            "color": "#142B45",
+            "bold": false,
+            "align": "left"
+          }
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "title": "TemplateSlot",
+      "type": "object"
+    },
+    "TemplateTextStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "font": {
+          "default": "Microsoft YaHei",
+          "enum": [
+            "Microsoft YaHei",
+            "Arial",
+            "Consolas"
+          ],
+          "title": "Font",
+          "type": "string"
+        },
+        "size": {
+          "default": 32,
+          "maximum": 240,
+          "minimum": 6,
+          "title": "Size",
+          "type": "number"
+        },
+        "color": {
+          "default": "#142B45",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "bold": {
+          "default": false,
+          "title": "Bold",
+          "type": "boolean"
+        },
+        "align": {
+          "default": "left",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "title": "Align",
+          "type": "string"
+        }
+      },
+      "title": "TemplateTextStyle",
+      "type": "object"
+    },
+    "PresentationDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "enum": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "title": "Version",
+          "type": "integer"
+        },
+        "width": {
+          "maximum": 4096,
+          "minimum": 320,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 4096,
+          "minimum": 240,
+          "title": "Height",
+          "type": "integer"
+        },
+        "slides": {
+          "items": {
+            "$ref": "#/$defs/PresentationSlide"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Slides",
+          "type": "array"
+        },
+        "template": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemplateBinding"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "template_overrides": {
+          "$ref": "#/$defs/TemplateOverrides",
+          "default": {
+            "font": null,
+            "foreground": null,
+            "accent": null,
+            "number_start": null,
+            "number_total": null,
+            "number_hidden_types": null,
+            "layouts": {},
+            "fixed": null,
+            "global_scene": null
+          }
+        },
+        "chapters": {
+          "items": {
+            "$ref": "#/$defs/PresentationChapter"
+          },
+          "maxItems": 100,
+          "title": "Chapters",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "version",
+        "width",
+        "height",
+        "slides"
+      ],
+      "title": "PresentationDocument",
+      "type": "object"
+    },
+    "PresentationFragment": {
+      "additionalProperties": false,
+      "description": "Native fragment rooted at id; reference and archived slide image must be empty.",
+      "properties": {
+        "layout_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationLayoutSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "background": {
+          "default": "#FFFFFF",
+          "title": "Background",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "elements": {
+          "items": {
+            "$ref": "#/$defs/PresentationElement"
+          },
+          "maxItems": 300,
+          "title": "Elements",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/PresentationGroup"
+          },
+          "maxItems": 200,
+          "title": "Groups",
+          "type": "array",
+          "default": []
+        },
+        "connections": {
+          "items": {
+            "$ref": "#/$defs/PresentationConnection"
+          },
+          "maxItems": 200,
+          "title": "Connections",
+          "type": "array",
+          "default": []
+        },
+        "infographics": {
+          "items": {
+            "$ref": "#/$defs/PresentationInfographic"
+          },
+          "maxItems": 50,
+          "title": "Infographics",
+          "type": "array",
+          "default": []
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "image_asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Archived account image; excluded from slide rendering and PPTX.",
+          "title": "Image Asset Id"
+        },
+        "animations": {
+          "items": {
+            "$ref": "#/$defs/PresentationAnimation"
+          },
+          "maxItems": 600,
+          "title": "Animations",
+          "type": "array",
+          "default": []
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationTransition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "background_style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationPaint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "section": {
+          "maxLength": 120,
+          "title": "Section",
+          "type": "string",
+          "default": ""
+        },
+        "page_type": {
+          "enum": [
+            "cover",
+            "toc",
+            "section",
+            "content",
+            "ending"
+          ],
+          "title": "Page Type",
+          "type": "string",
+          "default": "content"
+        },
+        "title": {
+          "maxLength": 500,
+          "title": "Title",
+          "type": "string",
+          "default": ""
+        },
+        "chapter_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapter Id"
+        },
+        "template_hidden": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 110,
+          "title": "Template Hidden",
+          "type": "array",
+          "default": []
+        },
+        "toc_offset": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Toc Offset",
+          "type": "integer",
+          "default": 0
+        },
+        "notes_rich": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/PresentationParagraph"
+              },
+              "maxItems": 200,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes Rich"
+        },
+        "annotations": {
+          "items": {
+            "$ref": "#/$defs/PresentationAnnotation"
+          },
+          "maxItems": 200,
+          "title": "Annotations",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "id",
+        "elements"
+      ],
+      "title": "PresentationFragment",
+      "type": "object"
+    },
+    "PresentationEntityOperation": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "insert",
+            "update",
+            "remove",
+            "move",
+            "duplicate"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index"
+        },
+        "value": {
+          "additionalProperties": true,
+          "title": "Value",
+          "type": "object",
+          "default": {}
+        },
+        "entity": {
+          "enum": [
+            "slide",
+            "element",
+            "group",
+            "connection",
+            "infographic",
+            "fragment"
+          ],
+          "title": "Entity",
+          "type": "string"
+        },
+        "fragment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PresentationFragment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "action",
+        "id",
+        "entity"
+      ],
+      "title": "PresentationEntityOperation",
+      "type": "object"
+    },
+    "PresentationExampleIn": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Description",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/PresentationDocument"
+        }
+      },
+      "required": [
+        "title",
+        "document"
+      ],
+      "title": "PresentationExampleIn",
+      "type": "object"
+    },
+    "PresentationExampleOut": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Description",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/PresentationDocument"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "document",
+        "id",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "PresentationExampleOut",
+      "type": "object"
+    },
+    "PresentationExamplePut": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Description",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/PresentationDocument"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "title",
+        "document",
+        "expected_revision"
+      ],
+      "title": "PresentationExamplePut",
+      "type": "object"
+    },
+    "PresentationOperationsIn": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "request_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "operations": {
+          "items": {
+            "$ref": "#/$defs/PresentationEntityOperation"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "title": "Operations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "request_id",
+        "operations"
+      ],
+      "title": "PresentationOperationsIn",
+      "type": "object"
+    },
+    "PresentationProjectIn": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/PresentationDocument"
+        }
+      },
+      "required": [
+        "title",
+        "document"
+      ],
+      "title": "PresentationProjectIn",
+      "type": "object"
+    },
+    "PresentationProjectOut": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/PresentationDocument"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "document",
+        "id",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "PresentationProjectOut",
+      "type": "object"
+    },
+    "PresentationProjectPut": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/PresentationDocument"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "title",
+        "document",
+        "expected_revision"
+      ],
+      "title": "PresentationProjectPut",
+      "type": "object"
+    },
+    "PresentationTemplateIn": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Description",
+          "type": "string"
+        },
+        "definition": {
+          "$ref": "#/$defs/TemplateDefinition"
+        }
+      },
+      "required": [
+        "title",
+        "definition"
+      ],
+      "title": "PresentationTemplateIn",
+      "type": "object"
+    },
+    "PresentationTemplateOut": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Description",
+          "type": "string"
+        },
+        "definition": {
+          "$ref": "#/$defs/TemplateDefinition"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "definition",
+        "id",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "PresentationTemplateOut",
+      "type": "object"
+    },
+    "PresentationTemplatePut": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Description",
+          "type": "string"
+        },
+        "definition": {
+          "$ref": "#/$defs/TemplateDefinition"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "title",
+        "definition",
+        "expected_revision"
+      ],
+      "title": "PresentationTemplatePut",
+      "type": "object"
+    },
+    "TemplateBundleIn": {
+      "additionalProperties": false,
+      "properties": {
+        "template": {
+          "$ref": "#/$defs/PresentationTemplateIn"
+        },
+        "example": {
+          "$ref": "#/$defs/PresentationExampleIn"
+        }
+      },
+      "required": [
+        "template",
+        "example"
+      ],
+      "title": "TemplateBundleIn",
+      "type": "object"
+    },
+    "TemplateLayoutMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "slide_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Slide Id",
+          "type": "string"
+        },
+        "page_type": {
+          "enum": [
+            "cover",
+            "toc",
+            "section",
+            "content",
+            "ending"
+          ],
+          "title": "Page Type",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/LayoutObjectLink"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Objects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "slide_id",
+        "page_type",
+        "objects"
+      ],
+      "title": "TemplateLayoutMapping",
+      "type": "object"
+    },
+    "TemplatePageMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "slide_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Slide Id",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Title",
+          "type": "string"
+        },
+        "chapter_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapter Id"
+        },
+        "page_type": {
+          "default": "content",
+          "enum": [
+            "cover",
+            "toc",
+            "section",
+            "content",
+            "ending"
+          ],
+          "title": "Page Type",
+          "type": "string"
+        },
+        "title_element_ids": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Title Element Ids",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "slide_id"
+      ],
+      "title": "TemplatePageMapping",
+      "type": "object"
+    },
+    "TemplateChangeApply": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "template_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Template Id"
+        },
+        "template_revision": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Template Revision"
+        },
+        "action": {
+          "default": "bind",
+          "enum": [
+            "bind",
+            "update",
+            "unbind",
+            "layout"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "layout_mappings": {
+          "items": {
+            "$ref": "#/$defs/TemplateLayoutMapping"
+          },
+          "maxItems": 100,
+          "title": "Layout Mappings",
+          "type": "array",
+          "default": []
+        },
+        "apply_text_style": {
+          "title": "Apply Text Style",
+          "type": "boolean",
+          "default": false
+        },
+        "mappings": {
+          "items": {
+            "$ref": "#/$defs/TemplatePageMapping"
+          },
+          "maxItems": 100,
+          "title": "Mappings",
+          "type": "array",
+          "default": []
+        },
+        "chapters": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/PresentationChapter"
+              },
+              "maxItems": 100,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapters"
+        },
+        "preview_token": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Preview Token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "preview_token"
+      ],
+      "title": "TemplateChangeApply",
+      "type": "object"
+    },
+    "TemplateChangeIn": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "template_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Template Id"
+        },
+        "template_revision": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Template Revision"
+        },
+        "action": {
+          "default": "bind",
+          "enum": [
+            "bind",
+            "update",
+            "unbind",
+            "layout"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "layout_mappings": {
+          "items": {
+            "$ref": "#/$defs/TemplateLayoutMapping"
+          },
+          "maxItems": 100,
+          "title": "Layout Mappings",
+          "type": "array",
+          "default": []
+        },
+        "apply_text_style": {
+          "title": "Apply Text Style",
+          "type": "boolean",
+          "default": false
+        },
+        "mappings": {
+          "items": {
+            "$ref": "#/$defs/TemplatePageMapping"
+          },
+          "maxItems": 100,
+          "title": "Mappings",
+          "type": "array",
+          "default": []
+        },
+        "chapters": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/PresentationChapter"
+              },
+              "maxItems": 100,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapters"
+        }
+      },
+      "required": [
+        "expected_revision"
+      ],
+      "title": "TemplateChangeIn",
+      "type": "object"
+    },
+    "TemplateCreateDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "title",
+        "expected_revision"
+      ],
+      "title": "TemplateCreateDocument",
+      "type": "object"
+    }
+  }
+}
