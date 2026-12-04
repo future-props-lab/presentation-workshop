@@ -77,6 +77,7 @@ func definition() apphost.Definition {
 		mux := http.NewServeMux()
 		codec := exchange.NewCodec(os.Getenv("FPL_PRESENTATION_ENGINE_PYTHON"), os.Getenv("FPL_PRESENTATION_ENGINE_SCRIPT"), filepath.Join(runtime.Root, "staging"))
 		(httpapi.Projects{Store: store, Transfer: transfer.New(store, codec)}).Install(mux)
+		(httpapi.FileBrowser{Store: store}).Install(mux)
 		(assetapi.Library{Store: files}).Install(mux)
 		(assetapi.Content{Store: files}).Install(mux)
 		return mux, closeApplication, nil
