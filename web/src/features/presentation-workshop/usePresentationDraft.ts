@@ -1,3 +1,4 @@
+import {useEditorSave} from '@fpl/core-ui/lifecycle';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError } from "@platform/api/client";
 import { publishResourceRevision } from "@platform/sync/resourceBroadcast";
@@ -153,6 +154,7 @@ export function usePresentationDraft(
     flight.current = work;
     return work;
   }, [initial.id]);
+  useEditorSave(() => flush());
   useEffect(() => {
     alive.current = true;
     return () => {
