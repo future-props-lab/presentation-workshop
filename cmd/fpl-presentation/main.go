@@ -23,7 +23,7 @@ import (
 )
 
 func definition() apphost.Definition {
-	return apphost.Definition{ApplicationID: "dsh-presentation-workshop", Version: "0.6.0-dev", Port: 9364, Initialize: func(ctx context.Context, root string) error {
+	return apphost.Definition{ApplicationID: "dsh-presentation-workshop", Version: "0.6.0-dev", Port: 9364, Editors: true, Initialize: func(ctx context.Context, root string) error {
 		if err := schema.Initialize(ctx, root); err != nil {
 			return err
 		}
@@ -74,6 +74,7 @@ func definition() apphost.Definition {
 		group.Go(func() { files.RunCleanup(workers) })
 		group.Go(func() { store.RunImportOutcomes(workers) })
 		closeApplication := func() error { cancel(); group.Wait(); return cleanup() }
+		runtime.Editors.Configure(httpapi.EditorFlush, (storage.StopChecks{Business: db, Files: filesDB, Rendering: renderDB, References: refs}).Blockers)
 		mux := http.NewServeMux()
 		codec := exchange.NewCodec(os.Getenv("FPL_PRESENTATION_ENGINE_PYTHON"), os.Getenv("FPL_PRESENTATION_ENGINE_SCRIPT"), filepath.Join(runtime.Root, "staging"))
 		(httpapi.Projects{Store: store, Transfer: transfer.New(store, codec)}).Install(mux)
