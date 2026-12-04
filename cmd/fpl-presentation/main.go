@@ -19,6 +19,7 @@ import (
 	"github.com/future-props-lab/presentation-workshop/internal/httpapi"
 	"github.com/future-props-lab/presentation-workshop/internal/schema"
 	"github.com/future-props-lab/presentation-workshop/internal/storage"
+	"github.com/future-props-lab/presentation-workshop/internal/usecase/transfer"
 )
 
 func definition() apphost.Definition {
@@ -75,7 +76,7 @@ func definition() apphost.Definition {
 		closeApplication := func() error { cancel(); group.Wait(); return cleanup() }
 		mux := http.NewServeMux()
 		codec := exchange.NewCodec(os.Getenv("FPL_PRESENTATION_ENGINE_PYTHON"), os.Getenv("FPL_PRESENTATION_ENGINE_SCRIPT"), filepath.Join(runtime.Root, "staging"))
-		(httpapi.Projects{Store: store, Codec: codec}).Install(mux)
+		(httpapi.Projects{Store: store, Transfer: transfer.New(store, codec)}).Install(mux)
 		(assetapi.Library{Store: files}).Install(mux)
 		(assetapi.Content{Store: files}).Install(mux)
 		return mux, closeApplication, nil

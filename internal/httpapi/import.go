@@ -4,9 +4,7 @@ import (
 	"encoding/base64"
 	"io"
 	"net/http"
-	"path/filepath"
 	"strconv"
-	"strings"
 
 	"github.com/future-props-lab/fpl-kit/fault"
 	"github.com/future-props-lab/fpl-kit/jsonio"
@@ -56,20 +54,12 @@ func (a Projects) installImports(mux *http.ServeMux) {
 			if len(content) > exchange.MaxBytes {
 				return fault.New(413, "import_too_large", "导入文件不能超过 100 MiB")
 			}
-			var parsed exchange.Parsed
-			if strings.ToLower(filepath.Ext(header.Filename)) == ".pptx" {
-				parsed, err = a.Codec.Decode(r.Context(), header.Filename, content)
-			} else {
-				parsed, err = exchange.Native(header.Filename, content)
-			}
+			parsed, err := a.Transfer.DecodeImport(r.Context(), header.Filename, content)
 			if err != nil {
 				return err
 			}
-			if err := p.Refresh(r.Context()); err != nil {
-				return err
-			}
 			if preview {
-				if err := a.Store.ValidateImportPreview(r.Context(), p.OwnerID, parsed); err != nil {
+				if err := a.Transfer.PreviewImport(r.Context(), p.OwnerID, parsed, p.Refresh); err != nil {
 					return err
 				}
 				previews := map[string]string{}
@@ -84,7 +74,7 @@ func (a Projects) installImports(mux *http.ServeMux) {
 			}
 			request := operation(r)
 			w.Header().Set("X-FPL-Operation-ID", request)
-			result, err := a.Store.ImportAuthorized(r.Context(), p.OwnerID, request, parsed, allowLossy, func() error { return p.Refresh(r.Context()) })
+			result, err := a.Transfer.Import(r.Context(), p.OwnerID, request, parsed, allowLossy, p.Refresh)
 			if err != nil {
 				return err
 			}

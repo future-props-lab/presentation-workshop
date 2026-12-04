@@ -10,14 +10,14 @@ import (
 	"github.com/future-props-lab/fpl-kit/fault"
 	"github.com/future-props-lab/fpl-kit/jsonio"
 	"github.com/future-props-lab/presentation-workshop/internal/document"
-	"github.com/future-props-lab/presentation-workshop/internal/exchange"
 	"github.com/future-props-lab/presentation-workshop/internal/storage"
+	"github.com/future-props-lab/presentation-workshop/internal/usecase/transfer"
 	"github.com/google/uuid"
 )
 
 type Projects struct {
-	Store *storage.Store
-	Codec *exchange.Codec
+	Store    *storage.Store
+	Transfer *transfer.Service
 }
 
 func handle(next func(http.ResponseWriter, *http.Request) error) http.HandlerFunc {

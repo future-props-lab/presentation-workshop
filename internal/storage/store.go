@@ -4,7 +4,6 @@ package storage
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"time"
 	"unicode/utf8"
 
@@ -12,6 +11,7 @@ import (
 	"github.com/future-props-lab/fpl-core/apphost/retention"
 	"github.com/future-props-lab/fpl-kit/fault"
 	"github.com/future-props-lab/presentation-workshop/internal/document"
+	"github.com/future-props-lab/presentation-workshop/internal/model"
 )
 
 type Store struct {
@@ -25,14 +25,9 @@ func New(db *sql.DB, files *assets.Store, refs *retention.Source) *Store {
 	return &Store{db: db, Assets: files, References: refs, importGate: make(chan struct{}, 1)}
 }
 
-type Project struct {
-	ID        string          `json:"id"`
-	Title     string          `json:"title"`
-	Document  json.RawMessage `json:"document"`
-	Revision  int64           `json:"revision"`
-	CreatedAt string          `json:"created_at"`
-	UpdatedAt string          `json:"updated_at"`
-}
+// Project remains an alias for callers while application values live outside
+// the persistence adapter. No database or HTTP type enters use-case ports.
+type Project = model.Project
 type query interface {
 	QueryRowContext(context.Context, string, ...any) *sql.Row
 }

@@ -5,7 +5,6 @@ import (
 	"io"
 
 	"github.com/future-props-lab/fpl-kit/fault"
-	"github.com/future-props-lab/fpl-kit/jsonio"
 	"github.com/future-props-lab/presentation-workshop/internal/document"
 	"github.com/future-props-lab/presentation-workshop/internal/exchange"
 )
@@ -22,14 +21,6 @@ func (s *Store) Snapshot(ctx context.Context, owner, id string, revision int64) 
 		return project, doc, fault.Revision(revision, project.Revision, project)
 	}
 	return project, doc, nil
-}
-func (s *Store) ExportPreview(ctx context.Context, owner, id string, revision int64) (map[string]any, error) {
-	_, doc, err := s.Snapshot(ctx, owner, id, revision)
-	if err != nil {
-		return nil, err
-	}
-	issues, err := doc.ExportIssues()
-	return map[string]any{"revision": revision, "issues": issues}, err
 }
 func (s *Store) exportFiles(ctx context.Context, owner string, ids []string) (map[string]exchange.File, error) {
 	result := map[string]exchange.File{}
@@ -56,46 +47,17 @@ func (s *Store) exportFiles(ctx context.Context, owner string, ids []string) (ma
 	}
 	return result, nil
 }
-func (s *Store) Export(ctx context.Context, owner, id string, revision int64, format string, codec *exchange.Codec) ([]byte, string, error) {
-	project, doc, err := s.Snapshot(ctx, owner, id, revision)
+
+// CollectExportAssets is the storage adapter for an already captured document.
+// The use case chooses the format and selected rendered files; this adapter
+// retains original authorization, bounded reads and file integrity checks.
+func (s *Store) CollectExportAssets(ctx context.Context, owner string, doc document.Document, selected []string) (map[string]exchange.File, error) {
+	ids, err := s.validateAssets(ctx, owner, doc)
 	if err != nil {
-		return nil, "", err
+		return nil, err
 	}
-	switch format {
-	case "json":
-		raw, err := jsonio.Bytes(map[string]any{"title": project.Title, "document": doc.Value})
-		return raw, "application/json", err
-	case "fplppt":
-		ids, err := s.validateAssets(ctx, owner, doc)
-		if err != nil {
-			return nil, "", err
-		}
-		files, err := s.exportFiles(ctx, owner, ids)
-		if err != nil {
-			return nil, "", err
-		}
-		raw, err := exchange.Package(project.Title, doc, files)
-		return raw, "application/zip", err
-	case "pptx":
-		expanded, issues, err := doc.Resolve()
-		if err != nil {
-			return nil, "", err
-		}
-		for _, issue := range issues {
-			if issue.Code == "toc_overflow" {
-				return nil, "", fault.New(422, "toc_overflow", "目录未完全展示，请先添加目录续页")
-			}
-		}
-		if _, err := s.validateAssets(ctx, owner, doc); err != nil {
-			return nil, "", err
-		}
-		files, err := s.exportFiles(ctx, owner, expanded.RenderedAssetIDs())
-		if err != nil {
-			return nil, "", err
-		}
-		raw, err := codec.Encode(ctx, expanded, files)
-		return raw, "application/vnd.openxmlformats-officedocument.presentationml.presentation", err
-	default:
-		return nil, "", fault.New(422, "unsupported_format", "导出格式无效")
+	if selected != nil {
+		ids = selected
 	}
+	return s.exportFiles(ctx, owner, ids)
 }

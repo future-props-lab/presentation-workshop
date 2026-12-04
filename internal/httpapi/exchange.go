@@ -24,7 +24,7 @@ func (a Projects) installExchange(mux *http.ServeMux) {
 				return fault.New(422, "validation_error", "需要有效的文稿修订版本")
 			}
 			if suffix == "/export/preview" {
-				result, err := a.Store.ExportPreview(r.Context(), p.OwnerID, r.PathValue("project"), int64(*body.Expected))
+				result, err := a.Transfer.ExportPreview(r.Context(), p.OwnerID, r.PathValue("project"), int64(*body.Expected), p.Refresh)
 				if err != nil {
 					return err
 				}
@@ -37,12 +37,8 @@ func (a Projects) installExchange(mux *http.ServeMux) {
 			} else if format != "json" && format != "fplppt" {
 				return fault.New(422, "unsupported_format", "导出格式无效")
 			}
-			raw, mime, err := a.Store.Export(r.Context(), p.OwnerID, r.PathValue("project"), int64(*body.Expected), format, a.Codec)
+			raw, mime, err := a.Transfer.Export(r.Context(), p.OwnerID, r.PathValue("project"), int64(*body.Expected), format, p.Refresh)
 			if err != nil {
-				return err
-			}
-			// The authority may have been revoked during an expensive conversion.
-			if err := p.Refresh(r.Context()); err != nil {
 				return err
 			}
 			w.Header().Set("Content-Type", mime)
