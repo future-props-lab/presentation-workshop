@@ -2,7 +2,10 @@ import { useStudioSession } from "@app/StudioSession";
 import { PresentationWorkshopRoute } from "@app/routing/PresentationWorkshopRoute";
 import type { WorkshopPage } from "@app/routes";
 import { RuntimeAccessProvider } from "@features/accounts";
-import { AmadeusPageProvider } from "@features/amadeus/PageProvider";
+import {
+  AmadeusPageProvider,
+  AmadeusWorkspace,
+} from "@features/amadeus/PageProvider";
 import { PRESENTATION_WORKSHOP_MODULE as presentation } from "@features/presentation-workshop/module";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
 import { NavigationProtection } from "@shared/ui/NavigationProtection";
@@ -35,14 +38,23 @@ function PresentationWorkspace() {
 
 export default function PresentationApplication() {
   const session = useStudioSession();
+  const assistantOnly = location.pathname.replace(/\/+$/, "") === "/amadeus";
   return (
     <RuntimeAccessProvider>
-      <AmadeusPageProvider key={session.me.user.id} session={session}>
+      <AmadeusPageProvider
+        key={session.me.user.id}
+        session={session}
+        workspaceOnly={assistantOnly}
+      >
         <NavigationProtection>
           <ApplicationUpdate />
-          <ApplicationPage>
-            <PresentationWorkspace />
-          </ApplicationPage>
+          {assistantOnly ? (
+            <AmadeusWorkspace session={session} />
+          ) : (
+            <ApplicationPage>
+              <PresentationWorkspace />
+            </ApplicationPage>
+          )}
         </NavigationProtection>
       </AmadeusPageProvider>
     </RuntimeAccessProvider>
