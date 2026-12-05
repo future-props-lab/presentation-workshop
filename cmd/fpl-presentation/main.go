@@ -14,6 +14,7 @@ import (
 	"github.com/future-props-lab/fpl-core/apphost"
 	"github.com/future-props-lab/fpl-core/apphost/assetapi"
 	"github.com/future-props-lab/fpl-core/apphost/assets"
+	"github.com/future-props-lab/fpl-core/apphost/mediarender"
 	"github.com/future-props-lab/fpl-core/apphost/retention"
 	"github.com/future-props-lab/presentation-workshop/internal/exchange"
 	"github.com/future-props-lab/presentation-workshop/internal/httpapi"
@@ -80,7 +81,7 @@ func definition() apphost.Definition {
 		(httpapi.Projects{Store: store, Transfer: transfer.New(store, codec)}).Install(mux)
 		(httpapi.FileBrowser{Store: store}).Install(mux)
 		(assetapi.Library{Store: files}).Install(mux)
-		(assetapi.Content{Store: files}).Install(mux)
+		(assetapi.Content{Store: files, Renderer: mediarender.New(mediarender.PythonEngine{Python: os.Getenv("FPL_MEDIA_ENGINE_PYTHON"), Script: os.Getenv("FPL_MEDIA_ENGINE_SCRIPT")})}).Install(mux)
 		if err := httpapi.InstallAssistantOperations(mux, runtime.Peers); err != nil {
 			return nil, nil, errors.Join(err, closeApplication())
 		}
