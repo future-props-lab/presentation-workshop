@@ -26,3 +26,21 @@ it('isolates navigation and collapsed state between application shells',()=>{
   expect(back).toHaveBeenCalledTimes(1);
  }finally{act(()=>root.unmount());host.remove();vi.unstubAllGlobals();localStorage.clear();}
 });
+
+it('falls back to each application icon when optional brand files are absent and retries changed sources',()=>{
+ vi.stubGlobal('matchMedia',()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}));
+ const host=document.createElement('div');document.body.append(host);const root=createRoot(host);
+ const icon=()=> <svg data-application-fallback="yes" aria-hidden/>;
+ const module=(image:string)=>({definition:{id:'brand-fixture',name:'Brand fixture',icon,brandImage:image},shellConfig:{subtitle:'project',navigation:[]}});
+ const render=(image:string)=>act(()=>root.render(<WorkshopShell module={module(image)} page="projects" navigate={()=>{}} onBack={()=>{}}><p>Project</p></WorkshopShell>));
+ try{
+  render('/brand/private-mark.png');
+  const original=host.querySelector<HTMLImageElement>('img')!;expect(original.getAttribute('src')).toBe('/brand/private-mark.png');
+  act(()=>original.dispatchEvent(new Event('error')));
+  expect(host.querySelector('img')).toBeNull();expect(host.querySelector('[data-application-fallback]')).not.toBeNull();
+  render('/brand/new-mark.png');
+  const next=host.querySelector<HTMLImageElement>('img')!;expect(next.getAttribute('src')).toBe('/brand/new-mark.png');expect(host.querySelector('[data-application-fallback]')).toBeNull();
+  act(()=>original.dispatchEvent(new Event('error'))); // retired image cannot clear the new source
+  expect(host.querySelector('img')).toBe(next);
+ }finally{act(()=>root.unmount());host.remove();vi.unstubAllGlobals();}
+});
