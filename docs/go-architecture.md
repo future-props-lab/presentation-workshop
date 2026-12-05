@@ -18,3 +18,10 @@ flowchart LR
 HTTP 层负责 multipart、字段与响应投影；`cmd/fpl-presentation` 装配真实 Store 和专用引擎。普通 JSON/原生归档不需要 Python。导出在转换后复核授权再返回字节；导入在暂存后、存储发布前再次复核，沿用原请求编号、确认标记和恢复决议。授权调用受调用方取消及五秒上限约束。
 
 这次抽取保留旧 Schema、数据库事务、CAS、回执指纹、素材引用和原生包格式；未把事务拆到多个适配器。模板流程及归档专属规则的后续分层另行推进，不能据此认为全部架构整改已完成。
+
+
+## 助手批准的文稿写入
+
+本提供方在实际已安装路由上声明 `presentation.create_project`（POST projects）与 `presentation.put_project`（PUT projects/{project_id}）。读取目录同时包含这些写入结构，助手只能先提出 fpl_operation 批准项；读取授权本身不能执行写入。Core 的私有批准操作经专用 body SHA 授权到达后，固定 action ID 作为 X-FPL-Operation-ID，仍交给本应用现有 Store.Create/Put 完成账号范围、文档校验、素材引用、版本 CAS 与同事务回执。
+
+五服务公开 CLI/API 验证已覆盖实际批准创建、数据库读回、批准保存、旧 revision 冲突后内容不变和原 action 不重放，0 模型。当前没有声明其他编辑/导出操作已具备助手执行能力；网络结果未知时保留原编号与原件供核对，不自动重写。
