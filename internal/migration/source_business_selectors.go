@@ -238,7 +238,7 @@ func (s *selector) row(row map[string]any) error {
 func selectSourceBusiness(ctx context.Context, db *sql.DB, owner string, yield func(SourceBusinessFact) error) (SourceBusinessSummary, error) {
 	known, e := validateSourceDatabase(ctx, db)
 	if e != nil {
-		return SourceBusinessSummary{}, e
+		return SourceBusinessSummary{}, sourceFailure("database_schema")
 	}
 	s := &selector{ctx: ctx, owner: owner, owners: map[string]string{}, summary: emptySourceSummary(), yield: yield}
 	h := sha256.New()
@@ -302,7 +302,7 @@ func selectSourceBusiness(ctx context.Context, db *sql.DB, owner string, yield f
 		}
 		s.table = table
 		if e = s.scan(db); e != nil {
-			return SourceBusinessSummary{}, e
+			return SourceBusinessSummary{}, sourceFailure("scan_" + table)
 		}
 	}
 	sort.Strings(s.summary.Unresolved)

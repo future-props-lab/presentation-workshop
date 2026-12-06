@@ -48,7 +48,7 @@ package migration
 //
 // Limits: 2 GiB database; 64 MiB raw JSON/cell (matching document.Normalize's
 // escaped Source input allowance, whose canonical document limit is 8 MiB),
-// 128 MiB row, 200,000 JSON nodes/depth 64, 100,000 IDs per current-resource index,
+// 128 MiB row, 4,194,304 JSON nodes/depth 64, 100,000 IDs per current-resource index,
 // 1,000,000 rows and 1,024 tables. Over-limit fails; never truncate.
 // Tests use real synthetic old SQLite + public Reader, current/deleted/unpublished
 // scopes, cross-owner failures, bad ledger/schema/JSON, SHA/WAL/cancel/path drift,

@@ -186,6 +186,43 @@ func presentationRows(t *testing.T, db *sql.DB) {
 	sourceRow(t, db, "presentation_migration_receipts", map[string]any{"owner_user_id": "owner-a", "run_id": "run", "dataset": "projects", "batch_id": "migration-batch", "receipt": `{"record_count":1,"sha256":"not-an-asset"}`})
 	sourceSQL(t, db, `CREATE TABLE unknown_archive(owner_user_id TEXT,body TEXT);INSERT INTO unknown_archive VALUES('owner-b','private-other-body')`)
 }
+
+func TestSourceBusinessDenseNativeDocumentWithinExistingByteLimit(t *testing.T) {
+	q, db := sourceFixture(t)
+	doc := docValue("dense-original")
+	slides := []any{}
+	for page := 0; page < 50; page++ {
+		slide := docValue("dense-original")["slides"].([]any)[0].(map[string]any)
+		slide["id"] = fmt.Sprintf("slide-%d", page)
+		elements := []any{}
+		for item := 0; item < 200; item++ {
+			elements = append(elements, imageElement(fmt.Sprintf("element-%d-%d", page, item), "dense-original"))
+		}
+		slide["elements"] = elements
+		slides = append(slides, slide)
+	}
+	doc["slides"] = slides
+	raw := []byte(rawJSON(t, doc))
+	if len(raw) >= 8<<20 {
+		t.Fatal("fixture exceeds native document limit")
+	}
+	// The document model independently accepts this dense, fully editable deck.
+	if _, e := document.Normalize(raw); e != nil {
+		t.Fatal(e)
+	}
+	sourceRow(t, db, "presentation_projects", map[string]any{"id": "dense-project", "owner_user_id": "owner-a", "document": string(raw)})
+	q = freezeFixture(t, q, db)
+	count := 0
+	s, e := ReadSourceBusiness(context.Background(), SourceBusinessReader(), q, "owner-a", func(f SourceBusinessFact) error {
+		if f.Kind == "asset" && f.ID == "dense-original" {
+			count++
+		}
+		return nil
+	})
+	if e != nil || !s.DatabaseReferencesComplete || count != 1 {
+		t.Fatal("dense source rejected", e)
+	}
+}
 func TestSourceBusinessPresentationCurrentAndHistoricalClosure(t *testing.T) {
 	q, db := sourceFixture(t)
 	presentationRows(t, db)

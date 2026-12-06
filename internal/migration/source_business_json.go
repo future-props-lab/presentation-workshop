@@ -61,7 +61,9 @@ func readSourceValue(d *json.Decoder, depth int, budget *int) (any, error) {
 func decodeSourceJSON(raw []byte) (any, error) {
 	d := json.NewDecoder(strings.NewReader(string(raw)))
 	d.UseNumber()
-	budget := 200000
+	// Native documents permit 8 MiB of canonical JSON. Dense editable scenes
+	// in that range exceed the old 200,000-node offline scan allowance.
+	budget := 4 << 20
 	v, e := readSourceValue(d, 0, &budget)
 	if e != nil {
 		return nil, ErrSourceBusiness
