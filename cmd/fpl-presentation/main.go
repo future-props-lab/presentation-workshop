@@ -52,6 +52,11 @@ func definition() apphost.Definition {
 			cleanup()
 			return nil, nil, err
 		}
+		files, err = configureSourceOriginals(ctx, runtime, filesDB, files)
+		if err != nil {
+			cleanup()
+			return nil, nil, err
+		}
 		refs, err := retention.New(db, files, "presentation_reference_mutations", "presentation")
 		if err != nil {
 			cleanup()
