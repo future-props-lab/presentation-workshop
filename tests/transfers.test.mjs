@@ -7,8 +7,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { applicationRequest } from "../src/client.mjs";
 
+function isolatedStorage(t,root){
+ const previous=process.env.DSH_FPL_STORAGE_CONFIG;
+ process.env.DSH_FPL_STORAGE_CONFIG=join(root,"no-user-storage-config.json");
+ t.after(()=>{if(previous===undefined)delete process.env.DSH_FPL_STORAGE_CONFIG;else process.env.DSH_FPL_STORAGE_CONFIG=previous});
+}
+
 test("large exports and JSON attachments use streaming Core resources and remove temporary files", async t => {
   const root = await mkdtemp(join(tmpdir(), "fpl-stream-export-"));
+  isolatedStorage(t,root);
   const previous = process.env.DSH_FPL_TRANSFER_ROOT;
   process.env.DSH_FPL_TRANSFER_ROOT = join(root, "transfers");
   t.after(async () => { if (previous === undefined) delete process.env.DSH_FPL_TRANSFER_ROOT; else process.env.DSH_FPL_TRANSFER_ROOT = previous; await rm(root, { recursive: true, force: true }); });
@@ -43,6 +50,7 @@ test("large exports and JSON attachments use streaming Core resources and remove
 
 test("resource digest mismatch prevents upload and cleans its private spool", async t => {
   const root = await mkdtemp(join(tmpdir(), "fpl-stream-upload-")), previous = process.env.DSH_FPL_TRANSFER_ROOT;
+  isolatedStorage(t,root);
   process.env.DSH_FPL_TRANSFER_ROOT = join(root, "transfers");
   t.after(async () => { if (previous === undefined) delete process.env.DSH_FPL_TRANSFER_ROOT; else process.env.DSH_FPL_TRANSFER_ROOT = previous; await rm(root, { recursive: true, force: true }); });
   const credentialFile = join(root, "plugin.json"), endpoint = new URL("http://127.0.0.1:19399");
