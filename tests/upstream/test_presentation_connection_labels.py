@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 from fpl_presentation.business.connection_labels import label_layout
 from fpl_presentation.business.schemas.scene import PresentationConnection
-VECTORS = json.loads((Path(__file__).parents[2] / 'fixtures/presentation_connection_labels.json').read_text())
+VECTORS = json.loads((Path(__file__).parents[2] / 'tests/fixtures/presentation_connection_labels.json').read_text())
 
 @pytest.mark.parametrize('vector', VECTORS, ids=lambda v: v['name'])
 def test_label_layout_matches_web(vector):

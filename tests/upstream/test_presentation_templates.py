@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from fpl_presentation.business.schemas.document import PresentationDocument
 from fpl_presentation.business.templates.resolver import materialize, resolve_document
-FIXTURE = Path(__file__).parents[2] / 'fixtures/presentation_template_cases.json'
+FIXTURE = Path(__file__).parents[2] / 'tests/fixtures/presentation_template_cases.json'
 
 def test_shared_master_fixtures():
     for case in json.loads(FIXTURE.read_text()):

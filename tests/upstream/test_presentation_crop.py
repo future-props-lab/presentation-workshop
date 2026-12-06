@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from fpl_presentation.business.image_crop import cover_crop, pptx_crop
 from fpl_presentation.business.projects import PresentationError
-CASES = json.loads((Path(__file__).parents[2] / 'fixtures/presentation_crop_cases.json').read_text())
+CASES = json.loads((Path(__file__).parents[2] / 'tests/fixtures/presentation_crop_cases.json').read_text())
 
 @pytest.mark.parametrize('case', CASES, ids=lambda case: case['name'])
 def test_shared_crop_vectors(case):

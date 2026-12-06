@@ -5,7 +5,7 @@ import pytest
 from pydantic import ValidationError
 from fpl_presentation.business.connection_routes import checked_waypoints, follow_connection
 from fpl_presentation.business.schemas.scene import PresentationConnection
-VECTORS = json.loads((Path(__file__).parents[2] / 'fixtures/presentation_connection_routes.json').read_text())
+VECTORS = json.loads((Path(__file__).parents[2] / 'tests/fixtures/presentation_connection_routes.json').read_text())
 
 @pytest.mark.parametrize('vector', VECTORS, ids=lambda v: v['name'])
 def test_follow_web_vectors(vector):
