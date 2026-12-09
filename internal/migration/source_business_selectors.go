@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
+	"github.com/future-props-lab/fpl-core/apphost/operations"
 	"sort"
 	"strings"
 
@@ -171,6 +172,14 @@ func (s *selector) row(row map[string]any) error {
 		if e := s.scope("project", expected); e != nil {
 			return e
 		}
+		decoded, decodeErr := operations.DecodeResult([]byte(sourceText(row["result"])))
+		if decodeErr != nil {
+			return ErrSourceBusiness
+		}
+		if operations.IsSessionResult(decoded) {
+			return nil
+		}
+		row["result"] = string(decoded)
 		m, e := sourceValue(row, "result")
 		if e != nil {
 			return e
