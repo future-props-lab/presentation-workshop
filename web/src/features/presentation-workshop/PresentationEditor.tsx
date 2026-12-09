@@ -115,7 +115,15 @@ export function PresentationEditor(props: EditorProps) {
       <TransferFeedback progress={session.media.transferProgress} />
 
       <EditorHeader session={session} readOnly={readOnly} onBack={onBack} />
-      <EditorFeedback session={session} onOpen={onOpen} />
+      <EditorFeedback
+        error={session.error}
+        draft={session.draft}
+        report={session.report}
+        setTitleDraft={session.setTitleDraft}
+        select={session.select}
+        setEditing={session.setEditing}
+        onOpen={onOpen}
+      />
       <div className="presentation-mobile-tabs">
         {["slides", "format", "notes"].map((id, i) => (
           <button

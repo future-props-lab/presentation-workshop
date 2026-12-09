@@ -14,6 +14,9 @@ importers:
       '@fpl/core-ui':
         specifier: file:../.runtime/core-source/packages/core-ui
         version: file:../.runtime/core-source/packages/core-ui(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fpl/http-errors':
+        specifier: file:../.runtime/core-source/packages/js/sdk/http-errors
+        version: file:../.runtime/core-source/packages/js/sdk/http-errors
       '@mathjax/src':
         specifier: 4.1.3
         version: 4.1.3
@@ -453,6 +456,9 @@ packages:
       '@tanstack/react-query': ^5
       react: ^19
       react-dom: ^19
+
+  '@fpl/http-errors@file:../.runtime/core-source/packages/js/sdk/http-errors':
+    resolution: {directory: ../.runtime/core-source/packages/js/sdk/http-errors, type: directory}
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
@@ -3110,9 +3116,12 @@ snapshots:
 
   '@fpl/core-ui@file:../.runtime/core-source/packages/core-ui(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
+      '@fpl/http-errors': file:../.runtime/core-source/packages/js/sdk/http-errors
       '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+
+  '@fpl/http-errors@file:../.runtime/core-source/packages/js/sdk/http-errors': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 

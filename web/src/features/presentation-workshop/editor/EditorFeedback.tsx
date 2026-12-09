@@ -1,12 +1,16 @@
 import type { PresentationSession } from "./usePresentationSession";
 export function EditorFeedback({
-  session,
+  error, draft, report, setTitleDraft, select, setEditing,
   onOpen,
 }: {
-  session: PresentationSession;
+  error: PresentationSession["error"];
+  draft: PresentationSession["draft"];
+  report: PresentationSession["report"];
+  setTitleDraft: PresentationSession["setTitleDraft"];
+  select: PresentationSession["select"];
+  setEditing: PresentationSession["setEditing"];
   onOpen: (id: string) => void;
 }) {
-  const { error, draft, report, setTitleDraft, select, setEditing } = session;
   return (
     <>
       {" "}
