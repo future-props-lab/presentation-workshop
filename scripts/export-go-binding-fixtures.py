@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def selected(relative, names, scope):
-    path = ROOT / "python/fpl_presentation/business/templates" / relative
+    path = ROOT / "maintenance/reference-python/python/fpl_presentation/business/templates" / relative
     nodes = [n for n in ast.parse(path.read_text()).body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name in names]
     if len(nodes) != len(names):
         raise ValueError("review pure oracle function set before exporting")

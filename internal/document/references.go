@@ -2,7 +2,7 @@ package document
 
 import "slices"
 
-import "github.com/future-props-lab/fpl-kit/fault"
+import "github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 
 // References includes saved body, archived images and both the pinned/effective template.
 // Inactive unbound overrides have no published resource ownership of their own.

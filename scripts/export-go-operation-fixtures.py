@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def pure_functions(relative, names, namespace):
-    source = ROOT / "python/fpl_presentation" / relative
+    source = ROOT / "maintenance/reference-python/python/fpl_presentation" / relative
     selected = [node for node in ast.parse(source.read_text()).body if isinstance(node, ast.FunctionDef) and node.name in names]
     if len(selected) != len(names):
         raise ValueError("pure function set changed; review the oracle export")

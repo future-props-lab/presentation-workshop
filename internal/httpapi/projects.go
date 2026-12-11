@@ -6,9 +6,9 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/future-props-lab/fpl-core/apphost"
-	"github.com/future-props-lab/fpl-kit/fault"
-	"github.com/future-props-lab/fpl-kit/jsonio"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/presentation-workshop/internal/document"
 	"github.com/future-props-lab/presentation-workshop/internal/storage"
 	"github.com/future-props-lab/presentation-workshop/internal/usecase/transfer"

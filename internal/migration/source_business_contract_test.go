@@ -15,7 +15,7 @@ import (
 )
 
 func TestPresentationPinnedSourceReferencesPureOracle(t *testing.T) {
-	root, e := filepath.Abs("../../python/fpl_presentation")
+	root, e := filepath.Abs("../../maintenance/reference-python/python/fpl_presentation")
 	if e != nil {
 		t.Fatal(e)
 	}

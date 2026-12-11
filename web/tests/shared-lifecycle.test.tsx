@@ -20,7 +20,8 @@ it('public provider isolates application/account save callbacks and rotates a cl
   stateA={phase:'saving',operation:'stop'};
   await act(async()=>{await new Promise(resolve=>setTimeout(resolve,550));});
   expect(callsA.some(call=>call.saved===true&&call.operation==='stop')).toBe(true);
-  expect(callsB.some(call=>call.saved!==undefined)).toBe(false);
+  expect(callsB.some(call=>call.saved===true&&call.operation)).toBe(false);
+  expect(callsB.some(call=>call.close&&call.saved===true)).toBe(true);
  }finally{await act(async()=>root.unmount());host.remove();}
  expect(getEditorSessionId('A')).toBeUndefined();expect(getEditorSessionId('B')).toBeUndefined();
 });

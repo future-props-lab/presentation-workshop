@@ -2,7 +2,7 @@ import {useEditorSave} from '@fpl/core-ui/lifecycle';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError } from "@platform/api/client";
 import { publishResourceRevision } from "@platform/sync/resourceBroadcast";
-import { createProject, saveProject } from "./api";
+import { createProject, saveProject, getProject } from "./api";
 import type { Draft, Project } from "./types";
 import {
   historyEntry,
@@ -138,10 +138,19 @@ export function usePresentationDraft(
         if (alive.current) {
           if (reason instanceof ApiError && reason.status === 409) {
             blocked.current = true;
-            setConflict(
-              (reason.problem.current as Project | undefined) ?? null,
-            );
             setState("conflict");
+            const current = reason.problem.current as Project | undefined;
+            if (current?.id === initial.id && current.document) {
+              setConflict(current);
+            } else {
+              try {
+                const latestProject = await getProject(initial.id);
+                if (alive.current) setConflict(latestProject);
+              } catch {
+                // The local draft stays blocked until the current version can be read.
+                if (alive.current) setConflict(null);
+              }
+            }
           } else if (!blocked.current) setState("error");
           setError(reason instanceof Error ? reason.message : "保存失败");
         }

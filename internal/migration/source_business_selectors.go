@@ -6,7 +6,7 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
-	"github.com/future-props-lab/fpl-core/apphost/operations"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"sort"
 	"strings"
 

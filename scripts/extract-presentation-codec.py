@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "python/fpl_presentation"
+SOURCE = ROOT / "maintenance/reference-python/python/fpl_presentation"
 TARGET = ROOT / "engines/presentation/fpl_presentation_codec"
 
 

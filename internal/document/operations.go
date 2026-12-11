@@ -7,9 +7,9 @@ import (
 	"encoding/json"
 	"math"
 
-	"github.com/future-props-lab/fpl-kit/entityedit"
-	"github.com/future-props-lab/fpl-kit/fault"
-	"github.com/future-props-lab/fpl-kit/jsonio"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/entityedit"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 )
 
 type Operation struct {
