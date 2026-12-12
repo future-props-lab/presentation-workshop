@@ -8,7 +8,6 @@ import {
   createPageBridge,
 } from "../src/features/amadeus/PageContext";
 import { AmadeusSourceHost } from "../src/features/amadeus/SourceHost";
-import { subscribeAmadeusMutation } from "../src/platform/assistant";
 import type { Reference } from "@fpl/core-ui/assistant-model";
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -64,11 +63,12 @@ async function mount() {
     await bridge.setAmadeusPickMode(true);
     document.getElementById(id)!.click();
   };
-  const editor = () =>
+  const editor = (refresh?: () => Promise<"updated" | "dirty">) =>
     bridge.registerElementSource(() => ({
       resource: "presentation",
       projectId: "p",
       application: "演示",
+      refresh,
       selected: () => [],
       resolve: (id) => ({ id, name: "标题页", kind: "slide", unsaved: true }),
       locate: () => true,
@@ -132,13 +132,12 @@ it("drops a pending locate after navigation even when the project and path are r
 
 it("ignores stale refreshes and detaches bridge and DOM listeners on unmount", async () => {
   const { editor, bridge, unmount } = await mount();
-  editor();
   const change = { resource: "presentation", projectId: "p" };
   const resolves: Array<(result: "dirty" | "updated") => void> = [];
   const refresh = vi.fn(
     () => new Promise<"dirty" | "updated">((resolve) => resolves.push(resolve)),
   );
-  cleanups.push(subscribeAmadeusMutation(change, refresh));
+  cleanups.push(editor(refresh));
   await bridge.publishAmadeusMutation({ ...change, projectId: "other" });
   expect(refresh).not.toHaveBeenCalled();
   await bridge.publishAmadeusMutation(change);
@@ -172,19 +171,17 @@ it("ignores stale refreshes and detaches bridge and DOM listeners on unmount", a
 
 it("clears account-specific selection and rejects late callbacks when the bridge changes", async () => {
   const { bridge, editor, render, pick, refs } = await mount();
-  editor();
-  await pick("slide");
   const change = { resource: "presentation", projectId: "p" };
   let resolveRefresh!: (value: "dirty") => void;
   cleanups.push(
-    subscribeAmadeusMutation(
-      change,
+    editor(
       () =>
         new Promise((resolve) => {
           resolveRefresh = resolve;
         }),
     ),
   );
+  await pick("slide");
   const frames: FrameRequestCallback[] = [];
   vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>
     frames.push(callback),
@@ -220,4 +217,24 @@ it("clears account-specific selection and rejects late callbacks when the bridge
   expect(
     document.querySelector(".amadeus-located,.amadeus-mutation-banner"),
   ).toBeNull();
+});
+
+it("scopes refreshes to the registered editor even if another owner or mount has the same project ID", async () => {
+  const first = await mount();
+  const second = await mount();
+  const result = Promise.withResolvers<"dirty" | "updated">();
+  const refresh = vi.fn(() => result.promise);
+  const other = vi.fn(async () => "updated" as const);
+  cleanups.push(first.editor(refresh), second.editor(other));
+  const change = { resource: "presentation", projectId: "p" };
+  await second.bridge.publishAmadeusMutation(change);
+  expect(other).toHaveBeenCalledTimes(1);
+  expect(refresh).not.toHaveBeenCalled();
+  await first.bridge.publishAmadeusMutation(change);
+  expect(refresh).toHaveBeenCalledTimes(1);
+  cleanups.push(first.editor(other));
+  result.resolve("dirty");
+  await result.promise;
+  expect(document.querySelector(".amadeus-mutation-banner")).toBeNull();
+  expect(other).toHaveBeenCalledTimes(1);
 });

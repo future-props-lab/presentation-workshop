@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { createAssistantPageLayout } from "@fpl/assistant-runtime/page-layout";
 import { SplitResizeHandle } from "@fpl/core-ui/assistant-ui";
 import "@fpl/core-ui/assistant-styles/sidebar.css";
-import { AssistantElements } from "@platform/assistantElements";
+import { AssistantElements } from "@fpl/assistant-runtime/elements";
 import {
   AmadeusPageContext,
   createPageBridge,

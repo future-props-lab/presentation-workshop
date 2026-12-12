@@ -1,8 +1,8 @@
 import {
   assistantElementSource,
   useAssistantElements,
-} from "@platform/assistantElements";
-import type { AssistantElement } from "@platform/assistantElements";
+} from "@fpl/assistant-runtime/elements";
+import type { AssistantElement } from "@fpl/assistant-runtime/elements";
 import { applyPageStyle } from "./pageStyle";
 import { applyFormat } from "./formatBrush";
 import { removePages, duplicatePages, movePages } from "./pageOperations";

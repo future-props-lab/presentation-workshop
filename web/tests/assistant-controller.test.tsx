@@ -290,3 +290,53 @@ it("continues an answered plan once without consuming the user's unsent draft", 
   expect(controller.draft).toBe("keep this");
   expect(controller.error).toBe("");
 });
+
+it("rejects a detail or run history explicitly belonging to a different conversation", async () => {
+  await show("A");
+  api.mockImplementationOnce(async () => detail("c"));
+  await act(async () => {
+    await controller.open("d");
+  });
+  expect(controller.error).toContain("不属于当前对话");
+  expect(controller.detail).toBeNull();
+  api.mockImplementation(async (path: string, init?: RequestInit) =>
+    path.endsWith("/d/runs")
+      ? [{ run: { id: "other", conversation_id: "c", status: "completed" } }]
+      : reply(path, init),
+  );
+  await act(async () => {
+    await controller.open("d");
+  });
+  expect(controller.error).toContain("不属于当前对话");
+  expect(controller.detail).toBeNull();
+  expect(controller.runs).toEqual([]);
+  expect(writes()).toEqual([]);
+  await act(async () => {
+    await controller.open("c");
+  });
+  expect(controller.detail?.conversation.id).toBe("c");
+  expect(controller.error).toBe("");
+});
+
+it("does not replace the visible conversation with a foreign action poll", async () => {
+  vi.useFakeTimers();
+  let reads = 0;
+  api.mockImplementation(async (path: string, init?: RequestInit) => {
+    if (!path.endsWith("/c")) return reply(path, init);
+    if (++reads === 1)
+      return { ...detail("c"), actions: [{ ...action, status: "running" }] };
+    if (reads === 2) return detail("d");
+    return { ...detail("c"), actions: [{ ...action, status: "completed" }] };
+  });
+  await show("A");
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(1200);
+  });
+  expect(controller.detail?.conversation.id).toBe("c");
+  expect(controller.detail?.actions[0].status).toBe("running");
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(1200);
+  });
+  expect(controller.detail?.actions[0].status).toBe("completed");
+  expect(writes()).toEqual([]);
+});

@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { beforeEach, afterEach, it, expect, vi } from "vitest";
 import { useAssistantSplitMinimum } from "@fpl/assistant-runtime/page-layout";
-import { useAssistantElements } from "@platform/assistantElements";
+import { useAssistantElements } from "@fpl/assistant-runtime/elements";
 import { amadeusTabKey } from "@fpl/assistant-runtime";
 import type { AccountSessionContext } from "@features/accounts";
 import {

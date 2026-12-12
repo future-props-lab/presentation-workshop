@@ -4,10 +4,11 @@ import { createRoot, type Root } from "react-dom/client";
 import { beforeEach, afterEach, it, expect, vi } from "vitest";
 import type { Context } from "@fpl/core-ui/assistant-model";
 import { createPageBridge } from "@features/amadeus/PageContext";
-import {
-  selectedProjectContexts,
-  useProjectSelection,
-} from "@features/amadeus/projectScope";
+import { workshopProjects } from "@fpl/core-ui/assistant-model";
+import { createProjectSelection } from "@fpl/assistant-runtime/page";
+
+const { selectedProjectContexts, useProjectSelection } =
+  createProjectSelection(workshopProjects);
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 type Selection = ReturnType<typeof useProjectSelection>;
