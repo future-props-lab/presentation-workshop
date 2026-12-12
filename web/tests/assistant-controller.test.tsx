@@ -16,8 +16,6 @@ type Controller = ReturnType<typeof useAmadeusController>;
 let controller: Controller;
 const api = vi.hoisted(() => vi.fn());
 vi.mock("@platform/api/client", () => ({
-  api: { GET: async () => ({ local_browser: false }) },
-  unwrap: (value: unknown) => value,
   fetchApiJson: api,
   requestApi: vi.fn(),
   fetchApiBlob: vi.fn(),
