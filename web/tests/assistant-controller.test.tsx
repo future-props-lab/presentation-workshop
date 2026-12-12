@@ -3,6 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { AccountSessionContext } from "@features/accounts";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AmadeusWindow } from "@features/amadeus/Window";
 import {
   AmadeusPageContext,
@@ -15,22 +16,20 @@ type Controller = ReturnType<typeof useAmadeusController>;
 let controller: Controller;
 const api = vi.hoisted(() => vi.fn());
 vi.mock("@platform/api/client", () => ({
+  api: { GET: async () => ({ local_browser: false }) },
+  unwrap: (value: unknown) => value,
   fetchApiJson: api,
   requestApi: vi.fn(),
   fetchApiBlob: vi.fn(),
   ApiError: Error,
 }));
 vi.mock("@features/applications", () => ({ APPLICATION_DEFINITIONS: [] }));
-vi.mock("@features/accounts", () => ({ useRuntimeAccess: () => false }));
 vi.mock("@features/code-agents", () => ({
   getAgents: async () => ({
     items: [{ id: "codex", available: true, model_catalog: "preset" }],
   }),
 }));
 vi.mock("@features/amadeus/Avatar", () => ({ AmadeusAvatar: () => null }));
-vi.mock("@features/amadeus/useAppearance", () => ({
-  useAppearance: () => ({}),
-}));
 vi.mock("@features/amadeus/ProjectPicker", () => ({
   ProjectPicker: () => null,
 }));
@@ -47,6 +46,7 @@ vi.mock("@fpl/core-ui/assistant-ui", async (original) => ({
 }));
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 let root: Root;
+let cache: QueryClient;
 const question: SavedQuestion = {
   id: "q",
   run_id: "r",
@@ -92,15 +92,18 @@ async function show(owner: string) {
   const session = { me: { user: { id: owner } } } as AccountSessionContext;
   await act(async () =>
     root.render(
-      <AmadeusPageContext.Provider value={bridge}>
-        <AmadeusWindow session={session} />
-      </AmadeusPageContext.Provider>,
+      <QueryClientProvider client={cache}>
+        <AmadeusPageContext.Provider value={bridge}>
+          <AmadeusWindow session={session} />
+        </AmadeusPageContext.Provider>
+      </QueryClientProvider>,
     ),
   );
   expect(controller.detail?.conversation.id).toBe("c");
   return bridge;
 }
 beforeEach(() => {
+  cache = new QueryClient();
   root = createRoot(document.createElement("div"));
   api
     .mockReset()
@@ -110,6 +113,7 @@ beforeEach(() => {
 });
 afterEach(async () => {
   await act(async () => root.unmount());
+  cache.clear();
   sessionStorage.clear();
   localStorage.clear();
   vi.useRealTimers();

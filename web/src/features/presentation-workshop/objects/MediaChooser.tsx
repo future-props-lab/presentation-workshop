@@ -1,7 +1,4 @@
-import {
-  ProductFilePicker,
-  readLibraryFile,
-} from "@shared/ui/LibraryAttachmentPicker";
+import { ProductFilePicker } from "@shared/ui/LibraryAttachmentPicker";
 import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { LoadingState } from "@shared/ui/LoadingState";
@@ -41,12 +38,13 @@ export function MediaChooser({
         label={value ? `更换${label}` : `选择${label}`}
         accept={`${kind}/*`}
         disabled={busy}
-        onSelect={async (items, signal) => {
+        onSelect={async (items, signal, readFile) => {
           const item = items[0];
           if (!item) return;
           let id = item.id;
           if (item.source === "core") {
-            const file = await readLibraryFile(item, signal);
+            const file = await readFile(item);
+            signal.throwIfAborted();
             const asset = await runTransfer((onProgress) =>
               uploadImage(file, { onProgress }),
             );

@@ -11,26 +11,24 @@ const graphics = vi.hoisted(() => ({
   render: vi.fn(),
   still: vi.fn(),
 }));
-vi.mock("pixi.js", () => ({
-  Application: class {
-    init = graphics.init;
-    canvas = document.createElement("canvas");
-    renderer = { resize: vi.fn() };
-    ticker = { stop: vi.fn() };
-    stage = { addChild: vi.fn() };
-    render = graphics.render;
-    destroy = graphics.destroy;
+vi.mock("@fpl/assistant-runtime/avatar-pixi", () => ({
+  pixiAvatarRenderer: {
+    createApplication: () => ({
+      init: graphics.init,
+      canvas: document.createElement("canvas"),
+      renderer: { resize: vi.fn() },
+      ticker: { stop: vi.fn() },
+      stage: { addChild: vi.fn() },
+      render: graphics.render,
+      destroy: graphics.destroy,
+    }),
+    loadTexture: async () => ({}),
+    renderStaticPose: graphics.still,
+    createPoseMeshes: () => ({
+      container: { scale: { set: vi.fn() }, position: { set: vi.fn() } },
+      update: vi.fn(),
+    }),
   },
-  Assets: { load: async () => ({}) },
-}));
-vi.mock("@shared/live2d/fallback", () => ({
-  renderStaticPose: graphics.still,
-}));
-vi.mock("@shared/live2d/mesh", () => ({
-  createPoseMeshes: () => ({
-    container: { scale: { set: vi.fn() }, position: { set: vi.fn() } },
-    update: vi.fn(),
-  }),
 }));
 
 // Minimal synthetic asset. No character pack or external network is used.
@@ -158,6 +156,7 @@ it("shares pending work, aborts the last consumer, and ignores a late package af
     ),
   );
   expect(read).toHaveBeenCalledTimes(1);
+  expect(read.mock.calls[0][1].credentials).toBe("same-origin");
   const signal = read.mock.calls[0][1].signal;
   await act(async () => root.render(<>{portrait}</>));
   expect(signal.aborted).toBe(false);
@@ -244,4 +243,24 @@ it("falls back on rendering failure and recovers after a broken poster and packa
   );
   await tick();
   expect(picture().dataset.avatarRenderer).toBe("model");
+});
+
+it("cancels a superseded still and never displays its late result", async () => {
+  reduced = true;
+  const stale = Promise.withResolvers<string>();
+  graphics.still.mockReturnValueOnce(stale.promise);
+  await act(async () =>
+    root.render(<AmadeusAvatar sourceUrl="/synthetic-still" state="paused" />),
+  );
+  const signal: AbortSignal = graphics.still.mock.calls[0][5];
+  expect(signal.aborted).toBe(false);
+  await act(async () =>
+    root.render(<AmadeusAvatar sourceUrl="/synthetic-still" state="tool" />),
+  );
+  expect(signal.aborted).toBe(true);
+  const current = picture().querySelector("img")!.getAttribute("src");
+  expect(current).toBe("data:image/png;base64,AA");
+  await act(async () => stale.resolve("data:image/png;base64,BB"));
+  expect(picture().querySelector("img")!.getAttribute("src")).toBe(current);
+  expect(graphics.init).not.toHaveBeenCalled();
 });

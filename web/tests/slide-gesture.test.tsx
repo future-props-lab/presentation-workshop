@@ -28,9 +28,6 @@ vi.mock("../src/features/presentation-workshop/api", () => ({
   saveProject: vi.fn(),
   createProject: vi.fn(),
 }));
-vi.mock("@platform/sync/resourceBroadcast", () => ({
-  publishResourceRevision: vi.fn(),
-}));
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 type Props = ComponentProps<typeof SlideCanvas>;
 let host: HTMLDivElement, root: Root, props: Props;

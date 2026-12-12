@@ -8,7 +8,6 @@ import { usePresentationHistory } from "../src/features/presentation-workshop/us
 import type { Project } from "../src/features/presentation-workshop/types";
 vi.mock("../src/features/presentation-workshop/SlideSurface", () => ({ SlidePreview: () => <span /> }));
 vi.mock("../src/features/presentation-workshop/api", () => ({ saveProject: vi.fn(), createProject: vi.fn() }));
-vi.mock("@platform/sync/resourceBroadcast", () => ({ publishResourceRevision: vi.fn() }));
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 const initial = {
   id: "history-fixture", revision: 1, title: "fixture",

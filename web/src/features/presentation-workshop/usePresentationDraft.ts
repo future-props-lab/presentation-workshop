@@ -1,7 +1,6 @@
 import {useEditorSave} from '@fpl/core-ui/lifecycle';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError } from "@platform/api/client";
-import { publishResourceRevision } from "@platform/sync/resourceBroadcast";
 import { createProject, saveProject, getProject } from "./api";
 import type { Draft, Project } from "./types";
 import {
@@ -124,11 +123,6 @@ export function usePresentationDraft(
           );
           saved.current = project;
           persisted.current = sent;
-          publishResourceRevision({
-            kind: "presentation-project",
-            id: initial.id,
-            revision: project.revision,
-          });
           if (alive.current) {
             callback.current(project);
             setState(generation.current === sent ? "saved" : "dirty");
@@ -252,11 +246,6 @@ export function usePresentationDraft(
       setState("saved");
       endGroup();
       callback.current(project);
-      publishResourceRevision({
-        kind: "presentation-project",
-        id: project.id,
-        revision: project.revision,
-      });
     },
     setComposition,
     endGroup,

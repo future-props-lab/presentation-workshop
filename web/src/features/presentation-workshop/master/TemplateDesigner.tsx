@@ -461,9 +461,7 @@ export function TemplateDesigner({
         )}
         {showAmadeus && (
           <AmadeusButton
-            className="btn"
-            source={{ application: "演示工坊", projectId: undefined }}
-          />
+            className="btn" />
         )}
       </header>
       {error && (

@@ -1,6 +1,9 @@
-import { PRESENTATION_WORKSHOP_DEFINITION } from "@features/applications";
+import {
+  PRESENTATION_WORKSHOP_DEFINITION,
+  type ApplicationDefinition,
+} from "@features/applications";
 import { Presentation, LayoutTemplate } from "lucide-react";
-import { defineApplicationModule } from "@features/applications";
+import type { WorkshopModule } from "@fpl/navigation";
 
 const definition = {
   definition: PRESENTATION_WORKSHOP_DEFINITION,
@@ -66,4 +69,6 @@ const definition = {
       })),
   },
 } as const;
-export const PRESENTATION_WORKSHOP_MODULE = defineApplicationModule(definition);
+
+export const PRESENTATION_WORKSHOP_MODULE =
+  definition satisfies WorkshopModule<ApplicationDefinition>;

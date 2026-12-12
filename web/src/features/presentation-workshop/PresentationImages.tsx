@@ -1,7 +1,4 @@
-import {
-  LibraryBrowser,
-  readLibraryFile,
-} from "@shared/ui/LibraryAttachmentPicker";
+import { LibraryBrowser } from "@shared/ui/LibraryAttachmentPicker";
 import { containDialogComposition } from "./dialogKeyboard";
 import { useState } from "react";
 import { X, Upload } from "lucide-react";
@@ -86,12 +83,12 @@ export function PresentationImages({
             projectId={projectId}
             accept="image/*"
             disabled={busy}
-            onSelect={async (items, signal) => {
+            onSelect={async (items, signal, readFile) => {
               const item = items[0];
               if (!item) return;
               if (item.source === "core") {
                 const upload = onChooseAttachment || onUpload;
-                const file = await readLibraryFile(item, signal);
+                const file = await readFile(item);
                 signal.throwIfAborted();
                 if (upload) await upload(file);
                 else {

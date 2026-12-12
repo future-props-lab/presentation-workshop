@@ -1,22 +1,20 @@
-import { useStudioSession } from "@app/StudioSession";
+import { useStudioSession } from "@app/StudioAuthGate";
 import { PresentationWorkshopRoute } from "@app/routing/PresentationWorkshopRoute";
 import type { WorkshopPage } from "@app/routes";
-import { RuntimeAccessProvider } from "@features/accounts";
 import {
   AmadeusPageProvider,
   AmadeusWorkspace,
 } from "@features/amadeus/PageProvider";
 import { PRESENTATION_WORKSHOP_MODULE as presentation } from "@features/presentation-workshop/module";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
-import { NavigationProtection, useNavigationGuardRegistration } from "@fpl/navigation";
+import { useWorkshopNavigation, NavigationProtection, useNavigationGuardRegistration } from "@fpl/navigation";
 import { ApplicationUpdate } from "./ApplicationUpdate";
-import { useWorkshopNavigation } from "@app/routing/useWorkshopNavigation";
 import { ApplicationPage } from "@app/layout/ApplicationPage";
 
 function PresentationWorkspace() {
   const writable = useAccountPermission("content.write");
   const registerNavigationGuard = useNavigationGuardRegistration();
-  const { route, navigate } = useWorkshopNavigation(presentation);
+  const { route, navigate } = useWorkshopNavigation(presentation, "/v1/app/core?target=home");
   if (!route)
     return (
       <section className="independent-not-found">
@@ -39,23 +37,21 @@ export default function PresentationApplication() {
   const session = useStudioSession();
   const assistantOnly = location.pathname.replace(/\/+$/, "") === "/amadeus";
   return (
-    <RuntimeAccessProvider>
-      <AmadeusPageProvider
-        key={session.me.user.id}
-        session={session}
-        workspaceOnly={assistantOnly}
-      >
-        <NavigationProtection>
-          <ApplicationUpdate />
-          {assistantOnly ? (
-            <AmadeusWorkspace session={session} />
-          ) : (
-            <ApplicationPage>
-              <PresentationWorkspace />
-            </ApplicationPage>
-          )}
-        </NavigationProtection>
-      </AmadeusPageProvider>
-    </RuntimeAccessProvider>
+    <AmadeusPageProvider
+      key={session.me.user.id}
+      session={session}
+      workspaceOnly={assistantOnly}
+    >
+      <NavigationProtection>
+        <ApplicationUpdate />
+        {assistantOnly ? (
+          <AmadeusWorkspace session={session} />
+        ) : (
+          <ApplicationPage>
+            <PresentationWorkspace />
+          </ApplicationPage>
+        )}
+      </NavigationProtection>
+    </AmadeusPageProvider>
   );
 }

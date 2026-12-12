@@ -21,7 +21,6 @@ import { layouts } from "./templates";
 import type { SlideElement } from "./types";
 
 export function PresentationToolbar({
-  projectId,
   readOnly,
   canAdd,
   canUndo,
@@ -46,7 +45,6 @@ export function PresentationToolbar({
   infoAction,
   sceneActions = [],
 }: {
-  projectId?: string;
   readOnly: boolean;
   canAdd: boolean;
   canUndo: boolean;
@@ -79,9 +77,7 @@ export function PresentationToolbar({
       aria-label="幻灯片工具栏"
     >
       <AmadeusButton
-        className="btn"
-        source={{ application: "演示工坊", projectId }}
-      />
+        className="btn" />
       <div className="presentation-toolbar-group presentation-split-button">
         <button
           className="btn"

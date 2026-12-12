@@ -153,7 +153,6 @@ export function PresentationEditor(props: EditorProps) {
         />
         <main className="presentation-center">
           <PresentationToolbar
-            projectId={props.initial.id}
             readOnly={readOnly || !!cropSession}
             canAdd={draft.draft.document.slides.length < 100}
             canUndo={!commands.get("undo").disabled}
