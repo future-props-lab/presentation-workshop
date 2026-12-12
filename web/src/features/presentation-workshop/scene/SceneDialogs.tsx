@@ -1,4 +1,4 @@
-import { useTransferProgress } from "@platform/api/useTransferProgress";
+import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { containDialogComposition } from "../dialogKeyboard";
 import { useState } from "react";

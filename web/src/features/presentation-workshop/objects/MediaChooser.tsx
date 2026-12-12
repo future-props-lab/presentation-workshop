@@ -2,7 +2,7 @@ import {
   ProductFilePicker,
   readLibraryFile,
 } from "@shared/ui/LibraryAttachmentPicker";
-import { useTransferProgress } from "@platform/api/useTransferProgress";
+import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useEffect, useRef, useState } from "react";

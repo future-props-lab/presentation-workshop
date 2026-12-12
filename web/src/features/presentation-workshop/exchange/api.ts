@@ -1,6 +1,5 @@
-import { createUploadTransfer } from "@platform/api/transfer";
-import { transferFetch, type TransferOptions } from "@platform/api/transfer";
-import { api, unwrap } from "@platform/api/client";
+import type { TransferOptions } from "@fpl/transfer";
+import { api, createUploadTransfer, transferFetch, unwrap } from "@platform/api/client";
 const serialize = (body: unknown) => {
   const values = body as { upload: File; allow_lossy?: boolean };
   const form = new FormData();
