@@ -93,8 +93,7 @@ func definition() apphost.Definition {
 		(httpapi.Projects{Store: store, Transfer: transfer.New(store, codec)}).Install(mux)
 		(httpapi.FileBrowser{Store: store}).Install(mux)
 		(assetapi.Library{Store: files}).Install(mux)
-		imageEngine := mediarender.PythonEngine{Python: os.Getenv("FPL_MEDIA_ENGINE_PYTHON"), Script: os.Getenv("FPL_MEDIA_ENGINE_SCRIPT")}
-		(assetapi.Content{Store: files, Renderer: mediarender.NewWithVideo(imageEngine, mediarender.VideoEngine{FFmpeg: filepath.Join(os.Getenv("FPL_MEDIA_ENGINE_TOOL_DIRECTORY"), "ffmpeg"), Encoder: imageEngine})}).Install(mux)
+		(assetapi.Content{Store: files, Renderer: mediarender.FromEnvironment(os.Getenv)}).Install(mux)
 		if err := httpapi.InstallAssistantOperations(mux, runtime.Peers); err != nil {
 			return nil, nil, errors.Join(err, closeApplication())
 		}

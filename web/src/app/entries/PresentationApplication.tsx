@@ -1,20 +1,18 @@
 import { useStudioSession } from "@app/StudioAuthGate";
 import { PresentationWorkshopRoute } from "@app/routing/PresentationWorkshopRoute";
 import type { WorkshopPage } from "@app/routes";
-import {
-  AmadeusPageProvider,
-  AmadeusWorkspace,
-} from "@features/amadeus/PageProvider";
+import { WorkshopAssistant } from "@fpl/assistant-runtime/workshop-entry";
+import * as assistantLayout from "@features/amadeus/PageProvider";
 import { PRESENTATION_WORKSHOP_MODULE as presentation } from "@features/presentation-workshop/module";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
-import { useWorkshopNavigation, NavigationProtection, useNavigationGuardRegistration } from "@fpl/navigation";
+import { useWorkshopNavigation, useNavigationGuardRegistration } from "@fpl/navigation";
 import { ApplicationUpdate } from "./ApplicationUpdate";
 import { ApplicationPage } from "@app/layout/ApplicationPage";
 
 function PresentationWorkspace() {
   const writable = useAccountPermission("content.write");
   const registerNavigationGuard = useNavigationGuardRegistration();
-  const { route, navigate } = useWorkshopNavigation(presentation, "/v1/app/core?target=home");
+  const { route, navigate } = useWorkshopNavigation(presentation);
   if (!route)
     return (
       <section className="independent-not-found">
@@ -35,23 +33,15 @@ function PresentationWorkspace() {
 
 export default function PresentationApplication() {
   const session = useStudioSession();
-  const assistantOnly = location.pathname.replace(/\/+$/, "") === "/amadeus";
   return (
-    <AmadeusPageProvider
-      key={session.me.user.id}
+    <WorkshopAssistant
+      layout={assistantLayout}
       session={session}
-      workspaceOnly={assistantOnly}
+      update={<ApplicationUpdate />}
     >
-      <NavigationProtection>
-        <ApplicationUpdate />
-        {assistantOnly ? (
-          <AmadeusWorkspace session={session} />
-        ) : (
-          <ApplicationPage>
-            <PresentationWorkspace />
-          </ApplicationPage>
-        )}
-      </NavigationProtection>
-    </AmadeusPageProvider>
+      <ApplicationPage>
+        <PresentationWorkspace />
+      </ApplicationPage>
+    </WorkshopAssistant>
   );
 }

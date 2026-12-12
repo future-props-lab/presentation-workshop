@@ -3,13 +3,13 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { beforeEach, afterEach, it, expect, vi } from "vitest";
 import { useAssistantSplitMinimum } from "@fpl/assistant-runtime/page-layout";
+import { WorkshopAssistant } from "@fpl/assistant-runtime/workshop-entry";
 import { useAssistantElements } from "@fpl/assistant-runtime/elements";
 import { amadeusTabKey } from "@fpl/assistant-runtime";
 import type { AccountSessionContext } from "@features/accounts";
-import {
-  AmadeusPageProvider,
-  AmadeusWorkspace,
-} from "@features/amadeus/PageProvider";
+import * as layout from "@features/amadeus/PageProvider";
+import { AmadeusButton } from "@platform/AmadeusButton";
+import { AccountAccessProvider } from "@platform/auth/AccountAccess";
 import { useAmadeusBridge } from "@features/amadeus/PageContext";
 
 vi.mock("@features/amadeus/Window", () => ({
@@ -70,13 +70,13 @@ async function render(owner: string, workspaceOnly = false, minimum?: number) {
   const session = { me: { user: { id: owner } } } as AccountSessionContext;
   await act(async () =>
     root.render(
-      <AmadeusPageProvider session={session} workspaceOnly={workspaceOnly}>
+      <layout.AmadeusPageProvider session={session} workspaceOnly={workspaceOnly}>
         {workspaceOnly ? (
-          <AmadeusWorkspace session={session} />
+          <layout.AmadeusWorkspace session={session} />
         ) : (
           <Page minimum={minimum} />
         )}
-      </AmadeusPageProvider>,
+      </layout.AmadeusPageProvider>,
     ),
   );
 }
@@ -108,6 +108,47 @@ afterEach(() => {
   document.body.replaceChildren();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+});
+
+it("opens the permitted editor pane without replacing the draft and selects only the standalone route", async () => {
+  const previous = location.href;
+  const open = vi.spyOn(window, "open");
+  const session = { me: { user: { id: "A" } } } as AccountSessionContext;
+  const show = (permissions: string[]) =>
+    act(async () =>
+      root.render(
+        <AccountAccessProvider userId="A" permissions={permissions}>
+          <WorkshopAssistant layout={layout} session={session} update={<div id="update" />}>
+            <input aria-label="draft" />
+            <AmadeusButton className="toolbar-assistant" />
+          </WorkshopAssistant>
+        </AccountAccessProvider>,
+      ),
+    );
+  try {
+    history.replaceState(null, "", "/amadeus/child?conversation=test");
+    await show([]);
+    expect(document.querySelector(".toolbar-assistant")).toBeNull();
+    await show(["content.read"]);
+    const draft = document.querySelector<HTMLInputElement>('[aria-label="draft"]')!;
+    draft.value = "pending";
+    await act(async () => document.querySelector<HTMLButtonElement>(".toolbar-assistant")!.click());
+    expect(pane()).not.toBeNull();
+    expect(document.querySelector('[aria-label="draft"]')).toBe(draft);
+    expect(draft.value).toBe("pending");
+    expect(open).not.toHaveBeenCalled();
+    expect(location.pathname).toBe("/amadeus/child");
+    for (const path of ["/amadeus", "/amadeus/?conversation=test"]) {
+      history.replaceState(null, "", path);
+      await show(["content.read"]);
+      expect(document.querySelector('[data-standalone="true"]')).not.toBeNull();
+      expect(document.querySelector("#update")).not.toBeNull();
+      expect(document.querySelector('[aria-label="draft"]')).toBeNull();
+      expect(pane()).toBeNull();
+    }
+  } finally {
+    history.replaceState(null, "", previous);
+  }
 });
 
 it("never persists the previous account's open pane or size under another owner", async () => {
