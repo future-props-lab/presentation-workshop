@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { keepPickerEscapeLocal } from "@shared/ui/pickerKeyboard";
+import { keepPickerEscapeLocal } from "@fpl/controls/picker-keyboard";
 
 /** Radix handles Escape at document capture, before the nested control can close. */
 export function keepDialogEscapeLocal(event: KeyboardEvent) {
