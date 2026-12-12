@@ -2,7 +2,7 @@ import { LoadingState } from "@shared/ui/LoadingState";
 import { keepDialogEscapeLocal, useDialogReturnFocus } from "../dialogKeyboard";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomColorPicker } from "@fpl/controls";
 import type { SlideElement } from "../types";
 import { TableEditor } from "./TableEditor";
 import { ChartEditor } from "./ChartEditor";

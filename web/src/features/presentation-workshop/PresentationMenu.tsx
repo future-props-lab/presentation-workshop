@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useSelectPopover } from "@shared/ui/useSelectPopover";
+import { useSelectPopover } from "@fpl/controls";
 
 export type PresentationAction = {
   label: string;

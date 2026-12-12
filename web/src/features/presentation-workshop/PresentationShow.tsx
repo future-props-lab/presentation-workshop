@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
+import { useDrawerFocus } from "@fpl/controls";
 import { SlideSurface, SlidePreview } from "./SlideSurface";
 import { animationGroups } from "./playback/animationModel";
 import { useSlideAnimations } from "./playback/useSlideAnimations";

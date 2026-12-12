@@ -8,8 +8,7 @@ import {
   Layers,
 } from "lucide-react";
 import { PresentationMenu } from "./PresentationMenu";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 import { SelectionTextTools } from "./SelectionTextTools";
 import { SelectionMediaTools, type MediaActions } from "./SelectionMediaTools";
 import {

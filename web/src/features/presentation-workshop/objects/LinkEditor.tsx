@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import type { Slide, SlideElement } from "../types";
 export function LinkEditor({
   element,

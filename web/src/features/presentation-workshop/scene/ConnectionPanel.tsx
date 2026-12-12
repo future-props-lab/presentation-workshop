@@ -6,8 +6,7 @@ import {
   ArrowDownToLine,
   SendToBack,
 } from "lucide-react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomSelect, CustomColorPicker } from "@fpl/controls";
 import type { Slide } from "../types";
 import type { Connection } from "./model";
 import { NumberField } from "../PresentationNumberField";

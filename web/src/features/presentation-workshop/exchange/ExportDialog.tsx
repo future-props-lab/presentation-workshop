@@ -6,7 +6,7 @@ import { keepDialogEscapeLocal, useDialogReturnFocus } from "../dialogKeyboard";
 import { issueText } from "./issueText";
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { download, exportProject } from "../api";
 import type { Project } from "../types";
 import { exportFile, previewExport } from "./api";

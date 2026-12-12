@@ -1,4 +1,4 @@
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { NumberField } from "../PresentationNumberField";
 import { newId } from "../templates";
 import type { Slide } from "../types";

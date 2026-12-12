@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Shapes, Search, Upload, X } from "lucide-react";
-import { useSelectPopover } from "@shared/ui/useSelectPopover";
+import { useSelectPopover } from "@fpl/controls";
 import { shapeCatalog } from "./shapeCatalog";
 import { iconCatalog, iconSource } from "./iconCatalog";
 import { PresentationShape } from "./PresentationShape";

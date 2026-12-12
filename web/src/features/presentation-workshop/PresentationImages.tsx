@@ -5,7 +5,7 @@ import {
 import { containDialogComposition } from "./dialogKeyboard";
 import { useState } from "react";
 import { X, Upload } from "lucide-react";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
+import { useDrawerFocus } from "@fpl/controls";
 import { uploadImage } from "./api";
 import { SvgImport } from "./SvgImport";
 

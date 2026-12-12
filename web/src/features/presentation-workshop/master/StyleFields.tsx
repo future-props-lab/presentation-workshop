@@ -1,4 +1,4 @@
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomColorPicker } from "@fpl/controls";
 export function Numeric({
   label,
   value,

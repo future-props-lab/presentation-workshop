@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { X, LayoutTemplate } from "lucide-react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
+import { CustomSelect, useDrawerFocus, TextInputDialog } from "@fpl/controls";
 import { SlidePreview } from "../SlideSurface";
 import { presentationKeys } from "../queryKeys";
 import { newId, newSlide } from "../templates";

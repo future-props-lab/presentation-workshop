@@ -1,6 +1,6 @@
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useEffect, useState } from "react";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomColorPicker } from "@fpl/controls";
 import { NumberField } from "./PresentationNumberField";
 import { imageBlob, previewSvg } from "./api";
 import type { SlideElement } from "./types";

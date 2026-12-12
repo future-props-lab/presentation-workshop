@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { cropGesture } from "./cropGeometry";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { Check, X } from "lucide-react";
 import type { CropSession } from "./useImageCrop";
 import type { SlideElement } from "./types";

@@ -1,5 +1,4 @@
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 import { NumberField } from "./PresentationNumberField";
 import type { SlideElement } from "./types";
 

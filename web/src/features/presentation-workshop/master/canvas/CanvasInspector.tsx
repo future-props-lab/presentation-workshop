@@ -1,4 +1,4 @@
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { Numeric, Color } from "../StyleFields";
 import { TemplateSlotEditor } from "../TemplateSlotEditor";
 import { pageTypes, type Definition, type PageType, type Slot } from "../model";

@@ -1,8 +1,7 @@
 import { containDialogComposition } from "./dialogKeyboard";
 import { useState } from "react";
 import { X } from "lucide-react";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
+import { CustomColorPicker, useDrawerFocus } from "@fpl/controls";
 import { SlidePreview } from "./SlideSurface";
 import { applySlideTheme, themeMapping, slideTheme } from "./slideTheme";
 import type { PageSize, Slide } from "./types";

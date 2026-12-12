@@ -8,6 +8,9 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fpl/account-ui": "file:../.runtime/core-source/packages/js/design/account-ui",
+    "@fpl/assistant-runtime": "file:../.runtime/core-source/packages/js/design/assistant-runtime",
+    "@fpl/controls": "file:../.runtime/core-source/packages/js/design/controls",
     "@fpl/navigation": "file:../.runtime/core-source/packages/js/design/navigation",
     "@antv/infographic": "0.2.20",
     "@mathjax/src": "4.1.3",

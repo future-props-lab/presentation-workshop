@@ -1,6 +1,5 @@
 import type { Editor } from "@tiptap/react";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 import { PresentationMenu } from "./PresentationMenu";
 import { useSelectionFormat } from "./useSelectionFormat";
 import type { SlideElement, TextRun } from "./types";

@@ -6,7 +6,7 @@ import { Numeric, Color } from "./StyleFields";
 import { TemplateSlotEditor } from "./TemplateSlotEditor";
 import { PresentationImages } from "../PresentationImages";
 import { useEffect, useRef, useState } from "react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { uploadImage } from "../api";
 import { newId } from "../templates";
 import { pageTypes, type Definition, type Fixed, type PageType } from "./model";

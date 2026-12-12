@@ -11,8 +11,7 @@ import {
   Trash2,
   MoreHorizontal,
 } from "lucide-react";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
+import { TextInputDialog, ConfirmDialog } from "@fpl/controls";
 import {
   WorkshopAppChrome,
   WorkshopSearch,

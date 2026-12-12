@@ -1,5 +1,5 @@
 import { AlignLeft, AlignCenter, AlignRight, Bold } from "lucide-react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { Numeric, Color } from "./StyleFields";
 import type { Slot } from "./model";
 export function TemplateSlotEditor({

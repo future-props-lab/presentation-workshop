@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { SlidePreview } from "../SlideSurface";
 import type { PresentationSession } from "../editor/usePresentationSession";
 import { applyChange, previewChange } from "./api";

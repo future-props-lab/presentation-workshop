@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomSelect, CustomColorPicker } from "@fpl/controls";
 import { NumberField } from "../PresentationNumberField";
 import { MediaChooser } from "./MediaChooser";
 import { defaultPaint, type Paint } from "./paintStyle";

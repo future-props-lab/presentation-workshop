@@ -2,7 +2,7 @@ import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { containDialogComposition } from "./dialogKeyboard";
 import { X, Download } from "lucide-react";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
+import { useDrawerFocus } from "@fpl/controls";
 import { useApiBlobUrl } from "@platform/api/useApiBlobUrl";
 export function MediaPreview({
   id,

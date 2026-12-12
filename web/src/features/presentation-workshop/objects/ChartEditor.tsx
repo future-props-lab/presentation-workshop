@@ -1,5 +1,4 @@
-import { CustomSelect } from "@shared/ui/CustomSelect";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomSelect, CustomColorPicker } from "@fpl/controls";
 import type { SlideElement } from "../types";
 type Chart = NonNullable<SlideElement["chart"]>;
 export function ChartEditor({

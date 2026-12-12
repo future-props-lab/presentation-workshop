@@ -12,7 +12,7 @@ import {
 import { listProjects, createProject } from "../api";
 import { presentationKeys } from "../queryKeys";
 import { relativeTime } from "@shared/lib/date";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
+import { TextInputDialog } from "@fpl/controls";
 import "../presentation-canvas.css";
 import hero from "./assets/hero.png";
 import { newDeck } from "../templates";

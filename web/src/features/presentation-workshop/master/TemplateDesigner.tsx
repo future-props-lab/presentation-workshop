@@ -24,9 +24,8 @@ import {
   Plus,
   Cable,
 } from "lucide-react";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
+import { ConfirmDialog, CustomSelect } from "@fpl/controls";
 import { useNavigationProtection } from "@fpl/navigation";
-import { CustomSelect } from "@shared/ui/CustomSelect";
 import { SlidePreview } from "../SlideSurface";
 import { SlideCanvas } from "../SlideCanvas";
 import { SelectionToolbar } from "../SelectionToolbar";

@@ -13,12 +13,11 @@ import {
 import { InspectorArrange } from "./InspectorArrange";
 import "./presentation-inspector.css";
 import type { Editor } from "@tiptap/react";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 import type { Slide, SlideElement } from "./types";
 import { NumberField } from "./PresentationNumberField";
 import { PresentationShapeSettings } from "./PresentationShapeSettings";
 import { useSelectionFormat } from "./useSelectionFormat";
-import { CustomSelect } from "@shared/ui/CustomSelect";
 import { listAttributes, listOptions, type ListType } from "./paragraphLists";
 
 const CodeHighlightDialog = lazy(() => import("./CodeHighlightDialog"));

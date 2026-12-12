@@ -8,7 +8,7 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { useSelectPopover } from "@shared/ui/useSelectPopover";
+import { useSelectPopover } from "@fpl/controls";
 import { MediaAppearance } from "./MediaAppearance";
 import type { SlideElement } from "./types";
 export type MediaActions = {
