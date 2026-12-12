@@ -74,7 +74,10 @@ export function useConnectionLabels({
     }
     return active;
   };
-  const cancel = () => clearDrag() || cancelEdit();
+  const cancel = (pointer?: number) =>
+    pointer === undefined
+      ? clearDrag() || cancelEdit()
+      : drag.current?.pointer === pointer && clearDrag();
   const context = useRef({ slide, selected, readOnly });
   context.current = { slide, selected, readOnly };
   useEffect(() => {

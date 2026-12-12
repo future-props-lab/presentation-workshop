@@ -304,7 +304,8 @@ export function useConnectionDrag({
     start,
     move,
     finish,
-    cancel: clear,
+    cancel: (pointer?: number) =>
+      (pointer === undefined || drag.current?.pointer === pointer) && clear(),
     active: () => !!drag.current,
     key,
   };
