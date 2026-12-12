@@ -3,7 +3,11 @@ import {
   ProjectCreateRecovery,
   useProjectHome,
 } from "@fpl/project-library/management";
-import { WorkshopHomeFrame, type CoreHomeProps } from "@fpl/core-ui";
+import {
+  WorkshopHomeFrame,
+  WorkshopHomeRecent,
+  type CoreHomeProps,
+} from "@fpl/core-ui";
 import { AccountAccessProvider } from "@platform/auth/AccountAccess";
 import {
   ArrowRight,
@@ -109,95 +113,64 @@ function HomeContent({
             {error}
           </p>
         )}
-        <section
-          className="workshop-home-frame__recent"
-          aria-labelledby="home-recent-heading"
+        <WorkshopHomeRecent
+          label="文稿"
+          href="/apps/presentation-workshop"
+          status={projects.status}
+          onRetry={() => void projects.refetch()}
+          emptyTitle="这里将展示你的创作项目"
+          emptyDescription={
+            writable
+              ? "从上方开始，留下你的第一份创作。"
+              : "可以访问的内容会显示在这里。"
+          }
         >
-          <div className="workshop-home-frame__section-heading">
-            <h2 id="home-recent-heading">最近文稿</h2>
-            <a href="/apps/presentation-workshop">
-              全部文稿
-              <ArrowRight aria-hidden />
-            </a>
-          </div>
-          {projects.isError && (
-            <div className="workshop-home-frame__notice" role="alert">
-              <span>暂时无法读取最近文稿</span>
-              <button onClick={() => void projects.refetch()}>重新加载</button>
-            </div>
-          )}
-          {projects.isPending ? (
-            <div
-              className="workshop-home-frame__grid"
-              aria-label="正在读取项目"
-              aria-busy="true"
+          {recent.map((project) => (
+            <article
+              className="workshop-home-frame__project"
+              key={project.id}
             >
-              {[0, 1, 2].map((i) => (
-                <div className="workshop-home-frame__skeleton" key={i} />
-              ))}
-            </div>
-          ) : recent.length ? (
-            <div className="workshop-home-frame__grid">
-              {recent.map((project) => (
-                <article
-                  className="workshop-home-frame__project"
-                  key={project.id}
-                >
-                  <button
-                    className="workshop-home-frame__cover"
-                    aria-label={`打开 ${project.title}`}
-                    onClick={() =>
-                      window.location.assign(
-                        `/apps/presentation-workshop/projects/${encodeURIComponent(project.id)}`,
-                      )
-                    }
-                  >
-                    <SlidePreview
-                      slide={project.first_slide}
-                      size={{ width: project.width, height: project.height }}
-                    />
-                  </button>
-                  <div className="workshop-home-frame__project-copy">
-                    <div>
-                      <h3>
-                        <a
-                          href={`/apps/presentation-workshop/projects/${encodeURIComponent(project.id)}`}
-                        >
-                          {project.title}
-                        </a>
-                      </h3>
-                      <p className="workshop-home-frame__metadata">
-                        {project.slide_count} 页
-                      </p>
-                      <time dateTime={project.updated_at}>
-                        {relativeTime(project.updated_at)}
-                      </time>
-                    </div>
+              <button
+                className="workshop-home-frame__cover"
+                aria-label={`打开 ${project.title}`}
+                onClick={() =>
+                  window.location.assign(
+                    `/apps/presentation-workshop/projects/${encodeURIComponent(project.id)}`,
+                  )
+                }
+              >
+                <SlidePreview
+                  slide={project.first_slide}
+                  size={{ width: project.width, height: project.height }}
+                />
+              </button>
+              <div className="workshop-home-frame__project-copy">
+                <div>
+                  <h3>
                     <a
-                      className="workshop-home-frame__continue"
                       href={`/apps/presentation-workshop/projects/${encodeURIComponent(project.id)}`}
                     >
-                      打开文稿
-                      <ArrowRight aria-hidden />
+                      {project.title}
                     </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            !projects.isError && (
-              <div className="workshop-home-frame__empty">
-                <FolderOpen aria-hidden />
-                <h3>这里将展示你的创作项目</h3>
-                <p>
-                  {writable
-                    ? "从上方开始，留下你的第一份创作。"
-                    : "可以访问的内容会显示在这里。"}
-                </p>
+                  </h3>
+                  <p className="workshop-home-frame__metadata">
+                    {project.slide_count} 页
+                  </p>
+                  <time dateTime={project.updated_at}>
+                    {relativeTime(project.updated_at)}
+                  </time>
+                </div>
+                <a
+                  className="workshop-home-frame__continue"
+                  href={`/apps/presentation-workshop/projects/${encodeURIComponent(project.id)}`}
+                >
+                  打开文稿
+                  <ArrowRight aria-hidden />
+                </a>
               </div>
-            )
-          )}
-        </section>
+            </article>
+          ))}
+        </WorkshopHomeRecent>
       </WorkshopHomeFrame>
       <TextInputDialog
         open={dialog}
