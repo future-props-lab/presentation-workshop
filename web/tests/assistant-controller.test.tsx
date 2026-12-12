@@ -32,7 +32,7 @@ vi.mock("@features/amadeus/useAppearance", () => ({
 vi.mock("@features/amadeus/ProjectPicker", () => ({
   ProjectPicker: () => null,
 }));
-vi.mock("@shared/lib/imageVariants", () => ({ imageVariants: {} }));
+vi.mock("@fpl/responsive-image/workshop-variants", () => ({ imageVariants: {} }));
 // Keep the real account window, execution hook, transport and application controller.
 vi.mock("@fpl/core-ui/assistant-ui", async (original) => ({
   ...(await original<typeof import("@fpl/core-ui/assistant-ui")>()),
