@@ -1,4 +1,4 @@
-import { WorkshopUtilities } from "@app/layout/StudioGlobalHeader";
+import { WorkshopUtilities } from "@fpl/theme/workshop-utilities";
 import { lazy } from "react";
 import { PRESENTATION_WORKSHOP_MODULE } from "@features/presentation-workshop/module";
 import { WorkshopShell } from "@app/layout/WorkshopShell";
