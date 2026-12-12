@@ -3,8 +3,10 @@ import { NAVIGATION_COMMITTED } from "@fpl/navigation";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
-import { AmadeusPageContext } from "../src/features/amadeus/PageContext";
-import { createPageBridge } from "../src/features/amadeus/pageBridge";
+import {
+  AmadeusPageContext,
+  createPageBridge,
+} from "../src/features/amadeus/PageContext";
 import { AmadeusSourceHost } from "../src/features/amadeus/SourceHost";
 import { subscribeAmadeusMutation } from "../src/platform/assistant";
 import type { Reference } from "@fpl/core-ui/assistant-model";

@@ -4,8 +4,10 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { AccountSessionContext } from "@features/accounts";
 import { AmadeusWindow } from "@features/amadeus/Window";
-import { AmadeusPageContext } from "@features/amadeus/PageContext";
-import { createPageBridge } from "@features/amadeus/pageBridge";
+import {
+  AmadeusPageContext,
+  createPageBridge,
+} from "@features/amadeus/PageContext";
 import type { useAmadeusController } from "@features/amadeus/useAmadeusController";
 import type { SavedQuestion } from "@fpl/core-ui/assistant-model";
 
@@ -32,7 +34,9 @@ vi.mock("@features/amadeus/useAppearance", () => ({
 vi.mock("@features/amadeus/ProjectPicker", () => ({
   ProjectPicker: () => null,
 }));
-vi.mock("@fpl/responsive-image/workshop-variants", () => ({ imageVariants: {} }));
+vi.mock("@fpl/responsive-image/workshop-variants", () => ({
+  imageVariants: {},
+}));
 // Keep the real account window, execution hook, transport and application controller.
 vi.mock("@fpl/core-ui/assistant-ui", async (original) => ({
   ...(await original<typeof import("@fpl/core-ui/assistant-ui")>()),
