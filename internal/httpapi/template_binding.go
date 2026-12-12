@@ -29,9 +29,11 @@ func (a Projects) installTemplateBinding(mux *http.ServeMux) {
 				}
 				jsonio.Write(w, 200, result)
 			} else {
-				operationID := operation(r)
-				w.Header().Set("X-FPL-Operation-ID", operationID)
-				result, err := a.Store.ApplyTemplate(r.Context(), p.OwnerID, r.PathValue("project"), operationID, body)
+				operationID, err := projectOperation(w, r)
+				if err != nil {
+					return err
+				}
+				result, err := a.Store.ApplyTemplate(r.Context(), p.OwnerID, r.PathValue("project"), operationID, body, p.Refresh)
 				if err != nil {
 					return err
 				}

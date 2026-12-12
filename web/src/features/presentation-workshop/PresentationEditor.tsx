@@ -116,6 +116,8 @@ export function PresentationEditor(props: EditorProps) {
 
       <EditorHeader session={session} readOnly={readOnly} onBack={onBack} />
       <EditorFeedback
+        projectId={props.initial.id}
+        readOnly={readOnly}
         error={session.error}
         draft={session.draft}
         report={session.report}

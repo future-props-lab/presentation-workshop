@@ -20,7 +20,7 @@ func TestPinnedTemplateSnapshotSurvivesLibraryDeletion(t *testing.T) {
 	if _, err := store.LibraryGet(ctx, "other-owner", "templates", template.ID); err == nil {
 		t.Fatal("foreign template read")
 	}
-	project, err := store.LibraryDocument(ctx, "owner", "templates", template.ID, "document-create", "Derived document", 0)
+	project, err := store.LibraryDocument(ctx, "owner", "templates", template.ID, "document-create", "Derived document", 0, allowProjectWrite)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -42,7 +42,7 @@ func TestPinnedTemplateSnapshotSurvivesLibraryDeletion(t *testing.T) {
 	if err != nil {
 		t.Fatal("snapshot depended on deleted template", err)
 	}
-	saved, err := store.Put(ctx, "owner", project.ID, "save-derived", current.Title, 0, current.Document)
+	saved, err := store.Put(ctx, "owner", project.ID, "save-derived", current.Title, 0, current.Document, allowProjectWrite)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,7 +67,7 @@ func TestLibraryRevisionIsolationAndExampleCopies(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	copy, err := store.LibraryDocument(ctx, "owner", "examples", example.ID, "copy-once", "Independent copy", 0)
+	copy, err := store.LibraryDocument(ctx, "owner", "examples", example.ID, "copy-once", "Independent copy", 0, allowProjectWrite)
 	if err != nil {
 		t.Fatal(err)
 	}

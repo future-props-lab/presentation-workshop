@@ -3,7 +3,7 @@ package storage
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
+	"errors"
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
@@ -57,7 +57,7 @@ func (s *Store) LibraryDelete(ctx context.Context, owner, kind, id, request stri
 	refRequest := uuid.NewSHA1(uuid.NameSpaceURL, []byte(scope.Kind+"\x00"+owner+"\x00"+id+"\x00"+request)).String()
 	p, err := s.References.Prepare(ctx, owner, assets.ReferenceChange{RequestID: refRequest, Kind: resourceKind, ResourceID: id, Expected: expected, Assets: []string{}})
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return err
 	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
@@ -80,29 +80,75 @@ func (s *Store) LibraryDelete(ctx context.Context, owner, kind, id, request stri
 		return operations.Record(ctx, tx, scope, map[string]bool{"deleted": true})
 	})
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return err
 	}
 	committed = true
 	return s.deliver(ctx, p)
 }
-func (s *Store) LibraryDocument(ctx context.Context, owner, kind, id, request, name string, expected int64) (Project, error) {
-	source, err := s.LibraryGet(ctx, owner, kind, id)
+func (s *Store) LibraryDocument(ctx context.Context, owner, kind, id, request, name string, expected int64, refresh func(context.Context) error) (Project, error) {
+	if err := title(name); err != nil {
+		return Project{}, err
+	}
+	// Bind the request to the user's input. Only a new request needs to load
+	// the source. The copy stays independent when that source changes or goes away.
+	hash, err := fingerprint(map[string]any{"kind": kind, "source": id, "revision": expected, "title": name})
 	if err != nil {
 		return Project{}, err
 	}
+	target := creationID(owner, request)
+	scope := operations.Scope{Owner: owner, Kind: "presentation-create", Resource: target, Request: request, Fingerprint: hash}
+	saved, err := writeProject(ctx, s, scope, refresh, replayProject, func() (projectChange[Project], error) {
+		doc, err := s.deriveDocument(ctx, owner, kind, id, name, expected)
+		if err != nil {
+			return projectChange[Project]{}, err
+		}
+		pin := func(tx *sql.Tx) error {
+			source, err := libraryLoad(ctx, tx, owner, kind, id)
+			if err != nil {
+				return err
+			}
+			if source.Revision != expected {
+				return fault.Revision(expected, source.Revision, source)
+			}
+			return nil
+		}
+		return s.planCreation(ctx, owner, target, name, doc, pin)
+	})
+	var problem *fault.Error
+	if !errors.As(err, &problem) || problem.Code != "idempotency_conflict" {
+		return saved, err
+	}
+	// Older versions fingerprinted the rendered document. Verify the original
+	// bytes under the old scheme only when the source revision still matches.
+	doc, loadErr := s.deriveDocument(ctx, owner, kind, id, name, expected)
+	if loadErr != nil {
+		return Project{}, err
+	}
+	raw, loadErr := doc.JSON()
+	if loadErr != nil {
+		return Project{}, err
+	}
+	return s.Create(ctx, owner, request, name, raw, refresh)
+}
+
+func (s *Store) deriveDocument(ctx context.Context, owner, kind, id, name string, expected int64) (document.Document, error) {
+	source, err := s.LibraryGet(ctx, owner, kind, id)
+	if err != nil {
+		return document.Document{}, err
+	}
 	if source.Revision != expected {
-		return Project{}, fault.Revision(expected, source.Revision, source)
+		return document.Document{}, fault.Revision(expected, source.Revision, source)
 	}
 	var doc document.Document
 	if kind == "templates" {
 		definition, err := document.NormalizeTemplate(source.Definition)
 		if err != nil {
-			return Project{}, err
+			return document.Document{}, err
 		}
 		doc, err = document.TemplateDocument(definition, source.Title)
 		if err != nil {
-			return Project{}, err
+			return document.Document{}, err
 		}
 		binding := doc.Value["template"].(map[string]any)
 		binding["template_id"] = source.ID
@@ -113,7 +159,7 @@ func (s *Store) LibraryDocument(ctx context.Context, owner, kind, id, request, n
 		if intValue(definition["version"]) == 2 {
 			page, err = document.DefaultPage(definition, "cover", "template-preview", &source.ID, source.Revision)
 			if err != nil {
-				return Project{}, err
+				return document.Document{}, err
 			}
 			slides[0] = page
 		}
@@ -121,12 +167,12 @@ func (s *Store) LibraryDocument(ctx context.Context, owner, kind, id, request, n
 	} else {
 		doc, err = document.Normalize(source.Document)
 		if err != nil {
-			return Project{}, err
+			return document.Document{}, err
 		}
 	}
 	raw, err := doc.JSON()
 	if err != nil {
-		return Project{}, err
+		return document.Document{}, err
 	}
-	return s.Create(ctx, owner, request, name, json.RawMessage(raw))
+	return document.Normalize(raw)
 }

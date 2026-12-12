@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  ProjectCreateRecovery,
+  useProjectHome,
+} from "@fpl/project-library/management";
 import { WorkshopHomeFrame, type CoreHomeProps } from "@fpl/core-ui";
 import { AccountAccessProvider } from "@platform/auth/AccountAccess";
 import {
@@ -9,7 +12,7 @@ import {
   Plus,
   Presentation,
 } from "lucide-react";
-import { listProjects, createProject } from "../api";
+import { listProjects, createProject, getProject } from "../api";
 import { presentationKeys } from "../queryKeys";
 import { relativeTime } from "@shared/lib/date";
 import { TextInputDialog } from "@fpl/controls";
@@ -18,28 +21,35 @@ import hero from "./assets/hero.png";
 import { newDeck } from "../templates";
 import { SlidePreview } from "../SlideSurface";
 
-function HomeContent({ mascot, account }: CoreHomeProps) {
-  const writable = account.permissions.includes("content.write");
-  const client = useQueryClient();
+function HomeContent({
+  mascot,
+  account,
+  writable,
+}: CoreHomeProps & { writable: boolean }) {
   const [error, setError] = useState("");
   const [dialog, setDialog] = useState(false);
-  const projects = useQuery({
+  const { projects, create } = useProjectHome({
+    owner: account.id,
+    enabled: writable,
     queryKey: presentationKeys.projects(),
-    queryFn: ({ signal }) => listProjects("", 0, signal),
-    refetchOnMount: "always",
-  });
-  const create = useMutation({
-    mutationFn: (value: string) =>
-      createProject({ title: value.trim(), document: newDeck("cover") }),
-    onSuccess: (project) => {
-      void client.invalidateQueries({ queryKey: presentationKeys.projects() });
-      window.location.assign(
-        `/apps/presentation-workshop/projects/${encodeURIComponent(project.id)}`,
-      );
+    listProjects: (signal) => listProjects("", 0, signal),
+    prepare: (value: string, operationId: string) => {
+      const body = { title: value.trim(), document: newDeck("cover") };
+      return () => createProject(body, operationId);
     },
+    reload: (id) => getProject(id),
+    onOpen: (id) =>
+      window.location.assign(
+        `/apps/presentation-workshop/projects/${encodeURIComponent(id)}`,
+      ),
     onError: (error) =>
       setError(error instanceof Error ? error.message : "创建失败，请重试。"),
+    onUnconfirmed: () => {
+      setDialog(false);
+      setError("");
+    },
   });
+  const blocked = create.isPending || create.needsReview;
   const recent = [...(projects.data?.items ?? [])]
     .sort(
       (a, b) =>
@@ -74,7 +84,7 @@ function HomeContent({ mascot, account }: CoreHomeProps) {
                 setError("");
                 setDialog(true);
               }}
-              disabled={create.isPending}
+              disabled={blocked}
             >
               <Plus aria-hidden />
               新建演示
@@ -93,6 +103,7 @@ function HomeContent({ mascot, account }: CoreHomeProps) {
         illustration={{ src: hero, alt: "演示工坊的创作场景插画" }}
         mascot={mascot}
       >
+        <ProjectCreateRecovery create={create} />
         {error && !dialog && (
           <p className="workshop-home-frame__notice" role="alert">
             {error}
@@ -196,26 +207,30 @@ function HomeContent({ mascot, account }: CoreHomeProps) {
         confirmLabel="创建并打开"
         maxLength={120}
         pending={create.isPending}
-        confirmDisabled={create.isPending}
+        confirmDisabled={blocked}
         error={error}
         onCancel={() => {
-          if (!create.isPending) setDialog(false);
+          if (!create.running()) setDialog(false);
         }}
         onConfirm={(value) => {
-          if (writable && value.trim() && !create.isPending)
-            create.mutate(value);
+          if (writable && value.trim() && !blocked) create.mutate(value);
         }}
       />
     </>
   );
 }
 export default function PresentationHome(props: CoreHomeProps) {
+  const writable = props.account.permissions.includes("content.write");
   return (
     <AccountAccessProvider
       userId={props.account.id}
       permissions={props.account.permissions}
     >
-      <HomeContent {...props} />
+      <HomeContent
+        key={`${props.account.id}:${writable}`}
+        {...props}
+        writable={writable}
+      />
     </AccountAccessProvider>
   );
 }

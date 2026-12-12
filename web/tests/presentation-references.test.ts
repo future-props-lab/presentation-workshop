@@ -1,11 +1,38 @@
-import {expect,it} from 'vitest';
-import {presentationAssetIds} from '../src/platform/presentationReferences';
-import type {Deck} from '../src/features/presentation-workshop/types';
-it('keeps archived slide images, video posters, paint and pinned/effective template references',()=>{
- const deck={slides:[{image_asset_id:'slide-image',reference:{asset_id:'archive'},background_style:{asset_id:'slide-background'},elements:[{kind:'video',asset_id:'video',media:{poster_asset_id:'poster'},paint:{asset_id:'paint'}}]}],template:{snapshot:{global_scene:{elements:[{asset_id:'global'}]},fixed:[{asset_id:'fixed'}],layouts:{cover:{background_asset_id:'pinned-background',scene:{elements:[{asset_id:'scene'}]},defaults:{elements:[{asset_id:'default'}]}}}}},template_overrides:{layouts:{cover:{background_asset_id:'effective-background'}}},metadata:{asset_id:'unrelated'}} as unknown as Deck;
- expect([...presentationAssetIds(deck)].sort()).toEqual(['archive','default','effective-background','fixed','global','paint','pinned-background','poster','scene','slide-background','slide-image','video']);
+// @vitest-environment jsdom
+import { expect, it, vi } from "vitest";
+import { fileBrowser } from "../src/platform/fileBrowser";
+
+const request = vi.hoisted(() => vi.fn());
+vi.mock("@platform/api/client", () => ({ requestApi: request }));
+
+it("uses the presentation service's current references without downloading the deck", async () => {
+  const { signal } = new AbortController();
+  request
+    .mockResolvedValueOnce(
+      Response.json({ asset_ids: ["archive", "cover", "cover"] }),
+    )
+    .mockImplementation(async () => new Response(null, { status: 206 }));
+  const page = await fileBrowser.browse({ projectId: "deck" }, signal);
+  expect(page.items.map((file) => file.id)).toEqual(["archive", "cover"]);
+  expect(request.mock.calls.map(([path]) => path)).toEqual([
+    "/v1/app/file-projects/deck/references",
+    "/v1/files/archive/content",
+    "/v1/files/cover/content",
+  ]);
+  expect(request.mock.calls.every(([, init]) => init.signal === signal)).toBe(
+    true,
+  );
 });
-it('does not publish dormant overrides after detaching a template',()=>{
- const deck={slides:[],template:null,template_overrides:{layouts:{cover:{background_asset_id:'inactive'}}}} as unknown as Deck;
- expect([...presentationAssetIds(deck)]).toEqual([]);
+
+it("does not fall back to the deck after access is revoked", async () => {
+  request
+    .mockReset()
+    .mockResolvedValueOnce(new Response(null, { status: 403 }));
+  await expect(fileBrowser.browse({ projectId: "private" })).rejects.toThrow(
+    "403",
+  );
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(request.mock.calls[0][0]).toBe(
+    "/v1/app/file-projects/private/references",
+  );
 });

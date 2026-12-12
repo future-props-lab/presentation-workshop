@@ -55,7 +55,7 @@ func TestNativeImportPublishesOriginalsAndOneProjectOnce(t *testing.T) {
 	results := make(chan Project, 10)
 	for range 10 {
 		workers.Go(func() {
-			result, err := store.Import(ctx, "owner", "once", parsed, false)
+			result, err := store.ImportAuthorized(ctx, "owner", "once", parsed, false, allowImport)
 			if err != nil {
 				t.Error(err)
 				return
@@ -74,6 +74,10 @@ func TestNativeImportPublishesOriginalsAndOneProjectOnce(t *testing.T) {
 	}
 	if result.ID == "" {
 		t.Fatal("no import completed")
+	}
+	deny := func() error { return fault.New(401, "unauthorized", "synthetic revoke") }
+	if saved, err := store.ImportAuthorized(ctx, "owner", "once", parsed, false, deny); err == nil || saved.ID != "" {
+		t.Fatal("file-backed receipt exposed after revocation")
 	}
 	id := importedAsset(t, result)
 	if id == "original" {
@@ -94,7 +98,7 @@ func TestNativeImportPublishesOriginalsAndOneProjectOnce(t *testing.T) {
 	if err := store.Assets.DeleteLibraryFile(ctx, "owner", id, 0); err == nil {
 		t.Fatal("imported original missing reference protection")
 	}
-	if err := store.Delete(ctx, "owner", result.ID, "delete-import", 0); err != nil {
+	if err := store.Delete(ctx, "owner", result.ID, "delete-import", 0, allowProjectWrite); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := store.Assets.Describe(ctx, "owner", id); err != nil {
@@ -108,7 +112,7 @@ func TestImportKnownCommitRecoversWithoutReparsingOrLosingOriginals(t *testing.T
 	if _, err := files.ExecContext(ctx, `CREATE TRIGGER synthetic_publish_unavailable BEFORE INSERT ON visual_assets BEGIN SELECT RAISE(ABORT,'synthetic unavailable'); END`); err != nil {
 		t.Fatal(err)
 	}
-	_, err := store.Import(ctx, "owner", "recover-once", parsed, false)
+	_, err := store.ImportAuthorized(ctx, "owner", "recover-once", parsed, false, allowImport)
 	if err == nil {
 		t.Fatal("unavailable asset publication reported success")
 	}
@@ -132,7 +136,7 @@ func TestImportKnownCommitRecoversWithoutReparsingOrLosingOriginals(t *testing.T
 	// Deliberately omit all candidate assets: a completed operation returns its
 	// stored result before re-entering parsing or staging.
 	replay := exchange.Parsed{SourceSHA: parsed.SourceSHA}
-	project, err := reopened.Import(ctx, "owner", "recover-once", replay, false)
+	project, err := reopened.ImportAuthorized(ctx, "owner", "recover-once", replay, false, allowImport)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -191,5 +195,22 @@ func TestInterruptedImportStagingIsAbortedUnderLifetimeLock(t *testing.T) {
 	_, err := store.Assets.SettlePresentationArchive(ctx, "owner", assets.ArchiveKey{BatchID: key.BatchID, SourceSHA: key.SourceSHA}, false, "")
 	if err != nil {
 		t.Fatal("recovery outcome lost", err)
+	}
+}
+
+func allowImport() error { return nil }
+
+func TestProjectCreationRequiresAuthorization(t *testing.T) {
+	store, db, _ := fixture(t)
+	ctx := context.Background()
+	if _, err := store.Create(ctx, "owner", "missing", "Synthetic", json.RawMessage(emptyDocument), nil); err == nil {
+		t.Fatal("creation without authorization")
+	}
+	if _, err := store.ImportAuthorized(ctx, "owner", "missing", parsedPackage(t), false, nil); err == nil {
+		t.Fatal("import without authorization")
+	}
+	var n int
+	if err := db.QueryRow("SELECT count(*) FROM project_operation_receipts").Scan(&n); err != nil || n != 0 {
+		t.Fatal("reserved without authorization", n, err)
 	}
 }

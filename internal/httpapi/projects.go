@@ -7,6 +7,7 @@ import (
 	"strconv"
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/presentation-workshop/internal/document"
@@ -37,6 +38,18 @@ func principal(r *http.Request, writing bool) (apphost.Principal, error) {
 	}
 	return p, nil
 }
+func projectOperation(w http.ResponseWriter, r *http.Request) (string, error) {
+	id, err := operations.ProjectRequestID(r.Header)
+	if err != nil {
+		return "", err
+	}
+	if id == "" {
+		id = uuid.NewString()
+	}
+	w.Header().Set("X-FPL-Operation-ID", id)
+	return id, nil
+}
+
 func operation(r *http.Request) string {
 	if id := r.Header.Get("X-FPL-Operation-ID"); id != "" {
 		return id
@@ -91,9 +104,11 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err != nil {
 			return err
 		}
-		id := operation(r)
-		w.Header().Set("X-FPL-Operation-ID", id)
-		out, err := a.Store.Create(r.Context(), p.OwnerID, id, in.Title, in.Document)
+		id, err := projectOperation(w, r)
+		if err != nil {
+			return err
+		}
+		out, err := a.Store.Create(r.Context(), p.OwnerID, id, in.Title, in.Document, p.Refresh)
 		if err != nil {
 			return err
 		}
@@ -128,9 +143,11 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if in.Expected == nil {
 			return fault.New(422, "validation_error", "需要文稿修订版本")
 		}
-		id := operation(r)
-		w.Header().Set("X-FPL-Operation-ID", id)
-		out, err := a.Store.Put(r.Context(), p.OwnerID, r.PathValue("project"), id, in.Title, int64(*in.Expected), in.Document)
+		id, err := projectOperation(w, r)
+		if err != nil {
+			return err
+		}
+		out, err := a.Store.Put(r.Context(), p.OwnerID, r.PathValue("project"), id, in.Title, int64(*in.Expected), in.Document, p.Refresh)
 		if err != nil {
 			return err
 		}
@@ -150,7 +167,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err != nil {
 			return err
 		}
-		out, err := a.Store.Edit(r.Context(), p.OwnerID, r.PathValue("project"), batch)
+		out, err := a.Store.Edit(r.Context(), p.OwnerID, r.PathValue("project"), batch, p.Refresh)
 		if err != nil {
 			return err
 		}
@@ -166,9 +183,11 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err != nil || expected < 0 {
 			return fault.New(422, "validation_error", "需要有效的文稿修订版本")
 		}
-		id := operation(r)
-		w.Header().Set("X-FPL-Operation-ID", id)
-		if err := a.Store.Delete(r.Context(), p.OwnerID, r.PathValue("project"), id, expected); err != nil {
+		id, err := projectOperation(w, r)
+		if err != nil {
+			return err
+		}
+		if err := a.Store.Delete(r.Context(), p.OwnerID, r.PathValue("project"), id, expected, p.Refresh); err != nil {
 			return err
 		}
 		jsonio.Write(w, 200, map[string]bool{"deleted": true})

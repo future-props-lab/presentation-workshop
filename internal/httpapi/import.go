@@ -72,8 +72,10 @@ func (a Projects) installImports(mux *http.ServeMux) {
 				jsonio.Write(w, 200, map[string]any{"title": parsed.Title, "document": parsed.Document, "issues": parsed.Issues, "preview_assets": previews})
 				return nil
 			}
-			request := operation(r)
-			w.Header().Set("X-FPL-Operation-ID", request)
+			request, err := projectOperation(w, r)
+			if err != nil {
+				return err
+			}
 			result, err := a.Transfer.Import(r.Context(), p.OwnerID, request, parsed, allowLossy, p.Refresh)
 			if err != nil {
 				return err

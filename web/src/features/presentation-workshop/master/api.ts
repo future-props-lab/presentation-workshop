@@ -75,6 +75,7 @@ export const fromTemplate = async (
   id: string,
   revision: number,
   title: string,
+  operationId?: string,
 ) =>
   unwrap(
     await api.POST(
@@ -82,6 +83,7 @@ export const fromTemplate = async (
       {
         params: { path: { template_id: id } },
         body: { title, expected_revision: revision },
+        headers: operationId ? { "X-FPL-Operation-ID": operationId } : undefined,
       },
     ),
   );
@@ -89,6 +91,7 @@ export const fromExample = async (
   id: string,
   revision: number,
   title: string,
+  operationId?: string,
 ) =>
   unwrap(
     await api.POST(
@@ -96,6 +99,7 @@ export const fromExample = async (
       {
         params: { path: { example_id: id } },
         body: { title, expected_revision: revision },
+        headers: operationId ? { "X-FPL-Operation-ID": operationId } : undefined,
       },
     ),
   );

@@ -20,8 +20,13 @@ export const getProject = async (id: string, signal?: AbortSignal) =>
       signal,
     }),
   );
-export const createProject = async (body: Draft) =>
-  unwrap(await api.POST("/v1/presentation-workshop/projects", { body }));
+export const createProject = async (body: Draft, operationId?: string) =>
+  unwrap(
+    await api.POST("/v1/presentation-workshop/projects", {
+      body,
+      headers: operationId ? { "X-FPL-Operation-ID": operationId } : undefined,
+    }),
+  );
 export const saveProject = async (id: string, body: Draft, revision: number) =>
   unwrap(
     await api.PUT("/v1/presentation-workshop/projects/{project_id}", {

@@ -43077,6 +43077,182 @@
         },
         "title": "WorkflowVideoParameters",
         "type": "object"
+      },
+      "ProjectAccessProblem": {
+        "type": "object",
+        "required": [
+          "code",
+          "detail"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          }
+        }
+      },
+      "ProjectWriteProblem": {
+        "type": "object",
+        "required": [
+          "code",
+          "detail",
+          "status"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "expected_revision": {
+            "type": "integer"
+          },
+          "current_revision": {
+            "type": "integer"
+          },
+          "current": {}
+        }
+      },
+      "FileProjectSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "FileProjectList": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileProjectSummary"
+            }
+          }
+        }
+      },
+      "FileProjectReferences": {
+        "type": "object",
+        "required": [
+          "asset_ids"
+        ],
+        "properties": {
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "responses": {
+      "ProjectSessionRequired": {
+        "description": "The current session is unavailable or expired.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProjectAccessProblem"
+            }
+          }
+        }
+      },
+      "ProjectWriteForbidden": {
+        "description": "This account cannot perform the requested operation.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProjectAccessProblem"
+            }
+          }
+        }
+      },
+      "ProjectWriteConflict": {
+        "description": "The expected revision or operation input changed. Check the current state before retrying.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProjectWriteProblem"
+            }
+          }
+        }
+      },
+      "ProjectReceiptGone": {
+        "description": "The original result expired or its project was deleted. Check the current list before starting a new operation.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProjectWriteProblem"
+            }
+          }
+        }
+      },
+      "ProjectWriteUnavailable": {
+        "description": "The write or its receipt could not be confirmed. Check the current state before retrying.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProjectWriteProblem"
+            }
+          }
+        }
+      },
+      "ProjectResourceNotFound": {
+        "description": "The project or a required source is unavailable to this account.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProjectWriteProblem"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "ProjectOperationID": {
+        "name": "X-FPL-Operation-ID",
+        "in": "header",
+        "required": false,
+        "description": "Supply one identifier per operation. After a lost response, reuse the original identifier and input. Read the latest state after a replay.",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "headers": {
+      "ProjectOperationID": {
+        "description": "The identifier used for this operation.",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "\\S"
+        }
       }
     }
   },
@@ -61137,6 +61313,9 @@
               "title": "Example Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectOperationID"
           }
         ],
         "requestBody": {
@@ -61158,17 +61337,47 @@
                 }
               }
             },
-            "description": "Successful Response"
+            "description": "Successful Response",
+            "headers": {
+              "X-FPL-Operation-ID": {
+                "$ref": "#/components/headers/ProjectOperationID"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/ProjectWriteForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/ProjectResourceNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/ProjectWriteConflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/ProjectReceiptGone"
           },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectWriteProblem"
+                    }
+                  ]
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "The request is invalid."
+          },
+          "503": {
+            "$ref": "#/components/responses/ProjectWriteUnavailable"
           }
         },
         "summary": "Create From Example",
@@ -61199,22 +61408,57 @@
                 }
               }
             },
-            "description": "Successful Response"
+            "description": "Successful Response",
+            "headers": {
+              "X-FPL-Operation-ID": {
+                "$ref": "#/components/headers/ProjectOperationID"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/ProjectWriteForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/ProjectResourceNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/ProjectWriteConflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/ProjectReceiptGone"
           },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectWriteProblem"
+                    }
+                  ]
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "The request is invalid."
+          },
+          "503": {
+            "$ref": "#/components/responses/ProjectWriteUnavailable"
           }
         },
         "summary": "Create Import",
         "tags": [
           "presentation-workshop"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectOperationID"
+          }
         ]
       }
     },
@@ -61387,22 +61631,54 @@
                 }
               }
             },
-            "description": "Successful Response"
+            "description": "Successful Response",
+            "headers": {
+              "X-FPL-Operation-ID": {
+                "$ref": "#/components/headers/ProjectOperationID"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/ProjectWriteForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/ProjectWriteConflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/ProjectReceiptGone"
           },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectWriteProblem"
+                    }
+                  ]
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "The request is invalid."
+          },
+          "503": {
+            "$ref": "#/components/responses/ProjectWriteUnavailable"
           }
         },
         "summary": "Create Project",
         "tags": [
           "presentation-workshop"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectOperationID"
+          }
         ]
       }
     },
@@ -61428,6 +61704,9 @@
               "title": "Expected Revision",
               "type": "integer"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectOperationID"
           }
         ],
         "responses": {
@@ -61443,17 +61722,47 @@
                 }
               }
             },
-            "description": "Successful Response"
+            "description": "Successful Response",
+            "headers": {
+              "X-FPL-Operation-ID": {
+                "$ref": "#/components/headers/ProjectOperationID"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/ProjectWriteForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/ProjectResourceNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/ProjectWriteConflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/ProjectReceiptGone"
           },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectWriteProblem"
+                    }
+                  ]
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "The request is invalid."
+          },
+          "503": {
+            "$ref": "#/components/responses/ProjectWriteUnavailable"
           }
         },
         "summary": "Delete Project",
@@ -61512,6 +61821,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectOperationID"
           }
         ],
         "requestBody": {
@@ -61533,17 +61845,47 @@
                 }
               }
             },
-            "description": "Successful Response"
+            "description": "Successful Response",
+            "headers": {
+              "X-FPL-Operation-ID": {
+                "$ref": "#/components/headers/ProjectOperationID"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/ProjectWriteForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/ProjectResourceNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/ProjectWriteConflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/ProjectReceiptGone"
           },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectWriteProblem"
+                    }
+                  ]
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "The request is invalid."
+          },
+          "503": {
+            "$ref": "#/components/responses/ProjectWriteUnavailable"
           }
         },
         "summary": "Put Project",
@@ -61764,15 +62106,40 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/ProjectWriteForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/ProjectResourceNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/ProjectWriteConflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/ProjectReceiptGone"
+          },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectWriteProblem"
+                    }
+                  ]
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "The request is invalid."
+          },
+          "503": {
+            "$ref": "#/components/responses/ProjectWriteUnavailable"
           }
         },
         "summary": "Apply Presentation Operations",
@@ -61793,6 +62160,9 @@
               "title": "Project Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectOperationID"
           }
         ],
         "requestBody": {
@@ -61814,17 +62184,47 @@
                 }
               }
             },
-            "description": "Successful Response"
+            "description": "Successful Response",
+            "headers": {
+              "X-FPL-Operation-ID": {
+                "$ref": "#/components/headers/ProjectOperationID"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/ProjectWriteForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/ProjectResourceNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/ProjectWriteConflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/ProjectReceiptGone"
           },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectWriteProblem"
+                    }
+                  ]
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "The request is invalid."
+          },
+          "503": {
+            "$ref": "#/components/responses/ProjectWriteUnavailable"
           }
         },
         "summary": "Apply Template Change",
@@ -62149,6 +62549,9 @@
               "title": "Template Id",
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ProjectOperationID"
           }
         ],
         "requestBody": {
@@ -62170,17 +62573,47 @@
                 }
               }
             },
-            "description": "Successful Response"
+            "description": "Successful Response",
+            "headers": {
+              "X-FPL-Operation-ID": {
+                "$ref": "#/components/headers/ProjectOperationID"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/ProjectWriteForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/ProjectResourceNotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/ProjectWriteConflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/ProjectReceiptGone"
           },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectWriteProblem"
+                    }
+                  ]
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "The request is invalid."
+          },
+          "503": {
+            "$ref": "#/components/responses/ProjectWriteUnavailable"
           }
         },
         "summary": "Create From Template",
@@ -73087,6 +73520,125 @@
         "summary": "Put Visual Storyboard",
         "tags": [
           "visual-workshop"
+        ]
+      }
+    },
+    "/v1/app/file-projects": {
+      "get": {
+        "operationId": "list_file_projects_v1_app_file_projects_get",
+        "summary": "List the active projects visible to the current account",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "List the active projects visible to the current account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileProjectList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "description": "This account cannot read this collection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccessProblem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The project directory or asset service is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccessProblem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/app/file-projects/{project}/references": {
+      "get": {
+        "operationId": "file_project_references_v1_app_file_projects__project__references_get",
+        "summary": "List distinct file identifiers referenced by the current project",
+        "tags": [
+          "files"
+        ],
+        "responses": {
+          "200": {
+            "description": "List distinct file identifiers referenced by the current project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileProjectReferences"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ProjectSessionRequired"
+          },
+          "403": {
+            "description": "This account cannot read this collection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccessProblem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The project directory or asset service is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccessProblem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The active project or a referenced asset is unavailable to this account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccessProblem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The stored project cannot be read as a current document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccessProblem"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         ]
       }
     }

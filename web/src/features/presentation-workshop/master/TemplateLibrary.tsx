@@ -1,3 +1,5 @@
+import { ProjectCreateRecovery } from "@fpl/project-library/management";
+import { usePresentationCreate } from "../usePresentationCreate";
 import type { ReactNode } from "react";
 import { LoadingState } from "@shared/ui/LoadingState";
 import {
@@ -7,7 +9,7 @@ import {
   previewPage,
   starterDocument,
 } from "./studioPreview";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, LayoutTemplate, Copy, Pencil, Trash2 } from "lucide-react";
 import { WorkshopAppChrome } from "@shared/ui/WorkshopAppChrome";
@@ -19,8 +21,6 @@ import { presentationKeys } from "../queryKeys";
 import {
   listTemplates,
   listExamples,
-  fromTemplate,
-  fromExample,
   removeTemplate,
   removeExample,
   importBundle,
@@ -68,6 +68,18 @@ export function TemplateLibrary({
     opener.current = document.activeElement as HTMLElement;
     setPreview(value);
   };
+  const { create, blocked, scope } = usePresentationCreate(
+    presentationKeys.templates,
+    !readOnly,
+    (project) => onOpen(project.id),
+    setError,
+  );
+  useLayoutEffect(() => {
+    setUse(null);
+    setRemove(null);
+    setStarter(false);
+    setError("");
+  }, [scope.owner, readOnly]);
   const running = useRef(false);
   const refresh = () =>
     cache.invalidateQueries({ queryKey: presentationKeys.all });
@@ -95,7 +107,11 @@ export function TemplateLibrary({
         actions={
           !readOnly ? (
             <>
-              <button className="btn" onClick={() => setStarter(true)}>
+              <button
+                className="btn"
+                disabled={busy || blocked}
+                onClick={() => setStarter(true)}
+              >
                 导入技术汇报入门包
               </button>
               <button
@@ -110,6 +126,7 @@ export function TemplateLibrary({
         }
       />
       <div className="presentation-library-content">
+        <ProjectCreateRecovery create={create} />
         {error && (
           <div role="alert" className="master-feedback">
             {error}
@@ -184,7 +201,7 @@ export function TemplateLibrary({
                       <div className="master-actions">
                         <button
                           className="btn"
-                          disabled={busy}
+                          disabled={busy || blocked}
                           onClick={() => onEdit(t.id)}
                         >
                           <Pencil size={14} />
@@ -194,7 +211,7 @@ export function TemplateLibrary({
                           <>
                             <button
                               className="btn btn-primary"
-                              disabled={busy}
+                              disabled={busy || blocked}
                               onClick={() =>
                                 setUse({ kind: "template", item: t })
                               }
@@ -204,7 +221,7 @@ export function TemplateLibrary({
                             <button
                               className="icon-btn"
                               aria-label={`删除模板 ${t.title}`}
-                              disabled={busy}
+                              disabled={busy || blocked}
                               onClick={() =>
                                 setRemove({ kind: "template", item: t })
                               }
@@ -281,7 +298,7 @@ export function TemplateLibrary({
                         <>
                           <button
                             className="btn btn-primary"
-                            disabled={busy}
+                            disabled={busy || blocked}
                             onClick={() => setUse({ kind: "example", item })}
                           >
                             基于示例新建
@@ -289,7 +306,7 @@ export function TemplateLibrary({
                           <button
                             className="icon-btn"
                             aria-label={`删除示例 ${item.title}`}
-                            disabled={busy}
+                            disabled={busy || blocked}
                             onClick={() => setRemove({ kind: "example", item })}
                           >
                             <Trash2 size={16} />
@@ -317,13 +334,14 @@ export function TemplateLibrary({
         maxLength={120}
         onCancel={() => setUse(null)}
         onConfirm={(title) => {
-          if (!use) return;
-          void perform(async () => {
-            const p = await (
-              use.kind === "template" ? fromTemplate : fromExample
-            )(use.item.id, use.item.revision, title);
-            setUse(null);
-            onOpen(p.id);
+          if (!use || readOnly || running.current || blocked) return;
+          setUse(null);
+          setError("");
+          create.mutate({
+            kind: use.kind,
+            id: use.item.id,
+            revision: use.item.revision,
+            title,
           });
         }}
       />

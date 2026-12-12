@@ -124,11 +124,6 @@ func (s *Store) ImportLibraryBundle(ctx context.Context, owner, request string, 
 		{"example", exampleID, "document", example.Title, example.Description, example.Document, exampleIDs},
 	}
 	prepared := []retention.Prepared{}
-	abort := func(cause error) {
-		for _, p := range prepared {
-			s.rollback(p, cause)
-		}
-	}
 	for _, record := range records {
 		refID := uuid.NewSHA1(uuid.NameSpaceURL, []byte("presentation-bundle-reference\x00"+owner+"\x00"+record.id+"\x00"+request)).String()
 		p, err := s.References.Prepare(ctx, owner, assets.ReferenceChange{RequestID: refID, Kind: record.kind, ResourceID: record.id, Expected: -1, Assets: record.ids})
@@ -137,7 +132,7 @@ func (s *Store) ImportLibraryBundle(ctx context.Context, owner, request string, 
 				return saved, replayError
 			}
 			prepared = append(prepared, p)
-			abort(err)
+			s.References.AbortOnError(err, prepared...)
 			return result, err
 		}
 		prepared = append(prepared, p)
@@ -172,7 +167,7 @@ func (s *Store) ImportLibraryBundle(ctx context.Context, owner, request string, 
 		return operations.Record(ctx, tx, scope, result)
 	})
 	if err != nil {
-		abort(err)
+		s.References.AbortOnError(err, prepared...)
 		return result, err
 	}
 	committed = true

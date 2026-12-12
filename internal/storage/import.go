@@ -48,10 +48,11 @@ func (s *Store) ValidateImportPreview(ctx context.Context, owner string, parsed 
 	return err
 }
 
-func (s *Store) Import(ctx context.Context, owner, request string, parsed exchange.Parsed, allowLossy bool) (result Project, err error) {
-	return s.ImportAuthorized(ctx, owner, request, parsed, allowLossy, nil)
-}
 func (s *Store) ImportAuthorized(ctx context.Context, owner, request string, parsed exchange.Parsed, allowLossy bool, authorize func() error) (result Project, err error) {
+	if authorize == nil {
+		return result, fault.New(503, "core_identity_unavailable", "文稿导入缺少当前账号授权")
+	}
+	refresh := func(context.Context) error { return authorize() }
 	select {
 	case s.importGate <- struct{}{}:
 		defer func() { <-s.importGate }()
@@ -71,7 +72,8 @@ func (s *Store) ImportAuthorized(ctx context.Context, owner, request string, par
 		return result, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "presentation-import", Resource: projectID, Request: request, Fingerprint: hash}
-	if saved, found, err := replay(ctx, s.db, scope); found || err != nil {
+	read := operations.AuthorizedReplay(ctx, scope, refresh, replayProject)
+	if saved, found, err := read(s.db); found || err != nil {
 		return saved, err
 	}
 	if err := operations.Reserve(ctx, s.db, scope); err != nil {
@@ -106,17 +108,26 @@ func (s *Store) ImportAuthorized(ctx context.Context, owner, request string, par
 		}
 		// No private files need two-store publication. The normal project operation
 		// already commits its document, reference outcome and creation receipt once.
-		if authorize != nil {
-			if err := authorize(); err != nil {
-				return result, err
-			}
-		}
-		result, err = s.Create(ctx, owner, "import-"+projectID, parsed.Title, raw)
+		result, err = s.Create(ctx, owner, "import-"+projectID, parsed.Title, raw, refresh)
 		if err != nil {
 			return result, err
 		}
-		err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error { return operations.Record(ctx, tx, scope, result) })
-		return result, err
+		err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
+			if err := requireProject(ctx, tx, owner, result.ID); err != nil {
+				return err
+			}
+			if err := operations.Record(ctx, tx, scope, result); err != nil {
+				return err
+			}
+			return authorize()
+		})
+		if err != nil {
+			return Project{}, err
+		}
+		if err := authorize(); err != nil {
+			return Project{}, err
+		}
+		return result, nil
 	}
 	state := ""
 	stamp := ""
@@ -140,7 +151,7 @@ func (s *Store) ImportAuthorized(ctx context.Context, owner, request string, par
 			return fault.New(409, "archive_pending", "同一文稿已在导入，请核对原导入回执")
 		}
 		stamp = now()
-		_, err = tx.ExecContext(ctx, "INSERT INTO presentation_import_batches(owner_user_id,batch_id,source_sha256,state,updated_at) VALUES(?,?,?,'staging',?)", owner, key.BatchID, key.SourceSHA, stamp)
+		err = operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO presentation_import_batches(owner_user_id,batch_id,source_sha256,state,updated_at) VALUES(?,?,?,'staging',?)", owner, key.BatchID, key.SourceSHA, stamp))
 		state = "staging"
 		return err
 	})
@@ -148,7 +159,13 @@ func (s *Store) ImportAuthorized(ctx context.Context, owner, request string, par
 		return result, err
 	}
 	if state == "commit" || state == "published" {
-		return s.deliverImport(ctx, owner, key)
+		// Finish an already durable decision even if the requester has
+		// since lost access. Only an authorized caller can read its result.
+		saved, err := s.deliverImport(ctx, owner, key)
+		if denied := authorize(); denied != nil {
+			return Project{}, denied
+		}
+		return saved, err
 	}
 	if state != "staging" {
 		return result, fault.New(409, "import_aborted", "原导入已终止，请保留文件并开始新的导入")
@@ -197,10 +214,8 @@ func (s *Store) ImportAuthorized(ctx context.Context, owner, request string, par
 	if _, err := s.Assets.SealPresentationArchive(ctx, owner, key, manifest); err != nil {
 		return result, err
 	}
-	if authorize != nil {
-		if err := authorize(); err != nil {
-			return result, err
-		}
+	if err := authorize(); err != nil {
+		return result, err
 	}
 	raw, err := imported.JSON()
 	if err != nil {
@@ -222,13 +237,19 @@ func (s *Store) ImportAuthorized(ctx context.Context, owner, request string, par
 		if current != "staging" {
 			return fault.New(409, "archive_pending", "归档源状态已变化")
 		}
-		_, err := tx.ExecContext(ctx, "UPDATE presentation_import_batches SET state='commit',manifest_sha256=?,result=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND state='staging'", digest, string(body), now(), owner, key.BatchID)
-		return err
+		if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE presentation_import_batches SET state='commit',manifest_sha256=?,result=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND state='staging'", digest, string(body), now(), owner, key.BatchID)); err != nil {
+			return err
+		}
+		return authorize()
 	})
 	if err != nil {
 		return result, err
 	}
-	return s.deliverImport(ctx, owner, key)
+	result, err = s.deliverImport(ctx, owner, key)
+	if denied := authorize(); denied != nil {
+		return Project{}, denied
+	}
+	return result, err
 }
 
 func (s *Store) abortImport(owner string, key assets.ArchiveKey) error {
@@ -275,6 +296,11 @@ func (s *Store) deliverImport(ctx context.Context, owner string, key assets.Arch
 		}
 	}
 	if state == "published" {
+		// A legacy source journal can predate project receipts. A completed
+		// publication does not prove the project is still available.
+		if err := requireProject(ctx, s.db, owner, result.ID); err != nil {
+			return Project{}, err
+		}
 		return result, nil
 	}
 	if state != "commit" && state != "abort" {
@@ -297,8 +323,7 @@ func (s *Store) deliverImport(ctx context.Context, owner string, key assets.Arch
 		target := "discarded"
 		if state == "commit" {
 			target = "published"
-			_, err := tx.ExecContext(ctx, "INSERT INTO presentation_projects(id,owner_user_id,title,document,revision,created_at,updated_at) VALUES(?,?,?,?,0,?,?)", result.ID, owner, result.Title, string(result.Document), result.CreatedAt, result.UpdatedAt)
-			if err != nil {
+			if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO presentation_projects(id,owner_user_id,title,document,revision,created_at,updated_at) VALUES(?,?,?,?,0,?,?)", result.ID, owner, result.Title, string(result.Document), result.CreatedAt, result.UpdatedAt)); err != nil {
 				return err
 			}
 			// New Go receipts are completed in this same publication transaction. Old
@@ -327,8 +352,7 @@ func (s *Store) deliverImport(ctx context.Context, owner string, key assets.Arch
 				}
 			}
 		}
-		_, err := tx.ExecContext(ctx, "UPDATE presentation_import_batches SET state=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND state=?", target, now(), owner, key.BatchID, state)
-		return err
+		return operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE presentation_import_batches SET state=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND state=?", target, now(), owner, key.BatchID, state))
 	})
 	return result, err
 }

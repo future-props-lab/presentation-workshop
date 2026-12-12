@@ -8,6 +8,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/retention"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/presentation-workshop/internal/document"
@@ -15,10 +16,11 @@ import (
 )
 
 type Store struct {
-	db         *sql.DB
-	Assets     *assets.Store
-	References *retention.Source
-	importGate chan struct{}
+	db            *sql.DB
+	Assets        *assets.Store
+	References    *retention.Source
+	importGate    chan struct{}
+	projectWrites operations.ProjectWrites
 }
 
 func New(db *sql.DB, files *assets.Store, refs *retention.Source) *Store {

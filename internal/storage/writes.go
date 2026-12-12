@@ -6,15 +6,11 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
-	"errors"
-	"time"
 
-	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/retention"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
-	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/presentation-workshop/internal/document"
 	"github.com/google/uuid"
 )
@@ -27,48 +23,23 @@ func fingerprint(value any) (string, error) {
 	sum := sha256.Sum256(raw)
 	return hex.EncodeToString(sum[:]), nil
 }
-func replay(ctx context.Context, q operations.Query, scope operations.Scope) (Project, bool, error) {
-	raw, found, err := operations.Lookup(ctx, q, scope)
-	var result Project
-	if err != nil || !found {
-		return result, found, err
-	}
-	err = json.Unmarshal(raw, &result)
-	if err == nil && result.ID == "" {
-		err = errors.New("原演示操作回执无效")
-	}
-	return result, true, err
-}
-func (s *Store) rollback(p retention.Prepared, err error) {
-	var uncertain *sqlite.CommitError
-	if errors.As(err, &uncertain) {
-		return
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-	if s.References.AbortAfterRollback(ctx, p) == nil {
-		_ = s.References.Deliver(ctx, p.Owner, p.RequestID)
-	}
-}
 func (s *Store) deliver(ctx context.Context, p retention.Prepared) error {
 	if err := s.References.Deliver(ctx, p.Owner, p.RequestID); err != nil {
 		return fault.New(503, "retention_unconfirmed", "文稿已保存，素材引用回执仍待核对；请读取原操作")
 	}
 	return nil
 }
-func (s *Store) Create(ctx context.Context, owner, request, name string, raw json.RawMessage) (Project, error) {
+func creationID(owner, request string) string {
+	return uuid.NewSHA1(uuid.NameSpaceURL, []byte("presentation-create\x00"+owner+"\x00"+request)).String()
+}
+
+func (s *Store) Create(ctx context.Context, owner, request, name string, raw json.RawMessage, refresh func(context.Context) error) (Project, error) {
 	var result Project
-	if s.References == nil {
-		return result, fault.New(503, "retention_unavailable", "素材引用协调器尚未连接")
-	}
 	if err := title(name); err != nil {
 		return result, err
 	}
 	doc, err := document.Normalize(raw)
 	if err != nil {
-		return result, err
-	}
-	if err := s.templateSources(ctx, owner, doc); err != nil {
 		return result, err
 	}
 	raw, err = doc.JSON()
@@ -79,49 +50,42 @@ func (s *Store) Create(ctx context.Context, owner, request, name string, raw jso
 	if err != nil {
 		return result, err
 	}
-	id := uuid.NewSHA1(uuid.NameSpaceURL, []byte("presentation-create\x00"+owner+"\x00"+request)).String()
+	id := creationID(owner, request)
 	scope := operations.Scope{Owner: owner, Kind: "presentation-create", Resource: id, Request: request, Fingerprint: hash}
-	if result, found, err := replay(ctx, s.db, scope); err != nil || found {
-		return result, err
+
+	return writeProject(ctx, s, scope, refresh, replayProject, func() (projectChange[Project], error) {
+		return s.planCreation(ctx, owner, id, name, doc, nil)
+	})
+}
+
+func (s *Store) planCreation(ctx context.Context, owner, id, name string, doc document.Document, pin func(*sql.Tx) error) (projectChange[Project], error) {
+	var empty projectChange[Project]
+	if err := s.templateSources(ctx, owner, doc); err != nil {
+		return empty, err
 	}
 	ids, err := s.validateAssets(ctx, owner, doc)
 	if err != nil {
-		return result, err
+		return empty, err
 	}
-	if err := operations.Reserve(ctx, s.db, scope); err != nil {
-		return result, err
-	}
-	p, err := s.References.Prepare(ctx, owner, assets.ReferenceChange{RequestID: id, Kind: "project", ResourceID: id, Expected: -1, Assets: ids})
+	raw, err := doc.JSON()
 	if err != nil {
-		if result, found, replayError := replay(ctx, s.db, scope); found || replayError != nil {
-			return result, replayError
-		}
-		s.rollback(p, err)
-		return result, err
+		return empty, err
 	}
-	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
-		if saved, found, err := replay(ctx, tx, scope); err != nil || found {
-			result = saved
-			return err
+	return projectChange[Project]{request: id, expected: -1, assets: ids, apply: func(tx *sql.Tx) (Project, error) {
+		if pin != nil {
+			if err := pin(tx); err != nil {
+				return Project{}, err
+			}
 		}
 		stamp := now()
-		_, err := tx.ExecContext(ctx, "INSERT INTO presentation_projects(id,owner_user_id,title,document,revision,created_at,updated_at) VALUES(?,?,?,?,0,?,?)", id, owner, name, string(raw), stamp, stamp)
-		if err != nil {
-			return err
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO presentation_projects(id,owner_user_id,title,document,revision,created_at,updated_at) VALUES(?,?,?,?,0,?,?)", id, owner, name, string(raw), stamp, stamp)); err != nil {
+			return Project{}, err
 		}
-		if err := s.References.Record(ctx, tx, p, 0, false); err != nil {
-			return err
-		}
-		result = Project{ID: id, Title: name, Document: raw, CreatedAt: timestamp(stamp), UpdatedAt: timestamp(stamp)}
-		return operations.Record(ctx, tx, scope, result)
-	})
-	if err != nil {
-		s.rollback(p, err)
-		return result, err
-	}
-	return result, s.deliver(ctx, p)
+		return Project{ID: id, Title: name, Document: raw, CreatedAt: timestamp(stamp), UpdatedAt: timestamp(stamp)}, nil
+	}}, nil
 }
-func (s *Store) Put(ctx context.Context, owner, id, request, name string, expected int64, raw json.RawMessage) (Project, error) {
+
+func (s *Store) Put(ctx context.Context, owner, id, request, name string, expected int64, raw json.RawMessage, refresh func(context.Context) error) (Project, error) {
 	candidate, err := document.Normalize(raw)
 	if err != nil {
 		return Project{}, err
@@ -131,136 +95,91 @@ func (s *Store) Put(ctx context.Context, owner, id, request, name string, expect
 		return Project{}, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "presentation-save", Resource: id, Request: request, Fingerprint: hash}
-	return s.save(ctx, scope, name, expected, candidate)
+
+	return s.save(ctx, scope, expected, refresh, func(Project, document.Document) (projectDraft, error) {
+		return projectDraft{name: name, doc: candidate}, nil
+	})
 }
-func (s *Store) Edit(ctx context.Context, owner, id string, batch document.Batch) (Project, error) {
+
+func (s *Store) Edit(ctx context.Context, owner, id string, batch document.Batch, refresh func(context.Context) error) (Project, error) {
 	hash, err := batch.Fingerprint()
 	if err != nil {
 		return Project{}, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "presentation", Resource: id, Request: batch.RequestID, Fingerprint: hash}
-	if result, found, err := replay(ctx, s.db, scope); err != nil || found {
-		return result, err
-	}
-	current, doc, err := load(ctx, s.db, owner, id)
-	if err != nil {
-		return current, err
-	}
-	if current.Revision != batch.Expected {
-		if saved, found, replayError := replay(ctx, s.db, scope); found || replayError != nil {
-			return saved, replayError
-		}
-		return current, fault.Revision(batch.Expected, current.Revision, current)
-	}
-	candidate, err := doc.Apply(batch)
-	if err != nil {
-		return Project{}, err
-	}
-	return s.save(ctx, scope, current.Title, batch.Expected, candidate)
-}
-func (s *Store) save(ctx context.Context, scope operations.Scope, name string, expected int64, candidate document.Document) (result Project, err error) {
-	return s.savePinned(ctx, scope, name, expected, candidate, nil)
-}
-func (s *Store) savePinned(ctx context.Context, scope operations.Scope, name string, expected int64, candidate document.Document, pin func(*sql.Tx) error) (result Project, err error) {
-	committed := false
-	defer func() {
-		if err != nil && !committed {
-			if saved, found, replayError := replay(ctx, s.db, scope); found {
-				result, err = saved, replayError
-			}
-		}
-	}()
-	if s.References == nil {
-		return result, fault.New(503, "retention_unavailable", "素材引用协调器尚未连接")
-	}
-	if err := title(name); err != nil {
-		return result, err
-	}
-	if expected < 0 {
-		return result, fault.New(422, "validation_error", "需要有效的文稿修订版本")
-	}
-	if result, found, err := replay(ctx, s.db, scope); err != nil || found {
-		return result, err
-	}
-	current, doc, err := load(ctx, s.db, scope.Owner, scope.Resource)
-	if err != nil {
-		return result, err
-	}
-	if err := doc.CheckReplacement(candidate); err != nil {
-		return result, err
-	}
-	if current.Revision != expected {
-		return result, fault.Revision(expected, current.Revision, current)
-	}
-	if err := s.templateSources(ctx, scope.Owner, candidate); err != nil {
-		return result, err
-	}
-	ids, err := s.validateAssets(ctx, scope.Owner, candidate)
-	if err != nil {
-		return result, err
-	}
-	raw, err := candidate.JSON()
-	if err != nil {
-		return result, err
-	}
-	if err := operations.Reserve(ctx, s.db, scope); err != nil {
-		return result, err
-	}
-	request := uuid.NewSHA1(uuid.NameSpaceURL, []byte("presentation-write\x00"+scope.Owner+"\x00"+scope.Resource+"\x00"+scope.Kind+"\x00"+scope.Request)).String()
-	p, err := s.References.Prepare(ctx, scope.Owner, assets.ReferenceChange{RequestID: request, Kind: "project", ResourceID: scope.Resource, Expected: expected, Assets: ids})
-	if err != nil {
-		if result, found, replayError := replay(ctx, s.db, scope); found || replayError != nil {
-			return result, replayError
-		}
-		s.rollback(p, err)
-		return result, err
-	}
-	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
-		if saved, found, err := replay(ctx, tx, scope); err != nil || found {
-			result = saved
-			return err
-		}
-		fresh, _, err := load(ctx, tx, scope.Owner, scope.Resource)
-		if err != nil {
-			return err
-		}
-		if fresh.Revision != expected {
-			return fault.Revision(expected, fresh.Revision, fresh)
-		}
-		if pin != nil {
-			if err := pin(tx); err != nil {
-				return err
-			}
-		}
-		stamp := now()
-		update, err := tx.ExecContext(ctx, "UPDATE presentation_projects SET title=?,document=?,revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=? AND revision=?", name, string(raw), stamp, scope.Owner, scope.Resource, expected)
-		if err != nil {
-			return err
-		}
-		count, err := update.RowsAffected()
-		if err != nil {
-			return err
-		}
-		if count != 1 {
-			return fault.New(409, "revision_conflict", "文稿已被其他操作更新")
-		}
-		if err := s.References.Record(ctx, tx, p, expected+1, false); err != nil {
-			return err
-		}
-		result = Project{ID: scope.Resource, Title: name, Document: raw, Revision: expected + 1, CreatedAt: fresh.CreatedAt, UpdatedAt: timestamp(stamp)}
-		return operations.Record(ctx, tx, scope, result)
+
+	return s.save(ctx, scope, batch.Expected, refresh, func(current Project, doc document.Document) (projectDraft, error) {
+		candidate, err := doc.Apply(batch)
+		return projectDraft{name: current.Title, doc: candidate}, err
 	})
-	if err != nil {
-		s.rollback(p, err)
-		return result, err
-	}
-	committed = true
-	return result, s.deliver(ctx, p)
 }
-func (s *Store) Delete(ctx context.Context, owner, id, request string, expected int64) (err error) {
-	if s.References == nil {
-		return fault.New(503, "retention_unavailable", "素材引用协调器尚未连接")
+
+type projectDraft struct {
+	name string
+	doc  document.Document
+	pin  func(*sql.Tx) error
+}
+
+func (s *Store) save(ctx context.Context, scope operations.Scope, expected int64, refresh func(context.Context) error,
+	edit func(Project, document.Document) (projectDraft, error)) (Project, error) {
+	if expected < 0 {
+		return Project{}, fault.New(422, "validation_error", "需要有效的文稿修订版本")
 	}
+	return writeProject(ctx, s, scope, refresh, replayProject, func() (projectChange[Project], error) {
+		var empty projectChange[Project]
+		current, doc, err := load(ctx, s.db, scope.Owner, scope.Resource)
+		if err != nil {
+			return empty, err
+		}
+		if current.Revision != expected {
+			return empty, fault.Revision(expected, current.Revision, current)
+		}
+		draft, err := edit(current, doc)
+		if err != nil {
+			return empty, err
+		}
+		if err := title(draft.name); err != nil {
+			return empty, err
+		}
+		if err := doc.CheckReplacement(draft.doc); err != nil {
+			return empty, err
+		}
+		if err := s.templateSources(ctx, scope.Owner, draft.doc); err != nil {
+			return empty, err
+		}
+		ids, err := s.validateAssets(ctx, scope.Owner, draft.doc)
+		if err != nil {
+			return empty, err
+		}
+		raw, err := draft.doc.JSON()
+		if err != nil {
+			return empty, err
+		}
+		request := uuid.NewSHA1(uuid.NameSpaceURL, []byte("presentation-write\x00"+scope.Owner+"\x00"+scope.Resource+"\x00"+scope.Kind+"\x00"+scope.Request)).String()
+
+		return projectChange[Project]{request: request, expected: expected, assets: ids, apply: func(tx *sql.Tx) (Project, error) {
+			fresh, _, err := load(ctx, tx, scope.Owner, scope.Resource)
+			if err != nil {
+				return Project{}, err
+			}
+			if fresh.Revision != expected {
+				return Project{}, fault.Revision(expected, fresh.Revision, fresh)
+			}
+			if draft.pin != nil {
+				if err := draft.pin(tx); err != nil {
+					return Project{}, err
+				}
+			}
+			stamp := now()
+			if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE presentation_projects SET title=?,document=?,revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=? AND revision=?", draft.name, string(raw), stamp, scope.Owner, scope.Resource, expected)); err != nil {
+				return Project{}, err
+			}
+			return Project{ID: scope.Resource, Title: draft.name, Document: raw, Revision: expected + 1, CreatedAt: fresh.CreatedAt, UpdatedAt: timestamp(stamp)}, nil
+		}}, nil
+	})
+}
+
+func (s *Store) Delete(ctx context.Context, owner, id, request string, expected int64, refresh func(context.Context) error) error {
 	if expected < 0 {
 		return fault.New(422, "validation_error", "需要有效的文稿修订版本")
 	}
@@ -269,66 +188,26 @@ func (s *Store) Delete(ctx context.Context, owner, id, request string, expected 
 		return err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "presentation-delete", Resource: id, Request: request, Fingerprint: hash}
-	committed := false
-	defer func() {
-		if err != nil && !committed {
-			if _, found, replayError := operations.Lookup(ctx, s.db, scope); found {
-				err = replayError
-			}
-		}
-	}()
-	read := func(q operations.Query) (bool, error) {
-		_, found, err := operations.Lookup(ctx, q, scope)
-		return found, err
-	}
-	if found, err := read(s.db); err != nil || found {
-		return err
-	}
-	current, _, err := load(ctx, s.db, owner, id)
-	if err != nil {
-		return err
-	}
-	if current.Revision != expected {
-		return fault.Revision(expected, current.Revision, current)
-	}
-	if err := operations.Reserve(ctx, s.db, scope); err != nil {
-		return err
-	}
-	refRequest := uuid.NewSHA1(uuid.NameSpaceURL, []byte("presentation-delete\x00"+owner+"\x00"+id+"\x00"+request)).String()
-	p, err := s.References.Prepare(ctx, owner, assets.ReferenceChange{RequestID: refRequest, Kind: "project", ResourceID: id, Expected: expected, Assets: []string{}})
-	if err != nil {
-		if found, replayError := read(s.db); found || replayError != nil {
-			return replayError
-		}
-		s.rollback(p, err)
-		return err
-	}
-	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
-		if found, err := read(tx); err != nil || found {
-			return err
-		}
-		fresh, _, err := load(ctx, tx, owner, id)
+
+	_, err = writeProject(ctx, s, scope, refresh, operations.Lookup, func() (projectChange[json.RawMessage], error) {
+		current, _, err := load(ctx, s.db, owner, id)
 		if err != nil {
-			return err
+			return projectChange[json.RawMessage]{}, err
 		}
-		if fresh.Revision != expected {
-			return fault.Revision(expected, fresh.Revision, fresh)
+		if current.Revision != expected {
+			return projectChange[json.RawMessage]{}, fault.Revision(expected, current.Revision, current)
 		}
-		if _, err := tx.ExecContext(ctx, "DELETE FROM presentation_projects WHERE owner_user_id=? AND id=? AND revision=?", owner, id, expected); err != nil {
-			return err
-		}
-		if _, err := tx.ExecContext(ctx, "DELETE FROM project_operation_receipts WHERE owner_user_id=? AND resource_kind='presentation' AND resource_id=?", owner, id); err != nil {
-			return err
-		}
-		if err := s.References.Record(ctx, tx, p, expected+1, true); err != nil {
-			return err
-		}
-		return operations.Record(ctx, tx, scope, map[string]bool{"deleted": true})
+		refRequest := uuid.NewSHA1(uuid.NameSpaceURL, []byte("presentation-delete\x00"+owner+"\x00"+id+"\x00"+request)).String()
+
+		return projectChange[json.RawMessage]{request: refRequest, expected: expected, deleted: true, assets: []string{}, apply: func(tx *sql.Tx) (json.RawMessage, error) {
+			if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "DELETE FROM presentation_projects WHERE owner_user_id=? AND id=? AND revision=?", owner, id, expected)); err != nil {
+				return nil, err
+			}
+			if err := eraseProjectResults(ctx, tx, owner, id); err != nil {
+				return nil, err
+			}
+			return json.RawMessage(`{"deleted":true}`), nil
+		}}, nil
 	})
-	if err != nil {
-		s.rollback(p, err)
-		return err
-	}
-	committed = true
-	return s.deliver(ctx, p)
+	return err
 }

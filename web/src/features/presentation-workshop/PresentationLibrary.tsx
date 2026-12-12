@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { ImportButton } from "./exchange/ImportButton";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Plus,
@@ -16,16 +16,14 @@ import {
   WorkshopAppChrome,
   WorkshopSearch,
 } from "@shared/ui/WorkshopAppChrome";
-import {
-  createProject,
-  deleteProject,
-  getProject,
-  listProjects,
-  saveProject,
-} from "./api";
+import { deleteProject, getProject, listProjects, saveProject } from "./api";
 import { presentationKeys } from "./queryKeys";
 import { PresentationMenu } from "./PresentationMenu";
-import { newDeck } from "./templates";
+import {
+  ProjectCreateRecovery,
+  useProjectAction,
+} from "@fpl/project-library/management";
+import { usePresentationCreate } from "./usePresentationCreate";
 import { PresentationPreviewCard } from "./PresentationPreviewCard";
 import type { ProjectSummary } from "./types";
 
@@ -44,18 +42,45 @@ export function PresentationLibrary({
   const [busy, setBusy] = useState(false),
     [rename, setRename] = useState<ProjectSummary | "new" | null>(null),
     [remove, setRemove] = useState<ProjectSummary | null>(null);
-  const [initialLayout, setInitialLayout] = useState("cover");
-  const startNew = (layout = "cover") => {
-    setInitialLayout(layout);
-    setRename("new");
-  };
   const cache = useQueryClient();
+  const queryKey = presentationKeys.projects(search, offset);
   const query = useQuery({
-    queryKey: presentationKeys.projects(search, offset),
+    queryKey,
     queryFn: ({ signal }) => listProjects(search, offset, signal),
     refetchOnMount: "always",
     refetchOnWindowFocus: true,
   });
+  // Keep the first page observed while filtering to verify an uncertain creation.
+  // The observer does not fetch anything and retires with the account cache.
+  useQuery({
+    queryKey: presentationKeys.projects(),
+    queryFn: ({ signal }) => listProjects("", 0, signal),
+    enabled: false,
+  });
+  const { create, scope, fail, blocked } = usePresentationCreate(
+    presentationKeys.projects(),
+    !readOnly,
+    (project) => onOpen(project.id),
+    setError,
+  );
+  useLayoutEffect(() => {
+    setRename(null);
+    setRemove(null);
+    setError("");
+  }, [scope.owner, readOnly]);
+  const copy = useProjectAction(
+    { ...scope, queryKey },
+    {
+      mutationFn: async (id: string) => {
+        const source = await getProject(id);
+        if (source.id !== id) throw new Error("源文稿已变化，请刷新后重试。");
+        return source;
+      },
+      onError: fail,
+      onSuccess: (source) => create.mutate({ kind: "copy", source }),
+    },
+  );
+  const creating = blocked || copy.isPending;
   const perform = async (action: () => Promise<void>) => {
     if (busy) return;
     setBusy(true);
@@ -91,8 +116,8 @@ export function PresentationLibrary({
                 <button
                   type="button"
                   className="workshop-primary"
-                  disabled={busy}
-                  onClick={() => startNew()}
+                  disabled={busy || creating}
+                  onClick={() => setRename("new")}
                 >
                   <Plus aria-hidden />
                   新建演示文稿
@@ -103,6 +128,7 @@ export function PresentationLibrary({
         }
       />
       <div className="presentation-library-content">
+        <ProjectCreateRecovery create={create} />
         {error ? (
           <p role="alert" className="presentation-error">
             {error}
@@ -152,7 +178,7 @@ export function PresentationLibrary({
                   <PresentationMenu
                     className="presentation-project-actions"
                     label={`文稿操作 ${project.title}`}
-                    disabled={busy}
+                    disabled={busy || creating}
                     actions={[
                       {
                         label: `重命名 ${project.title}`,
@@ -162,15 +188,11 @@ export function PresentationLibrary({
                       {
                         label: `复制 ${project.title}`,
                         icon: <Copy size={15} aria-hidden />,
-                        onSelect: () =>
-                          void perform(async () => {
-                            const p = await getProject(project.id);
-                            const copy = await createProject({
-                              title: p.title.slice(0, 110) + "（副本）",
-                              document: p.document,
-                            });
-                            onOpen(copy.id);
-                          }),
+                        onSelect: () => {
+                          if (create.running() || creating) return;
+                          setError("");
+                          copy.mutate(project.id);
+                        },
                       },
                       {
                         label: `删除 ${project.title}`,
@@ -186,7 +208,6 @@ export function PresentationLibrary({
               </div>
             </article>
           ))}
-
         </div>
         {query.isSuccess && query.data.total === 0 ? (
           <div className="presentation-library-empty">
@@ -231,21 +252,19 @@ export function PresentationLibrary({
         onConfirm={(title) => {
           const target = rename;
           setRename(null);
+          if (readOnly || creating || copy.running() || !target) return;
+          if (target === "new") {
+            setError("");
+            create.mutate({ kind: "blank", title });
+            return;
+          }
           void perform(async () => {
-            if (target === "new") {
-              const p = await createProject({
-                title: title.slice(0, 120),
-                document: newDeck(initialLayout),
-              });
-              onOpen(p.id);
-            } else if (target) {
-              const p = await getProject(target.id);
-              await saveProject(
-                p.id,
-                { title: title.slice(0, 120), document: p.document },
-                p.revision,
-              );
-            }
+            const p = await getProject(target.id);
+            await saveProject(
+              p.id,
+              { title: title.slice(0, 120), document: p.document },
+              p.revision,
+            );
           });
         }}
       />

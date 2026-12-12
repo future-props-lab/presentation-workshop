@@ -27,7 +27,7 @@ func TestTemplatePreviewIsReadOnlyAndApplyReplaysOnce(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	project, err := store.Create(ctx, "owner", "project", "Synthetic", json.RawMessage(emptyDocument))
+	project, err := store.Create(ctx, "owner", "project", "Synthetic", json.RawMessage(emptyDocument), allowProjectWrite)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -47,7 +47,7 @@ func TestTemplatePreviewIsReadOnlyAndApplyReplaysOnce(t *testing.T) {
 	var workers sync.WaitGroup
 	for range 12 {
 		workers.Go(func() {
-			result, err := store.ApplyTemplate(ctx, "owner", project.ID, "apply-once", body)
+			result, err := store.ApplyTemplate(ctx, "owner", project.ID, "apply-once", body, allowProjectWrite)
 			if err != nil || result.Revision != 1 {
 				t.Error("apply once", result.Revision, err)
 			}
@@ -63,7 +63,7 @@ func TestTemplatePreviewIsReadOnlyAndApplyReplaysOnce(t *testing.T) {
 		changed[key] = value
 	}
 	changed["preview_token"] = "different"
-	if _, err := store.ApplyTemplate(ctx, "owner", project.ID, "apply-once", changed); err == nil {
+	if _, err := store.ApplyTemplate(ctx, "owner", project.ID, "apply-once", changed, allowProjectWrite); err == nil {
 		t.Fatal("operation input changed silently")
 	}
 }
@@ -74,7 +74,7 @@ func TestTemplateRevisionPinnedAfterPrepareAndRollbackDoesNotWriteDocument(t *te
 	if err != nil {
 		t.Fatal(err)
 	}
-	project, err := store.Create(ctx, "owner", "project", "Synthetic", json.RawMessage(emptyDocument))
+	project, err := store.Create(ctx, "owner", "project", "Synthetic", json.RawMessage(emptyDocument), allowProjectWrite)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -90,7 +90,7 @@ func TestTemplateRevisionPinnedAfterPrepareAndRollbackDoesNotWriteDocument(t *te
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = store.ApplyTemplate(ctx, "owner", project.ID, "racing-apply", body)
+	_, err = store.ApplyTemplate(ctx, "owner", project.ID, "racing-apply", body, allowProjectWrite)
 	var public *fault.Error
 	if !errors.As(err, &public) || public.Code != "template_preview_stale" {
 		t.Fatal("target revision was not pinned", err)

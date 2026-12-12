@@ -281,6 +281,11 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+.presentation-conflict {
+  max-height: 42dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
 .presentation-mobile-tabs {
   display: none;
 }

@@ -196,9 +196,11 @@ func (a Projects) installLibrary(mux *http.ServeMux) {
 			if body.Expected == nil || *body.Expected < 0 {
 				return fault.New(422, "validation_error", "需要有效的模板或示例修订版本")
 			}
-			request := operation(r)
-			w.Header().Set("X-FPL-Operation-ID", request)
-			result, err := a.Store.LibraryDocument(r.Context(), p.OwnerID, kind, r.PathValue("item"), request, body.Title, int64(*body.Expected))
+			request, err := projectOperation(w, r)
+			if err != nil {
+				return err
+			}
+			result, err := a.Store.LibraryDocument(r.Context(), p.OwnerID, kind, r.PathValue("item"), request, body.Title, int64(*body.Expected), p.Refresh)
 			if err != nil {
 				return err
 			}

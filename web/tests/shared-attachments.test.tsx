@@ -158,11 +158,15 @@ it("closing a preview cancels its read and a late response cannot reopen the ins
   );
   try {
     await view.render();
-    const operation = view.hook.previewFile({
-      kind: "imports",
-      name: "note.txt",
-      bytes: 4,
+    let operation!: Promise<void>;
+    await act(async () => {
+      operation = view.hook.previewFile({
+        kind: "imports",
+        name: "note.txt",
+        bytes: 4,
+      });
     });
+    expect(signal?.aborted).toBe(false);
     await act(async () => view.hook.closeFilePreview());
     expect(signal?.aborted).toBe(true);
     await act(async () => {

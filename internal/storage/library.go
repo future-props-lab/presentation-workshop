@@ -258,7 +258,7 @@ func (s *Store) LibraryWrite(ctx context.Context, owner, kind, id, request strin
 		if saved, found, replayError := libraryReplay(ctx, s.db, scope); found || replayError != nil {
 			return saved, replayError
 		}
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return result, err
 	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
@@ -300,7 +300,7 @@ func (s *Store) LibraryWrite(ctx context.Context, owner, kind, id, request strin
 		return operations.Record(ctx, tx, scope, result)
 	})
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return result, err
 	}
 	committed = true

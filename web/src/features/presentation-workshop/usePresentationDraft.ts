@@ -1,7 +1,7 @@
 import {useEditorSave} from '@fpl/core-ui/lifecycle';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError } from "@platform/api/client";
-import { createProject, saveProject, getProject } from "./api";
+import { saveProject, getProject } from "./api";
 import type { Draft, Project } from "./types";
 import {
   historyEntry,
@@ -259,10 +259,5 @@ export function usePresentationDraft(
     isDirty: () =>
       generation.current !== persisted.current || composing.current,
     current: () => latest.current,
-    duplicate: () =>
-      createProject({
-        ...latest.current,
-        title: latest.current.title.slice(0, 110) + "（副本）",
-      }),
   };
 }

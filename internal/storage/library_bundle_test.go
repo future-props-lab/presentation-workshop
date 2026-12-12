@@ -48,7 +48,7 @@ func TestBundlePublicationIsAtomicAndReplayRetainsBothSnapshots(t *testing.T) {
 	if err := store.LibraryDelete(ctx, "owner", "templates", bundle.Template.ID, "delete-template", 0); err != nil {
 		t.Fatal(err)
 	}
-	copy, err := store.LibraryDocument(ctx, "owner", "examples", bundle.Example.ID, "copy-example", "Independent", 0)
+	copy, err := store.LibraryDocument(ctx, "owner", "examples", bundle.Example.ID, "copy-example", "Independent", 0, allowProjectWrite)
 	if err != nil || copy.ID == "" {
 		t.Fatal("deleted source template invalidated example snapshot", err)
 	}

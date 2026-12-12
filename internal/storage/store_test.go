@@ -51,7 +51,7 @@ func TestConcurrentCreationAndSceneEditingHaveOneAtomicResult(t *testing.T) {
 	var workers sync.WaitGroup
 	for range 16 {
 		workers.Go(func() {
-			project, err := store.Create(ctx, "owner", "create-once", "Synthetic", json.RawMessage(emptyDocument))
+			project, err := store.Create(ctx, "owner", "create-once", "Synthetic", json.RawMessage(emptyDocument), allowProjectWrite)
 			if err != nil {
 				t.Error(err)
 				return
@@ -71,7 +71,7 @@ func TestConcurrentCreationAndSceneEditingHaveOneAtomicResult(t *testing.T) {
 	if id == "" {
 		t.Fatal("no creation result")
 	}
-	if _, err := store.Create(ctx, "owner", "create-once", "Different", json.RawMessage(emptyDocument)); err == nil {
+	if _, err := store.Create(ctx, "owner", "create-once", "Different", json.RawMessage(emptyDocument), allowProjectWrite); err == nil {
 		t.Fatal("changed creation input accepted")
 	}
 	if _, err := store.Get(ctx, "other-owner", id); err == nil {
@@ -84,7 +84,7 @@ func TestConcurrentCreationAndSceneEditingHaveOneAtomicResult(t *testing.T) {
 	results := make(chan Project, 16)
 	for range 16 {
 		workers.Go(func() {
-			project, err := store.Edit(ctx, "owner", id, batch)
+			project, err := store.Edit(ctx, "owner", id, batch, allowProjectWrite)
 			if err != nil {
 				t.Error(err)
 				return
@@ -103,13 +103,13 @@ func TestConcurrentCreationAndSceneEditingHaveOneAtomicResult(t *testing.T) {
 	if err != nil || current.Revision != 1 {
 		t.Fatal(current, err)
 	}
-	if _, err := store.Put(ctx, "owner", id, "stale", "Stale", 0, json.RawMessage(emptyDocument)); err == nil {
+	if _, err := store.Put(ctx, "owner", id, "stale", "Stale", 0, json.RawMessage(emptyDocument), allowProjectWrite); err == nil {
 		t.Fatal("stale save accepted")
 	}
-	if err := store.Delete(ctx, "owner", id, "delete-once", 1); err != nil {
+	if err := store.Delete(ctx, "owner", id, "delete-once", 1, allowProjectWrite); err != nil {
 		t.Fatal(err)
 	}
-	if err := store.Delete(ctx, "owner", id, "delete-once", 1); err != nil {
+	if err := store.Delete(ctx, "owner", id, "delete-once", 1, allowProjectWrite); err != nil {
 		t.Fatal("deletion receipt lost", err)
 	}
 	if _, err := store.Get(ctx, "owner", id); err == nil {
@@ -119,7 +119,7 @@ func TestConcurrentCreationAndSceneEditingHaveOneAtomicResult(t *testing.T) {
 		db       *sql.DB
 		query    string
 		expected int
-	}{{db, "SELECT count(*) FROM presentation_projects", 0}, {db, "SELECT count(*) FROM project_operation_receipts WHERE resource_kind='presentation'", 0}, {files, "SELECT count(*) FROM asset_prepared_pins", 0}, {files, "SELECT count(*) FROM asset_reference_sets WHERE deleted=1", 1}} {
+	}{{db, "SELECT count(*) FROM presentation_projects", 0}, {db, "SELECT count(*) FROM project_operation_receipts WHERE resource_kind='presentation' AND result NOT LIKE '%erased%'", 0}, {files, "SELECT count(*) FROM asset_prepared_pins", 0}, {files, "SELECT count(*) FROM asset_reference_sets WHERE deleted=1", 1}} {
 		var count int
 		if err := state.db.QueryRow(state.query).Scan(&count); err != nil || count != state.expected {
 			t.Fatal("transaction state differs", count, state.expected, err)
@@ -132,7 +132,7 @@ func TestRejectedSourceTransactionRollsBackBusinessAndDoesNotCommitReferences(t 
 	if _, err := db.Exec("CREATE TRIGGER reject_project BEFORE INSERT ON presentation_projects BEGIN SELECT RAISE(ABORT,'synthetic rejection');END"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.Create(ctx, "owner", "rejected", "Synthetic", json.RawMessage(emptyDocument)); err == nil {
+	if _, err := store.Create(ctx, "owner", "rejected", "Synthetic", json.RawMessage(emptyDocument), allowProjectWrite); err == nil {
 		t.Fatal("rejected business creation accepted")
 	}
 	var count int
@@ -145,3 +145,5 @@ func TestRejectedSourceTransactionRollsBackBusinessAndDoesNotCommitReferences(t 
 		t.Fatal("rolled-back business committed its references")
 	}
 }
+
+func allowProjectWrite(context.Context) error { return nil }
