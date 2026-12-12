@@ -7,7 +7,7 @@ import { AmadeusPageContext } from "../src/features/amadeus/PageContext";
 import { createPageBridge } from "../src/features/amadeus/pageBridge";
 import { AmadeusSourceHost } from "../src/features/amadeus/SourceHost";
 import { subscribeAmadeusMutation } from "../src/platform/assistant";
-import type { Reference } from "../src/features/amadeus/protocol";
+import type { Reference } from "@fpl/core-ui/assistant-model";
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
