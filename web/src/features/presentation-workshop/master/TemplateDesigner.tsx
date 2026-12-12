@@ -25,7 +25,7 @@ import {
   Cable,
 } from "lucide-react";
 import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
-import { useNavigationProtection } from "@shared/ui/navigationGuards";
+import { useNavigationProtection } from "@fpl/navigation";
 import { CustomSelect } from "@shared/ui/CustomSelect";
 import { SlidePreview } from "../SlideSurface";
 import { SlideCanvas } from "../SlideCanvas";

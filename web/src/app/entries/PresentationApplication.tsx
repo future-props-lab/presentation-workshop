@@ -8,8 +8,7 @@ import {
 } from "@features/amadeus/PageProvider";
 import { PRESENTATION_WORKSHOP_MODULE as presentation } from "@features/presentation-workshop/module";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
-import { NavigationProtection } from "@shared/ui/NavigationProtection";
-import { useNavigationGuardRegistration } from "@shared/ui/navigationGuards";
+import { NavigationProtection, useNavigationGuardRegistration } from "@fpl/navigation";
 import { ApplicationUpdate } from "./ApplicationUpdate";
 import { useWorkshopNavigation } from "@app/routing/useWorkshopNavigation";
 import { ApplicationPage } from "@app/layout/ApplicationPage";

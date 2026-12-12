@@ -8,6 +8,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fpl/navigation": "file:../.runtime/core-source/packages/js/design/navigation",
     "@antv/infographic": "0.2.20",
     "@mathjax/src": "4.1.3",
     "@radix-ui/react-dialog": "^1.1.23",
