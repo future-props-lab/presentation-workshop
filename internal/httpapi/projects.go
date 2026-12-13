@@ -8,6 +8,7 @@ import (
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/presentation-workshop/internal/document"
@@ -39,12 +40,9 @@ func principal(r *http.Request, writing bool) (apphost.Principal, error) {
 	return p, nil
 }
 func projectOperation(w http.ResponseWriter, r *http.Request) (string, error) {
-	id, err := operations.ProjectRequestID(r.Header)
+	id, err := operations.ProjectRequestIDOrNew(r.Header)
 	if err != nil {
 		return "", err
-	}
-	if id == "" {
-		id = uuid.NewString()
 	}
 	w.Header().Set("X-FPL-Operation-ID", id)
 	return id, nil
@@ -86,11 +84,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.List(r.Context(), p.OwnerID, r.URL.Query().Get("query"), offset, limit)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteRead(w, r, p, out, err)
 	}))
 	mux.HandleFunc("POST "+base, handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -109,11 +103,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Create(r.Context(), p.OwnerID, id, in.Title, in.Document, p.Refresh)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("GET "+base+"/{project}", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -121,11 +111,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Get(r.Context(), p.OwnerID, r.PathValue("project"))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteRead(w, r, p, out, err)
 	}))
 	mux.HandleFunc("PUT "+base+"/{project}", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -148,11 +134,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Put(r.Context(), p.OwnerID, r.PathValue("project"), id, in.Title, int64(*in.Expected), in.Document, p.Refresh)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("POST "+base+"/{project}/operations", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -168,11 +150,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Edit(r.Context(), p.OwnerID, r.PathValue("project"), batch, p.Refresh)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("DELETE "+base+"/{project}", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -187,10 +165,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err != nil {
 			return err
 		}
-		if err := a.Store.Delete(r.Context(), p.OwnerID, r.PathValue("project"), id, expected, p.Refresh); err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, map[string]bool{"deleted": true})
-		return nil
+		err = a.Store.Delete(r.Context(), p.OwnerID, r.PathValue("project"), id, expected, p.Refresh)
+		return projecthttp.WriteDeletion(w, r, p, err)
 	}))
 }

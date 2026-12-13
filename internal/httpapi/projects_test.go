@@ -28,8 +28,8 @@ import (
 )
 
 type authority struct {
-	checks, revokeAt int
-	blocked          atomic.Bool
+	checks, revokeAt, unavailableAt int
+	blocked                         atomic.Bool
 }
 
 func (*authority) ApplicationID() string { return "dsh-presentation-workshop" }
@@ -42,6 +42,9 @@ func (*authority) Directory(_ context.Context, owner string, ids, names []string
 }
 func (a *authority) Introspect(context.Context, string) (client.Session, error) {
 	a.checks++
+	if a.checks == a.unavailableAt {
+		return client.Session{}, &client.Error{Status: 503}
+	}
 	if a.blocked.Load() || a.checks == a.revokeAt {
 		return client.Session{}, &client.Error{Status: 401, Code: "unauthorized", Detail: "revoked"}
 	}
@@ -137,9 +140,10 @@ func projectSession(t *testing.T) (*sql.DB, *sql.DB, *authority, func(string, st
 const createInput = `{"title":"Synthetic","document":{"version":3,"width":1280,"height":720,"slides":[{"id":"slide","background":"#FFFFFF","notes":"","elements":[]}]}}`
 
 func TestPresentationHTTPUsesCoreIdentityAndDurableProjectTransactions(t *testing.T) {
-	_, _, _, call := projectSession(t)
+	_, _, auth, call := projectSession(t)
 	const input = createInput
-	created := call("POST", "/v1/presentation-workshop/projects", input, "create-once")
+	const base = "/v1/presentation-workshop/projects"
+	created := call("POST", base, input, "create-once")
 	if created.Code != 200 {
 		t.Fatal(created.Code, created.Body.String())
 	}
@@ -147,20 +151,32 @@ func TestPresentationHTTPUsesCoreIdentityAndDurableProjectTransactions(t *testin
 	if err := json.Unmarshal(created.Body.Bytes(), &project); err != nil {
 		t.Fatal(err)
 	}
-	replay := call("POST", "/v1/presentation-workshop/projects", input, "create-once")
+	replay := call("POST", base, input, "create-once")
 	if replay.Code != 200 || replay.Body.String() != created.Body.String() {
 		t.Fatal("create replay differs", replay.Code)
 	}
 	for _, invalid := range []string{"", "  ", strings.Repeat("x", 65)} {
-		if w := call("POST", "/v1/presentation-workshop/projects", input, invalid); w.Code != 422 {
+		if w := call("POST", base, input, invalid); w.Code != 422 {
 			t.Fatal("invalid creation ID accepted", w.Code)
 		}
 	}
-	listed := call("GET", "/v1/presentation-workshop/projects", "", "")
-	if listed.Code != 200 || !strings.Contains(listed.Body.String(), project.ID) {
-		t.Fatal("native card list failed", listed.Code, listed.Body.String())
+	path := base + "/" + project.ID
+	for _, endpoint := range []string{base, path} {
+		// The request starts authorized. Fail only the check before returning data.
+		auth.revokeAt = auth.checks + 2
+		revoked := call("GET", endpoint, "", "")
+		auth.revokeAt = 0
+		auth.unavailableAt = auth.checks + 2
+		unavailable := call("GET", endpoint, "", "")
+		auth.unavailableAt = 0
+		if revoked.Code != 401 || unavailable.Code != 503 ||
+			strings.Contains(revoked.Body.String(), project.Title) || strings.Contains(unavailable.Body.String(), project.Title) {
+			t.Errorf("GET %s returned project data or an incorrect status: revoked=%d unavailable=%d", endpoint, revoked.Code, unavailable.Code)
+		}
+		if ok := call("GET", endpoint, "", ""); ok.Code != 200 || !strings.Contains(ok.Body.String(), project.ID) {
+			t.Errorf("authorized GET %s failed: %d", endpoint, ok.Code)
+		}
 	}
-	path := "/v1/presentation-workshop/projects/" + project.ID
 	edited := call("POST", path+"/operations", `{"expected_revision":0,"request_id":"edit-once","operations":[{"entity":"slide","action":"update","id":"slide","value":{"notes":"native edit"}}]}`, "")
 	if edited.Code != 200 {
 		t.Fatal(edited.Code, edited.Body.String())
