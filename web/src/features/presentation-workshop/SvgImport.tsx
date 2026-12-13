@@ -21,9 +21,13 @@ export function SvgImport({
     [url, setUrl] = useState("");
   const controller = useRef<AbortController | null>(null);
   const fileRequest = useRef(0);
-  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => () => {
+    fileRequest.current++;
+    controller.current?.abort();
+  }, []);
   useEffect(() => {
     let active = true;
+    const sequence = ++fileRequest.current;
     if (initialFile && initialFile.size > 2 * 1024 * 1024) {
       setError("SVG 不能超过 2 MiB");
       return;
@@ -32,13 +36,14 @@ export function SvgImport({
       void initialFile
         .text()
         .then((text) => {
-          if (active) {
+          if (active && sequence === fileRequest.current) {
             setSource(text);
             setName(initialFile.name);
           }
         })
         .catch(() => {
-          if (active) setError("读取 SVG 文件失败");
+          if (active && sequence === fileRequest.current)
+            setError("读取 SVG 文件失败");
         });
     return () => {
       active = false;
@@ -96,7 +101,8 @@ export function SvgImport({
                   const text = await file.text();
                   if (sequence === fileRequest.current) setSource(text);
                 } catch {
-                  setError("读取 SVG 文件失败");
+                  if (sequence === fileRequest.current)
+                    setError("读取 SVG 文件失败");
                 }
               }
             }}
