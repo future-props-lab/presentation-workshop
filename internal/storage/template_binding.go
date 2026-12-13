@@ -11,6 +11,7 @@ import (
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/presentation-workshop/internal/document"
 )
 
@@ -115,17 +116,7 @@ func (s *Store) ApplyTemplate(ctx context.Context, owner, id, operation string, 
 				return nil
 			}
 			changed, err := tx.ExecContext(ctx, "UPDATE presentation_templates SET revision=revision WHERE owner_user_id=? AND id=? AND revision=?", owner, request["template_id"], intValue(request["template_revision"]))
-			if err != nil {
-				return err
-			}
-			count, err := changed.RowsAffected()
-			if err != nil {
-				return err
-			}
-			if count != 1 {
-				return previewStale()
-			}
-			return nil
+			return sqlite.RequireOne(changed, err, previewStale())
 		}
 
 		return projectDraft{name: current.Title, doc: candidate, pin: pin}, nil
