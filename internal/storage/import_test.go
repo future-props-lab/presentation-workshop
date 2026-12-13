@@ -106,8 +106,14 @@ func TestNativeImportPublishesOriginalsAndOneProjectOnce(t *testing.T) {
 	}
 }
 func TestImportKnownCommitRecoversWithoutReparsingOrLosingOriginals(t *testing.T) {
+	t.Run("original connection", func(t *testing.T) { verifyKnownCommit(t, false) })
+	t.Run("replacement connection", func(t *testing.T) { verifyKnownCommit(t, true) })
+}
+
+func verifyKnownCommit(t *testing.T, reconnect bool) {
+	t.Helper()
 	store, db, files := fixture(t)
-	ctx := context.Background()
+	ctx := t.Context()
 	parsed := parsedPackage(t)
 	if _, err := files.ExecContext(ctx, `CREATE TRIGGER synthetic_publish_unavailable BEFORE INSERT ON visual_assets BEGIN SELECT RAISE(ABORT,'synthetic unavailable'); END`); err != nil {
 		t.Fatal(err)
@@ -128,6 +134,15 @@ func TestImportKnownCommitRecoversWithoutReparsingOrLosingOriginals(t *testing.T
 	}
 	if _, err := files.ExecContext(ctx, "DROP TRIGGER synthetic_publish_unavailable"); err != nil {
 		t.Fatal(err)
+	}
+	if reconnect {
+		// Drop the idle SQLite connection, including its TEMP state, while
+		// retaining the same provider-owned pool and durable reservation.
+		db.SetMaxIdleConns(0)
+		if n := db.Stats().OpenConnections; n != 0 {
+			t.Fatal("connection still in use", n)
+		}
+		db.SetMaxIdleConns(1)
 	}
 	reopened := New(db, store.Assets, store.References)
 	if err := reopened.RecoverImportsExclusive(ctx); err != nil {

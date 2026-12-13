@@ -306,6 +306,13 @@ func (s *Store) deliverImport(ctx context.Context, owner string, key assets.Arch
 	if state != "commit" && state != "abort" {
 		return result, errors.New("归档源状态无效")
 	}
+	// Delivery can resume on a different SQLite connection from Reserve.
+	// Prepare only TEMP storage, retaining the existing request identity.
+	if state == "commit" {
+		if err := operations.PrepareSession(ctx, s.db); err != nil {
+			return result, err
+		}
+	}
 	if _, err := s.Assets.SettlePresentationArchive(ctx, owner, key, state == "commit", digest.String); err != nil {
 		return result, fault.New(503, "archive_pending", "归档已保存，等待素材结算")
 	}
