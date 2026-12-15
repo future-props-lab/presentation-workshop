@@ -1,3 +1,9 @@
+import {
+  mapSelectedCanvasElements,
+  removeCanvasSelection,
+  duplicateCanvasSelection,
+  addCanvasElement,
+} from "./canvas/designerCommands";
 import { AmadeusButton } from "@platform/AmadeusButton";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useTransferProgress } from "@fpl/transfer/react";
@@ -41,7 +47,7 @@ import {
 } from "../scene/model";
 import { orderScene, type OrderMode } from "../scene/stacking";
 import { uploadImage } from "../api";
-import { newElement, newId } from "../templates";
+import { newId } from "../templates";
 import { ConnectionPanel } from "../scene/ConnectionPanel";
 import {
   newConnection,
@@ -155,61 +161,25 @@ export function TemplateDesigner({
     }
   };
   const patch = (value: Partial<SlideElement>) =>
-    replace({
-      ...canvas,
-      elements: canvas.elements.map((e) =>
-        selected.includes(e.id) ? { ...e, ...value } : e,
-      ),
-    });
+    replace(mapSelectedCanvasElements(canvas, selected, (e) => ({ ...e, ...value })));
   const remove = () => {
+    replace(removeCanvasSelection(canvas, definition, pageType, selected, edgeId));
     if (edgeId) {
-      replace({
-        ...canvas,
-        connections: canvas.connections?.filter((e) => e.id !== edgeId),
-      });
       setEdgeId(null);
       return;
     }
-    replace({
-      ...canvas,
-      elements: canvas.elements.flatMap((e) =>
-        !selected.includes(e.id)
-          ? [e]
-          : semanticRole(definition, pageType, e.id)
-            ? [{ ...e, hidden: true }]
-            : [],
-      ),
-    });
     select([]);
   };
   const duplicate = () => {
     if (!singleScope) return;
-    const fragment = cloneFragment(
-      canvas,
-      selected,
-      () => `${selectionScopes[0]}:${newId()}`,
-    );
-    replace(appendFragment(canvas, fragment));
-    select(fragment.elements.map((e) => e.id));
+    const next = duplicateCanvasSelection(canvas, selected, selectionScopes[0]);
+    replace(next.slide);
+    select(next.selected);
   };
   const add = (kind: "text" | "rect" | "image", asset_id?: string) => {
-    const e = newElement(kind, {
-      id: `${scope}:${newId()}`,
-      name:
-        kind === "text"
-          ? "新增文字"
-          : kind === "image"
-            ? "固定图片"
-            : "装饰形状",
-      x: 64,
-      y: 200,
-      width: kind === "text" ? 380 : 180,
-      height: kind === "text" ? 64 : 120,
-      asset_id: asset_id ?? null,
-      fill_opacity: kind === "text" ? 0 : 1,
-    });
-    replace({ ...canvas, elements: [...canvas.elements, e] });
-    select([e.id]);
+    const next = addCanvasElement(canvas, scope, kind, asset_id);
+    replace(next.slide);
+    select(next.selected);
   };
   useEffect(() => {
     select([]);
@@ -363,30 +333,11 @@ export function TemplateDesigner({
         if (event.key.startsWith("Arrow") && selected.length) {
           event.preventDefault();
           const n = event.shiftKey ? 10 : 1;
-          replace({
-            ...canvas,
-            elements: canvas.elements.map((e) =>
-              selected.includes(e.id)
-                ? {
-                    ...e,
-                    x:
-                      e.x +
-                      (event.key === "ArrowRight"
-                        ? n
-                        : event.key === "ArrowLeft"
-                          ? -n
-                          : 0),
-                    y:
-                      e.y +
-                      (event.key === "ArrowDown"
-                        ? n
-                        : event.key === "ArrowUp"
-                          ? -n
-                          : 0),
-                  }
-                : e,
-            ),
-          });
+          replace(mapSelectedCanvasElements(canvas, selected, (e) => ({
+            ...e,
+            x: e.x + (event.key === "ArrowRight" ? n : event.key === "ArrowLeft" ? -n : 0),
+            y: e.y + (event.key === "ArrowDown" ? n : event.key === "ArrowUp" ? -n : 0),
+          })));
         }
       }}
     >
