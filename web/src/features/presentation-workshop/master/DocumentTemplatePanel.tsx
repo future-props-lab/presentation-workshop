@@ -1,3 +1,4 @@
+import { initialTemplateChapters, initialTemplateMappings } from "./documentTemplateDraft";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { X, LayoutTemplate } from "lucide-react";
@@ -88,28 +89,10 @@ function DocumentTemplatePanel({
     [example, setExample] = useState(false),
     [newChapter, setNewChapter] = useState(false);
   const [layoutEditor, setLayoutEditor] = useState(false);
-  const initialChapters = useRef(
-    deck.chapters?.length
-      ? deck.chapters
-      : [
-          ...new Set(
-            deck.slides.map((s) => s.section).filter((s): s is string => !!s),
-          ),
-        ].map((title) => ({ id: newId(), title })),
-  );
+  const initialChapters = useRef(initialTemplateChapters(deck));
   const [chapters, setChapters] = useState(initialChapters.current);
   const [mappings, setMappings] = useState<NonNullable<Change["mappings"]>>(
-    () =>
-      deck.slides.map((s) => ({
-        slide_id: s.id,
-        title: s.title ?? "",
-        page_type: s.page_type ?? "content",
-        chapter_id:
-          s.chapter_id ??
-          initialChapters.current.find((c) => c.title === s.section)?.id ??
-          null,
-        title_element_ids: [],
-      })),
+    () => initialTemplateMappings(deck.slides, initialChapters.current),
   );
   const [mediaBusy, setMediaBusy] = useState(false);
   const running = useRef(false);
